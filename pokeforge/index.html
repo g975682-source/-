@@ -1284,9 +1284,9 @@ function store(){
   if(busy)return;
   if(S.bag.length>=slots()){log('가방이 가득 찼습니다. 상점에서 보관 박스를 늘리거나 가방의 포켓몬을 판매하세요.','warn');return;}
   const id=curId(),name=nameOf(id),lv=S.lv,sh=S.shiny;
-  S.bag.push({id,lv,shiny:sh});S.stats.stored++;
+  const iv=rollIV();S.bag.push({id,lv,shiny:sh,iv});S.stats.stored++;
   const ps=passivesOf(id,lv,sh).map(p=>passText(p)).join(' / ');
-  log(`${sh?'✨':''}${jo(name,'을')} 가방에 보관했다 (+${lv}). 패시브: ${ps}`,'gold');
+  log(`${sh?'✨':''}${jo(name,'을')} 가방에 보관했다 (+${lv}). 계체값 ${'★'.repeat(iv)}${'☆'.repeat(5-iv)} · 패시브: ${ps}`,'gold');
   SFX.buy();burst('#ffd23f',24,120);
   enter();renderStage(true);noteAction();save();render();
   monAnim([{transform:'scale(.2)',opacity:0},{transform:'none',opacity:1}],{duration:350});
@@ -1322,7 +1322,7 @@ function renderBag(){
     </ul></details></div><div class="bag">`;
   S.bag.forEach((b,i)=>{
     const ps=passivesOf(b.id,b.lv,b.shiny);
-    h+=`<div class="bagcard${b.shiny?' sh':''}${b.locked?' trophy':''}"><div class="bh"><img data-id="${b.id}" alt=""><div><b>${b.shiny?'✨ ':''}${nameOf(b.id)}</b><small>+${b.lv} · <span style="color:${rarOf(b.id).c}">${rarOf(b.id).n}</span> · 효과 ×${rd(passMul(b.lv,b.shiny))}</small></div></div>
+    h+=`<div class="bagcard${b.shiny?' sh':''}${b.locked?' trophy':''}"><div class="bh"><img data-id="${b.id}" alt=""><div><b>${b.shiny?'✨ ':''}${nameOf(b.id)}</b><small>+${b.lv} · <span style="color:${rarOf(b.id).c}">${rarOf(b.id).n}</span> · 효과 ×${rd(passMul(b.lv,b.shiny))}</small><small>계체값 ${ivHTML(b.iv)}</small></div></div>
       <ul class="bp">${ps.map(p=>`<li><span class="an">${p.name}</span>${passText(p)}</li>`).join('')}</ul>
       ${b.locked?'<button class="btn sm lockbtn" disabled>🔒 포획 보상 · 판매 불가</button>':`<button class="btn sell sm" data-sellbag="${i}">판매 +₽ ${fmt(bagPrice(b))}</button>`}</div>`;
   });
@@ -1604,11 +1604,18 @@ const abFx=a=>Object.assign({atk:1,spd:1,hp:1,crit:0,dr:0,regen:0,eva:0,first:0}
 /* ---------- 능력치: 강화 단계에 비례 ---------- */
 const LVM=lv=>1+lv*.065;
 const KD=.32,HPK=1.05;
-function statsOf(id,lv,shiny){
-  const d=BY[id],b=d.bst/6,m=LVM(lv)*(shiny?1.08:1);
+function statsOf(id,lv,shiny,iv){
+  const d=BY[id],b=d.bst/6,m=LVM(lv)*(shiny?1.08:1)*ivMul(iv);
   let wa=.7+hf(id,1)*.6,wd=.7+hf(id,2)*.6,ws=.7+hf(id,3)*.6;const k=3/(wa+wd+ws);wa*=k;wd*=k;ws*=k;
   const wh=.85+hf(id,4)*.3;
   return{hp:Math.round(b*wh*m*HPK),atk:Math.round(b*wa*m),def:Math.round(b*wd*m),spd:Math.round(b*ws*m)};
+}
+const rollIV=()=>1+Math.floor(Math.random()*5);            // 계체값: 보관하거나 잡을 때 별 1~5개 중 무작위
+const ivMul=iv=>1+((iv||3)-3)*.05;                        // 별 1개 −10% ~ 별 5개 +10% (능력치 전체)
+function ivHTML(iv){
+  if(!iv)return '<span class="stars" title="보관하거나 잡으면 정해집니다"><small style="color:var(--mute);font-size:11px">미정</small></span>';
+  let s='';for(let i=1;i<=5;i++)s+=`<i class="st${i<=iv?' f':''}">★</i>`;
+  return `<span class="stars" title="계체값 별 ${iv}개 (능력치 ×${ivMul(iv).toFixed(2)})">${s}</span>`;
 }
 const starsOf=bst=>Math.max(.5,Math.min(5,Math.round(bst/600*5*2)/2));   // 종족값 합계 600 이상이면 별 5개
 function starHTML(bst,lab){
@@ -1618,7 +1625,7 @@ function starHTML(bst,lab){
 }
 
 function mkBattler(o){
-  const d=BY[o.id],s=statsOf(o.id,o.lv,o.shiny),ab=o.ab===undefined?abOf(o.id):o.ab,fx=abFx(ab),sm=o.sm||1;
+  const d=BY[o.id],s=statsOf(o.id,o.lv,o.shiny,o.iv),ab=o.ab===undefined?abOf(o.id):o.ab,fx=abFx(ab),sm=o.sm||1;
   const hp=Math.round(s.hp*fx.hp*(o.hm||1)*sm);
   return{id:o.id,name:d.n,label:o.label||d.n,types:d.t,lv:o.lv,shiny:!!o.shiny,max:hp,hp,atk:s.atk*fx.atk*sm,def:s.def*sm,spd:s.spd*fx.spd*sm,ab,fx,
     mv:(o.mv||movesOf(o.id,o.lv)).map(k=>({id:k,pp:o.inf?99:MVD[k].pp})),stage:0,guard:false,lg:false,first:true,side:o.side||'p'};
@@ -1775,7 +1782,7 @@ const UI={f:null,m:null};
 const raidFinal=()=>BS&&BS.mode==='raid'&&['rwin','rlose','gameover'].includes(BS.view);
 function candidates(){   // 출전 후보: 지금 포켓몬 + 가방
   const l=[{id:curId(),lv:S.lv,shiny:S.shiny,src:'now'}];
-  S.bag.forEach((b,i)=>l.push({id:b.id,lv:b.lv,shiny:b.shiny,src:'bag'+i}));
+  S.bag.forEach((b,i)=>l.push({id:b.id,lv:b.lv,shiny:b.shiny,iv:b.iv,src:'bag'+i}));
   return l;
 }
 function partyList(){      // 센터에서 저장한 출전 파티를 후보 번호로 바꾼다
@@ -1786,7 +1793,7 @@ function partyList(){      // 센터에서 저장한 출전 파티를 후보 번
 function recommended(foes){
   const cs=candidates();
   return cs.map((c,i)=>{
-    const s=statsOf(c.id,c.lv,c.shiny),at=movesOf(c.id,c.lv).map(k=>MVD[k]).filter(m=>m.k==='atk').map(m=>m.t);
+    const s=statsOf(c.id,c.lv,c.shiny,c.iv),at=movesOf(c.id,c.lv).map(k=>MVD[k]).filter(m=>m.k==='atk').map(m=>m.t);
     const off=foes.reduce((a,f)=>a+bestMult(at,f.types),0)/foes.length;
     const def=foes.reduce((a,f)=>a+bestMult(f.mv.map(x=>MVD[x.id].t),BY[c.id].t),0)/foes.length;
     return{i,v:(s.atk+s.hp*.35+s.spd*.2)*off/Math.sqrt(Math.max(.5,def))};
@@ -1829,7 +1836,7 @@ function renderBossView(){
       <div class="note">3마리까지 고르세요. 먼저 고른 포켓몬이 선두로 나갑니다. <b>2D 레이드</b>입니다. 조이스틱(WASD)으로 움직이고, 기술 4개로 공격하고, 구르기(Space)로 피하세요. 바닥의 <b>붉은 경고</b>를 피하고, <b>무력화 게이지</b>를 채워 전멸기를 막고(못 막으면 <b>초록 안전지대</b>로 대피), <b>수정</b>을 부수세요. 파티 3마리는 교체(Q/E)할 수 있습니다. ▲는 보스에게 유리한 기술 타입, ▼는 불리한 타입입니다. 질 때는 입장료만 잃습니다.${S.bag.length>=slots()?' <b style="color:var(--warn)">가방에 빈 칸이 있어야 도전할 수 있습니다.</b>':''}</div></div>
       <div class="bplist">`;
     cs.forEach((c,i)=>{
-      const s=statsOf(c.id,c.lv,c.shiny),mvs=movesOf(c.id,c.lv).map(k=>MVD[k]),at=mvs.filter(m=>m.k==='atk').map(m=>m.t);
+      const s=statsOf(c.id,c.lv,c.shiny,c.iv),mvs=movesOf(c.id,c.lv).map(k=>MVD[k]),at=mvs.filter(m=>m.k==='atk').map(m=>m.t);
       const mult=bestMult(at,lead.types),sel=BS.sel.includes(i);
       h+=`<div class="pc${sel?' sel':''}" data-pc="${i}">${sel?`<em class="ord">${BS.sel.indexOf(i)+1}</em>`:''}<img data-id="${c.id}" alt=""><div><b>${c.shiny?'✨ ':''}${nameOf(c.id)}${c.src==='now'?' <small>(지금)</small>':''}</b><small>+${c.lv} · <span style="color:${rarOf(c.id).c}">${rarOf(c.id).n}</span> ${starHTML(BY[c.id].bst)}</small><small>체력 ${s.hp} · 공격 ${s.atk} ${arrow(mult)} · 속도 ${s.spd}</small></div></div>`;
     });
@@ -2021,7 +2028,7 @@ function bossStart(){
     BS.foes=legendTeam(BS.id);
   }
   const cs=candidates();
-  BS.party=BS.sel.map(i=>mkBattler({id:cs[i].id,lv:cs[i].lv,shiny:cs[i].shiny}));
+  BS.party=BS.sel.map(i=>mkBattler({id:cs[i].id,lv:cs[i].lv,shiny:cs[i].shiny,iv:cs[i].iv}));
   S.party=BS.sel.map(i=>cs[i].id);
   BS.pi=0;BS.fi=0;BS.turn=1;BS.over=null;BS.needSwitch=false;BS.auto=false;
   BS.log=[`⚔ ${raid?(BS.isBoss?'보스몹 습격':'트레이너 습격'):'보스전'} 시작! ${jo(BS.boss.label||BS.boss.name,'이')} ${jo(BS.foes[0].name,'을')} 내보냈다!`];BS.view=raid?'battle':'rt';
@@ -2103,8 +2110,8 @@ function bossCatch(kind){
   S.inv[kind]--;BS.done=true;
   const ok=Math.random()<BALL_RATE[kind];
   if(ok){
-    S.bag.push({id:BS.id,lv:CATCH_LV,shiny:false,locked:true});S.dex[BS.id]=1;S.stats.stored++;
-    BS.msg=`🎉 신난다! <b>${BS.boss.name}</b>을(를) 잡았다! 가방에 영구 보관됩니다. (+${CATCH_LV} 효과)`;
+    const iv=rollIV();S.bag.push({id:BS.id,lv:CATCH_LV,shiny:false,locked:true,iv});S.dex[BS.id]=1;S.stats.stored++;
+    BS.msg=`🎉 신난다! <b>${BS.boss.name}</b>을(를) 잡았다! 가방에 영구 보관됩니다. (+${CATCH_LV} 효과) 계체값 ${'★'.repeat(iv)}${'☆'.repeat(5-iv)}`;
     log(`🎉 보스전 승리! <b>${BS.boss.name}</b> 포획 성공!`,'gold');SFX.big();
   }else{
     BS.msg=`${kind==='master'?'마스터볼도':'볼이'} 빠져나왔다… ${BS.boss.name}은(는) 도망쳤다. 기회는 끝났다.`;
@@ -2810,19 +2817,19 @@ function renderCenter(){
   if(!cs.some(c=>c.src===CSEL))CSEL=cs[0].src;
   const party=partyList(),pset=new Set(party);
   let h=`<div class="bsum"><b>🏥 포켓몬센터</b>
-    <div class="note">실전 배틀에 나갈 <b>파티(최대 3마리)</b>를 정하고, 포켓몬마다 <b>기술 4개</b>와 <b>특성</b>을 설정하세요. 능력치는 강화 단계에 비례해서 강해지고, 센 기술은 높은 단계에서 배웁니다. 계체값은 별 5개(총합)로 표시됩니다.</div>
+    <div class="note">실전 배틀에 나갈 <b>파티(최대 3마리)</b>를 정하고, 포켓몬마다 <b>기술 4개</b>와 <b>특성</b>을 설정하세요. 능력치는 강화 단계에 비례해서 강해지고, 센 기술은 높은 단계에서 배웁니다. <b>계체값</b>은 포켓몬을 보관하거나 잡을 때 별 1~5개 중 무작위로 정해지고, 별이 많을수록 능력치가 높습니다(별 1개 −10% ~ 별 5개 +10%).</div>
     <div class="pslots">${[0,1,2].map(k=>{const i=party[k];if(i===undefined)return `<div class="pslot empty">${k+1}번<br><small>비어 있음</small></div>`;const c=cs[i];return `<div class="pslot" data-cs="${c.src}"><em class="ord">${k+1}</em><img data-id="${c.id}" alt=""><b>${nameOf(c.id)}</b><small>+${c.lv}</small></div>`;}).join('')}</div>
     ${party.length?'':'<div class="note" style="color:var(--warn)">파티가 비어 있으면 전투 때 추천 파티가 자동으로 고른다.</div>'}</div>
     <div class="clist">`;
   cs.forEach((c,i)=>{
-    h+=`<button class="cc${c.src===CSEL?' sel':''}${pset.has(i)?' inp':''}" data-cs="${c.src}"><img data-id="${c.id}" alt=""><b>${c.shiny?'✨ ':''}${nameOf(c.id)}</b><small>+${c.lv}${c.src==='now'?' · 지금':''}</small>${starHTML(BY[c.id].bst,'계체값')}</button>`;
+    h+=`<button class="cc${c.src===CSEL?' sel':''}${pset.has(i)?' inp':''}" data-cs="${c.src}"><img data-id="${c.id}" alt=""><b>${c.shiny?'✨ ':''}${nameOf(c.id)}</b><small>+${c.lv}${c.src==='now'?' · 지금':''}</small>${ivHTML(c.iv)}</button>`;
   });
   h+='</div>';
-  const ci=cs.findIndex(c=>c.src===CSEL),c=cs[ci],d=BY[c.id],s=statsOf(c.id,c.lv,c.shiny),rc=rarOf(c.id);
+  const ci=cs.findIndex(c=>c.src===CSEL),c=cs[ci],d=BY[c.id],s=statsOf(c.id,c.lv,c.shiny,c.iv),rc=rarOf(c.id);
   const cur=movesOf(c.id,c.lv),ab=abOf(c.id),inParty=pset.has(ci);
   h+=`<div class="cedit"><div class="chead"><img data-id="${c.id}" alt=""><div><h3>${c.shiny?'✨ ':''}${d.n} <small>+${c.lv}</small></h3>
       <div class="note"><span style="color:${rc.c};font-weight:800">${rc.n}</span> · ${typeChips(d.t)}</div>
-      <div class="note">계체값 ${starHTML(d.bst,'계체값')} <small>(합계 ${d.bst})</small></div></div></div>
+      <div class="note">계체값 ${ivHTML(c.iv)} <small>${c.iv?`능력치 ×${ivMul(c.iv).toFixed(2)}`:'보관하거나 잡으면 정해집니다'}</small></div><div class="note">종족값 합계 ${d.bst}</div></div></div>
     <div class="stat4"><div><small>체력</small><b>${s.hp}</b></div><div><small>공격</small><b>${s.atk}</b></div><div><small>방어</small><b>${s.def}</b></div><div><small>속도</small><b>${s.spd}</b></div></div>
     <div class="note">강화 단계 +${c.lv} → 능력치 ×${LVM(c.lv).toFixed(2)} (+0일 때의 ${Math.round(LVM(c.lv)*100)}%)</div>
     <button class="btn ${inParty?'sell':'enh'} sm" data-cact="party" style="width:100%">${inParty?'출전 파티에서 빼기':party.length>=3?'파티가 가득 참 (먼저 다른 포켓몬을 빼세요)':'출전 파티에 넣기'}</button>
@@ -3245,6 +3252,7 @@ function normalizeState(){
   S.hist.forEach(id=>S.dex[id]=1);
   if(!S.next||!S.next.length||!S.next.every(c=>BY[c.id]))refreshNext();
   if(!S.setup||typeof S.setup!=='object'||Array.isArray(S.setup))S.setup={};
+  S.bag.forEach(b=>{if(!(b.iv>=1&&b.iv<=5))b.iv=rollIV();});   // 예전에 보관한 포켓몬도 계체값을 한 번 정해 둔다
   if(!Array.isArray(S.party))S.party=[];S.party=S.party.filter(id=>BY[id]).slice(0,3);
   S.raid.streak=S.raid.streak|0;S.raid.bossWins=S.raid.bossWins|0;
   $('#autoRange').value=S.auto.target;$('#autoSell').checked=S.auto.sell;
