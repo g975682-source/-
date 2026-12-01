@@ -383,7 +383,28 @@ html,body{height:100%;overflow:hidden}
 #warn b{color:#fde68a}
 @keyframes warnIn{from{transform:translate(-50%,-30px);opacity:0}}
 .rwrap{align-items:center;text-align:center}
-@media(max-width:430px){.hud{gap:5px;padding:4px 8px}.hud .btn.work{min-width:0;padding:3px 6px}.hud .gold b{font-size:clamp(15px,5vw,19px)}.hud .gold .coin{font-size:14px}.hud .best{font-size:9px}.hud .best b{font-size:12px}.hud .iconbtn{padding:3px 7px}.lives{font-size:12px;letter-spacing:0}.lives small{font-size:9px}}
+@media(max-width:430px){.hud{gap:5px;padding:4px 8px}.hud .btn.work{min-width:0;padding:3px 6px}.hud .gold b{font-size:clamp(15px,5vw,19px)}.hud .gold .coin{font-size:14px}.hud .best{font-size:9px}.hud .best b{font-size:12px}.hud .iconbtn{padding:3px 6px}.lives{font-size:12px;letter-spacing:0}.lives small{font-size:9px}}
+@media(max-height:460px){.top .hud{flex:1 1 56%;flex-wrap:nowrap}.top .tabs{flex:1 1 44%}.tabs button{font-size:12px;padding:5px 1px}.hud .btn.work{min-width:0;padding:2px 6px}.hud .btn.work small{display:none}.hud .gold b{font-size:clamp(14px,3.4vh,18px)}}
+/* ---------- 계정 / 저장 ---------- */
+#title .tlogin{font-family:'DotGothic16','Noto Sans KR',sans-serif;font-size:14px;color:#fff;background:#0a1a5acc;border:2px solid #fff;padding:6px 14px;box-shadow:3px 3px 0 #0a1a5a;cursor:pointer}
+#btnCloud{opacity:.8}
+#btnCloud.ok{color:#4ade80;opacity:1}#btnCloud.sync{color:#fbbf24;opacity:1}#btnCloud.err{color:#f87171;opacity:1}
+#acct{position:fixed;inset:0;z-index:110;background:#000b;display:flex;align-items:center;justify-content:center;padding:14px}
+#acct[hidden]{display:none}
+.acard{background:var(--panel);border:2px solid var(--line);border-radius:18px;width:min(96vw,560px);max-height:92vh;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.abar{display:flex;justify-content:space-between;align-items:center}
+.abar b{font-size:17px}
+.asec{background:#0005;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.asec h4{margin:0;font-size:13px;color:#c4b5fd}
+.asec .row{display:flex;gap:8px;flex-wrap:wrap}
+.asec .note b{color:var(--text)}
+.asec input[type=password],.asec input[type=text],.asec textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;width:100%;min-width:0}
+.asec textarea{min-height:64px;resize:vertical;font-family:ui-monospace,monospace;font-size:11px}
+.asec .btn{font-size:14px;padding:9px 14px;box-shadow:none;flex:1;min-width:120px}
+.asec .btn.ghost2{background:var(--panel2);border:1px solid var(--line)}
+.asec .ok{color:var(--ok);font-weight:700}.asec .bad{color:var(--bad);font-weight:700}.asec .wait{color:var(--gold);font-weight:700}
+.asec ol{margin:0;padding-left:18px;line-height:1.7;color:var(--mute);font-size:12px}
+.asec a{color:#93c5fd}
 @media(max-width:380px){.dex{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -399,12 +420,14 @@ html,body{height:100%;overflow:hidden}
   <span class="spark" style="left:88%;top:34%;animation-delay:.4s"></span>
   <div class="tlogo"><canvas id="logoCv" aria-label="PokeForge"></canvas><div class="tagline">강화하고, 진화하고, 최강에 도전하라!</div></div>
   <div class="tbot"><div class="tsave" id="tSave" hidden></div><canvas id="startCv" aria-label="PRESS START"></canvas>
+    <button class="tlogin" id="tLogin">☁ 로그인 / 이어하기</button>
     <div class="tfoot">TAP / ENTER · 비공식 팬 게임</div></div>
 </div>
 <div id="boss" hidden>
   <div class="bossbar"><b id="bTitle">보스전</b><button class="iconbtn" id="bClose" aria-label="닫기">✕</button></div>
   <div id="bBody"></div>
 </div>
+<div id="acct" hidden><div class="acard"><div class="abar"><b>☁ 계정 · 저장</b><button class="iconbtn" id="aClose" aria-label="닫기">✕</button></div><div id="aBody"></div></div></div>
 <div id="warn" hidden role="alert"></div>
 <div id="app">
   <div class="top">
@@ -413,6 +436,7 @@ html,body{height:100%;overflow:hidden}
       <div class="lives" id="lives" title="목숨 / 트레이너 습격까지"></div>
       <div class="best">최고<br><b>+<span id="best">0</span></b></div>
       <button class="btn work" id="btnWork"><span>심부름</span><small id="workSub"></small></button>
+      <button class="iconbtn" id="btnCloud" aria-label="계정·저장" title="계정·저장">☁</button>
       <button class="iconbtn" id="btnSound" aria-label="소리">🔊</button>
       <span class="float" id="gfloat"></span>
     </header>
@@ -662,7 +686,7 @@ const SFX={
 const DEF=()=>({
   gold:200,lv:0,shiny:false,best:0,
   hist:[],types:[],next:[],bag:[],
-  lives:3,raid:{count:0,n:0,wins:0,pending:false},
+  savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false},
   inv:{protect:1,lucky:0,sure:0,ball:0,master:0},
   up:{luck:0,sell:0,save:0,start:0,shiny:0,box:0},
   autoUnlocked:false,auto:{target:10,sell:true},
@@ -671,20 +695,24 @@ const DEF=()=>({
   dex:{},log:[]
 });
 let S=DEF();
+function mergeSave(raw){          // 저장 데이터를 기본값 위에 합쳐서 안전한 상태로 만든다
+  const d=DEF();
+  const o=Object.assign(d,raw,{inv:Object.assign(d.inv,raw.inv),up:Object.assign(d.up,raw.up),armed:Object.assign(d.armed,raw.armed),
+    auto:Object.assign(d.auto,raw.auto),stats:Object.assign(d.stats,raw.stats),raid:Object.assign(d.raid,raw.raid)});
+  if(!(o.lives>=0&&o.lives<=3))o.lives=3;
+  return o;
+}
 function load(){
   try{
     let raw=JSON.parse(localStorage.getItem('pcn_enhance_v2')||'null'),old=false;
     if(!raw){raw=JSON.parse(localStorage.getItem('pcn_enhance_v1')||'null');old=!!raw;}
     if(raw){
-      const d=DEF();
-      S=Object.assign(d,raw,{inv:Object.assign(d.inv,raw.inv),up:Object.assign(d.up,raw.up),armed:Object.assign(d.armed,raw.armed),
-        auto:Object.assign(d.auto,raw.auto),stats:Object.assign(d.stats,raw.stats),raid:Object.assign(d.raid,raw.raid)});
-      if(!(S.lives>=0&&S.lives<=3))S.lives=3;
+      S=mergeSave(raw);
       if(old){S.hist=[];S.dex={};}   /* 예전 저장본은 포켓몬 목록이 달라서 돈·아이템만 이어받는다 */
     }
   }catch(e){}
 }
-function save(){try{localStorage.setItem('pcn_enhance_v2',JSON.stringify(S));}catch(e){}}
+function save(){S.savedAt=Date.now();try{localStorage.setItem('pcn_enhance_v2',JSON.stringify(S));}catch(e){}try{scheduleCloud();}catch(e){}}
 
 /* ---------- 진화 엔진 ----------
    · 시작 포켓몬의 타입(1~2개)이 이 포켓몬의 '계열'이 된다. 이후 진화는 항상 그 계열 타입을 하나라도 가진 포켓몬으로만 한다.
@@ -957,8 +985,9 @@ function renderStats(){
     ['하락',st.drop.toLocaleString()],['도망(파괴)',st.lost.toLocaleString()],['판매한 포켓몬',st.sold.toLocaleString()],['가방에 보관한 포켓몬',st.stored.toLocaleString()],
     ['최고 판매 레벨',st.top?'+'+st.top:'-'],['누적 판매 수익','₽ '+fmt(st.earned)],['누적 강화 지출','₽ '+fmt(st.spent)],['심부름 횟수',st.work.toLocaleString()]];
   $('#tab-stats').innerHTML=`<div class="stats">${rows.map(r=>`<div>${r[0]}</div><div>${r[1]}</div>`).join('')}</div>
+    <button class="btn enh" id="btnAcct" style="width:100%">☁ 계정 · 저장 관리 (로그인 / 백업 코드)</button>
     <button class="btn danger" id="btnReset">${resetArmed?'정말 삭제할까요? 한 번 더 누르세요':'데이터 초기화'}</button>
-    <div class="note"><b>목숨·트레이너 습격</b> 목숨은 3개입니다. 판매·보관·도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 오고, 2번째에 미리 경고가 뜹니다. 이기면 돈을 받고, 지면 목숨이 1개 줄며, 목숨이 0이 되면 GAME OVER(골드 절반 손실)입니다. 습격 5번 승리마다 목숨 +1(최대 3). 습격 기록: 승 ${st.raidWin} · 패 ${st.raidLose} · 게임오버 ${st.gameover}<br><br>진행 상황은 이 브라우저에 자동 저장됩니다. 판매가는 해당 레벨까지 가는 평균 강화 비용을 기준으로 정해져 있고, 높은 레벨일수록 파괴 위험이 큽니다. 상점의 지닌 물건으로 기대 수익을 끌어올리세요.</div>`;
+    <div class="note"><b>목숨·트레이너 습격</b> 목숨은 3개입니다. 판매·보관·도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 오고, 2번째에 미리 경고가 뜹니다. 이기면 돈을 받고, 지면 목숨이 1개 줄며, 목숨이 0이 되면 GAME OVER(골드 절반 손실)입니다. 습격 5번 승리마다 목숨 +1(최대 3). 습격 기록: 승 ${st.raidWin} · 패 ${st.raidLose} · 게임오버 ${st.gameover}<br><br>진행 상황은 이 기기에 자동 저장되고, 로그인하면 계정에도 저장됩니다. 판매가는 해당 레벨까지 가는 평균 강화 비용을 기준으로 정해져 있고, 높은 레벨일수록 파괴 위험이 큽니다. 상점의 지닌 물건으로 기대 수익을 끌어올리세요.</div>`;
 }
 
 /* =========================================================
@@ -1192,6 +1221,7 @@ $('#tab-shop').onclick=e=>{
   SFX.buy();save();render();
 };
 $('#tab-stats').onclick=e=>{
+  if(e.target.closest('#btnAcct')){openAcct();return;}
   if(!e.target.closest('#btnReset'))return;
   if(!resetArmed){resetArmed=true;renderStats();setTimeout(()=>{resetArmed=false;renderStats();},3000);return;}
   autoOn=false;S=DEF();enter();S.log=[];save();resetArmed=false;spriteKey='';render();renderLog();
@@ -1263,15 +1293,21 @@ function startGame(){
   const t=$('#title');if(!t||t.classList.contains('hide'))return;
   t.classList.add('hide');document.body.classList.remove('intro');
   SFX.ok();
-  setTimeout(()=>{t.style.display='none';maybeRaid();},800);
+  setTimeout(()=>{t.style.display='none';maybeRaid();
+    if(CL.provider==='none'&&CL.webOK&&!lsGet('pcn_login_asked')){lsSet('pcn_login_asked','1');setTimeout(openAcct,500);}   // 웹사이트에서 처음 한 번 로그인을 권한다
+  },800);
+}
+function titleSave(){
+  const sv=$('#tSave');if(!sv)return;
+  if(S.stats.tries>0||S.best>0){sv.hidden=false;sv.textContent=`이어하기 · 최고 +${S.best} · ₽ ${fmt(S.gold)}`+(CL.provider!=='none'?' · ☁':'');}
 }
 function initTitle(){
   const t=$('#title');if(!t)return;
   drawTitle();window.addEventListener('resize',drawTitle);
   t.addEventListener('click',startGame);
-  window.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(!t.classList.contains('hide')){e.preventDefault();startGame();}}});
-  const sv=$('#tSave');
-  if(S.stats.tries>0||S.best>0){sv.hidden=false;sv.textContent=`이어하기 · 최고 +${S.best} · ₽ ${fmt(S.gold)}`;}
+  window.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button,input,textarea')&&$('#acct').hidden){if(!t.classList.contains('hide')){e.preventDefault();startGame();}}});
+  titleSave();
+  $('#tLogin').addEventListener('click',e=>{e.stopPropagation();openAcct();});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawTitle).catch(()=>{});
 }
 
@@ -1621,14 +1657,264 @@ function raidLose(){
   save();renderLives();
 }
 
+/* =========================================================
+   계정 · 클라우드 저장 — 어느 기기에서든 이어서 하기
+   · claude.ai 아티팩트: Claude 계정의 비공개 저장소(db)에 자동 저장 (따로 로그인할 필요 없음)
+   · 웹사이트: GitHub 로그인(토큰) → 내 GitHub의 비공개 Gist에 자동 저장
+   · 어디서든: 백업 코드로 직접 옮기기
+   기록이 충돌하면 더 최근 기록을 쓰고, 덮어쓰기 전에 이 기기의 기록을 한 번 백업해 둔다.
+========================================================= */
+const GH='https://api.github.com',GH_TOKEN_KEY='pcn_gh_token',GH_GIST_KEY='pcn_gist_id',GIST_FILE='pokeforge-save.json',GIST_DESC='PokeForge save';
+const CL={provider:'none',label:'',status:'idle',last:0,err:'',msg:'',timer:null,ver:0,dirty:false,busy:false,db:null,uid:null,checkedAt:0,webOK:(!window.claude&&location.protocol!=='file:')};
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const lsDel=k=>{try{localStorage.removeItem(k);}catch(e){}};
+const hasProgress=o=>!!o&&((o.stats&&o.stats.tries>0)||o.best>0||(o.bag&&o.bag.length>0));
+const timeText=t=>t?new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
+
+/* --- Claude 계정(db) --- */
+async function claudeInit(){
+  try{
+    if(!window.claude||!claude.use)return false;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return false;
+    const id=await user.id();if(!id)return false;
+    CL.db=db;CL.uid=id;CL.provider='claude';
+    const me=await user.me();CL.label=(me&&me.name)||'내 Claude 계정';
+    return true;
+  }catch(e){return false;}
+}
+const claudeRef=()=>CL.db.collection('data/users/'+CL.uid).doc('save');
+async function claudeRead(){const snap=await claudeRef().get();if(!snap.exists)return null;const d=snap.data()||{};try{return JSON.parse(d.data);}catch(e){return null;}}
+async function claudeWrite(json,t){await claudeRef().set({v:1,savedAt:t,data:json});}
+
+/* --- GitHub Gist --- */
+async function ghFetch(path,opt){
+  opt=opt||{};
+  const headers=Object.assign({'Authorization':'token '+lsGet(GH_TOKEN_KEY),'Accept':'application/vnd.github+json'},opt.headers||{});
+  const r=await fetch(GH+path,Object.assign({},opt,{headers}));
+  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e;}
+  return r.status===204?null:r.json();
+}
+async function gistFind(){
+  const id=lsGet(GH_GIST_KEY);
+  if(id){try{const g=await ghFetch('/gists/'+id);if(g&&g.files&&g.files[GIST_FILE])return g;}catch(e){if(e.status!==404)throw e;}}
+  for(let page=1;page<=5;page++){
+    const list=await ghFetch('/gists?per_page=100&page='+page);
+    if(!list.length)break;
+    const hit=list.find(g=>g.files&&g.files[GIST_FILE]);
+    if(hit){lsSet(GH_GIST_KEY,hit.id);return await ghFetch('/gists/'+hit.id);}
+  }
+  return null;
+}
+async function gistRead(){
+  const g=await gistFind();if(!g)return null;
+  const f=g.files[GIST_FILE];let txt=f.content;
+  if((f.truncated||txt==null)&&f.raw_url){txt=await (await fetch(f.raw_url)).text();}
+  try{return JSON.parse(txt);}catch(e){return null;}
+}
+async function gistWrite(json){
+  const body=JSON.stringify({files:{[GIST_FILE]:{content:json}}}),h={'Content-Type':'application/json'};
+  const ka=json.length<55000;
+  const id=lsGet(GH_GIST_KEY);
+  if(id){try{await ghFetch('/gists/'+id,{method:'PATCH',headers:h,body,keepalive:ka});return;}catch(e){if(e.status!==404)throw e;}}
+  const g=await ghFetch('/gists',{method:'POST',headers:h,body:JSON.stringify({description:GIST_DESC,public:false,files:{[GIST_FILE]:{content:json}}})});
+  lsSet(GH_GIST_KEY,g.id);
+}
+
+/* --- 공통 --- */
+const cloudRemote=()=>CL.provider==='claude'?claudeRead():CL.provider==='gist'?gistRead():Promise.resolve(null);
+function errText(e){
+  if(e&&e.status===401)return '로그인이 만료되었거나 토큰이 올바르지 않습니다.';
+  if(e&&e.status===403)return 'GitHub 사용량 제한이거나 권한이 부족합니다. 토큰에 gist 권한이 있는지 확인하세요.';
+  if(e&&e.status)return 'GitHub 오류 ('+e.status+')';
+  return '인터넷에 연결되어 있지 않거나 저장소에 닿지 못했습니다.';
+}
+function applyRemote(remote,note){
+  if(hasProgress(S))lsSet('pcn_backup_local',JSON.stringify(S));        // 덮어쓰기 전 이 기기의 기록을 한 번 백업
+  S=mergeSave(remote);
+  normalizeState();
+  try{localStorage.setItem('pcn_enhance_v2',JSON.stringify(S));}catch(e){}   // savedAt은 그대로 유지 (원격과 같은 시점)
+  spriteKey='';renderLog();render();renderLives();titleSave();
+  if(note)log(note,'gold');
+}
+async function cloudInit(){
+  if(await claudeInit()){}
+  else if(lsGet(GH_TOKEN_KEY)){
+    CL.provider='gist';
+    try{const u=await ghFetch('/user');CL.label=u.login;}
+    catch(e){
+      if(e.status===401){CL.provider='none';lsDel(GH_TOKEN_KEY);CL.err='로그인이 만료되었습니다. 다시 로그인해 주세요.';}
+      else CL.err=errText(e);
+    }
+  }
+  renderCloud();titleSave();
+  if(CL.provider!=='none')await cloudPull(true);
+}
+async function cloudPull(auto){      // auto=true: 더 최근 쪽을 쓴다 / false: 클라우드 기록으로 강제 교체
+  if(CL.provider==='none')return;
+  CL.status='sync';renderCloud();
+  try{
+    const remote=await cloudRemote();
+    const rt=(remote&&remote.savedAt)||0,lt=S.savedAt||0;
+    if(!remote){
+      if(hasProgress(S)){await cloudPush();CL.msg='이 기기의 기록을 클라우드에 올렸습니다.';}else CL.msg='클라우드에 저장된 기록이 아직 없습니다.';
+    }else if(!auto||rt>lt+1000){
+      if(!auto||hasProgress(remote)){applyRemote(remote,'☁ 클라우드 기록을 불러왔습니다.');CL.msg='클라우드 기록을 불러왔습니다. (이 기기의 이전 기록은 백업됨)';}
+    }else if(lt>rt+1000){await cloudPush();CL.msg='이 기기의 최신 기록을 클라우드에 올렸습니다.';}
+    else CL.msg='클라우드와 같은 기록입니다.';
+    CL.status='ok';CL.last=Date.now();CL.err='';
+  }catch(e){CL.status='err';CL.err=errText(e);}
+  renderCloud();
+}
+async function cloudPush(){
+  if(CL.provider==='none')return;
+  if(CL.busy){CL.dirty=true;return;}
+  CL.busy=true;CL.status='sync';renderCloud();
+  const v=CL.ver;
+  try{
+    const json=JSON.stringify(S),t=S.savedAt||Date.now();
+    if(CL.provider==='claude')await claudeWrite(json,t);else await gistWrite(json);
+    CL.last=Date.now();CL.status='ok';CL.err='';
+    if(CL.ver===v)CL.dirty=false;
+  }catch(e){CL.status='err';CL.err=errText(e);}
+  CL.busy=false;renderCloud();
+  if(CL.dirty&&CL.status==='ok')scheduleCloud();
+}
+function scheduleCloud(){
+  if(CL.provider==='none')return;
+  CL.ver++;CL.dirty=true;clearTimeout(CL.timer);CL.timer=setTimeout(cloudPush,4000);
+}
+document.addEventListener('visibilitychange',async()=>{
+  if(CL.provider==='none')return;
+  if(document.visibilityState==='hidden'){if(CL.dirty){clearTimeout(CL.timer);cloudPush();}return;}
+  // 다른 기기에서 진행했다면 돌아왔을 때 이어받는다 (이 기기에 저장 안 된 변경이 없을 때만)
+  if(CL.dirty||CL.busy||Date.now()-CL.checkedAt<20000)return;
+  CL.checkedAt=Date.now();
+  try{const r=await cloudRemote();if(r&&(r.savedAt||0)>(S.savedAt||0)+1000&&!(BS&&!$('#boss').hidden)){applyRemote(r,'☁ 다른 기기의 진행을 이어받았습니다.');CL.last=Date.now();renderCloud();}}catch(e){}
+});
+
+/* --- GitHub 로그인 / 로그아웃 --- */
+async function ghLogin(token){
+  token=(token||'').trim();
+  if(!token){CL.err='토큰을 입력해 주세요.';renderAcct();return;}
+  CL.status='sync';CL.err='';renderAcct();
+  lsSet(GH_TOKEN_KEY,token);
+  try{
+    const u=await ghFetch('/user');
+    CL.provider='gist';CL.label=u.login;
+    await cloudPull(true);
+  }catch(e){lsDel(GH_TOKEN_KEY);CL.provider='none';CL.status='err';CL.err=errText(e);}
+  renderCloud();titleSave();
+}
+function ghLogout(){lsDel(GH_TOKEN_KEY);lsDel(GH_GIST_KEY);CL.provider='none';CL.label='';CL.status='idle';CL.msg='로그아웃했습니다. 이 기기의 기록은 그대로 남아 있습니다.';renderCloud();titleSave();}
+
+/* --- 백업 코드 --- */
+const b64enc=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);};
+const b64dec=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function makeCode(){
+  const json=JSON.stringify(S);
+  if(window.CompressionStream){
+    const cs=new CompressionStream('gzip'),w=cs.writable.getWriter();w.write(new TextEncoder().encode(json));w.close();
+    return 'PF2:'+b64enc(new Uint8Array(await new Response(cs.readable).arrayBuffer()));
+  }
+  return 'PF1:'+btoa(unescape(encodeURIComponent(json)));
+}
+async function readCode(code){
+  code=(code||'').trim();
+  if(code.startsWith('PF2:')){
+    const ds=new DecompressionStream('gzip'),w=ds.writable.getWriter();w.write(b64dec(code.slice(4)));w.close();
+    return JSON.parse(await new Response(ds.readable).text());
+  }
+  if(code.startsWith('PF1:'))return JSON.parse(decodeURIComponent(escape(atob(code.slice(4)))));
+  throw new Error('형식이 올바르지 않습니다.');
+}
+
+/* --- 화면 --- */
+function renderCloud(){
+  const b=$('#btnCloud');
+  if(b){b.className='iconbtn '+(CL.provider==='none'?'':CL.status==='sync'?'sync':CL.status==='err'?'err':'ok');b.textContent=CL.status==='sync'&&CL.provider!=='none'?'⟳':'☁';
+    b.title=CL.provider==='none'?'로그인 / 계정·저장':'☁ '+(CL.label||'연결됨')+(CL.status==='err'?' — '+CL.err:'');}
+  if(!$('#acct').hidden)renderAcct();
+}
+let aArmed='',aTimer=null;
+function renderAcct(){
+  const el=$('#aBody');if(!el)return;
+  const stat=CL.status==='sync'?'<span class="wait">⟳ 동기화 중…</span>':CL.status==='err'?`<span class="bad">⚠ ${CL.err}</span>`:CL.status==='ok'?`<span class="ok">✔ 저장됨 (${timeText(CL.last)})</span>`:'';
+  let h='';
+  if(CL.provider==='claude'){
+    h+=`<div class="asec"><h4>계정 연결됨</h4><div><b class="ok">✔ ${CL.label}</b></div>
+      <div class="note">이 게임은 <b>Claude 계정에 자동으로 저장</b>됩니다. 같은 Claude 계정으로 어느 기기에서 열어도 이어서 할 수 있어요. 따로 로그인할 필요가 없습니다.</div>
+      <div>${stat}</div>${CL.msg?`<div class="note">${CL.msg}</div>`:''}
+      <div class="row"><button class="btn enh" data-a="push">지금 저장</button><button class="btn ghost2" data-a="pull">${aArmed==='pull'?'정말 교체할까요? 한 번 더':'클라우드 기록으로 교체'}</button></div></div>`;
+  }else if(CL.provider==='gist'){
+    h+=`<div class="asec"><h4>GitHub 로그인됨</h4><div><b class="ok">✔ ${CL.label}</b></div>
+      <div class="note">기록이 내 GitHub의 <b>비공개 Gist</b>(<code>${GIST_FILE}</code>)에 자동으로 저장됩니다. 다른 기기에서 같은 방법으로 로그인하면 이어서 할 수 있어요.</div>
+      <div>${stat}</div>${CL.msg?`<div class="note">${CL.msg}</div>`:''}
+      <div class="row"><button class="btn enh" data-a="push">지금 저장</button><button class="btn ghost2" data-a="pull">${aArmed==='pull'?'정말 교체할까요? 한 번 더':'클라우드 기록으로 교체'}</button></div>
+      <div class="row"><button class="btn ghost2" data-a="logout">${aArmed==='logout'?'정말 로그아웃? 한 번 더':'로그아웃'}</button></div></div>`;
+  }else if(CL.webOK){
+    h+=`<div class="asec"><h4>GitHub로 로그인</h4>
+      <div class="note">로그인하면 기록이 <b>내 GitHub 계정(비공개 Gist)</b>에 자동 저장되어, 폰·PC 어디서든 이어서 할 수 있어요.</div>
+      <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=PokeForge" target="_blank" rel="noopener">여기를 눌러 토큰 만들기</a> (권한은 <b>gist</b>만 체크된 상태 그대로)</li><li>맨 아래 <b>Generate token</b>을 누르고 나온 <code>ghp_…</code> 문자열을 복사</li><li>아래 칸에 붙여넣고 로그인</li></ol>
+      <input type="password" id="aToken" placeholder="ghp_… 토큰 붙여넣기" autocomplete="off">
+      <div class="row"><button class="btn enh" data-a="login">GitHub로 로그인</button></div>
+      <div>${stat}</div>${CL.err&&CL.status!=='err'?`<div class="bad">${CL.err}</div>`:''}${CL.msg?`<div class="note">${CL.msg}</div>`:''}
+      <div class="note">토큰은 <b>이 기기의 브라우저에만</b> 저장되고, gist 권한만 있어 저장소나 다른 정보에는 접근하지 못합니다. 공용 기기에서는 사용 후 로그아웃하세요.</div></div>`;
+  }else{
+    h+=`<div class="asec"><h4>계정 저장을 쓸 수 없는 환경</h4><div class="note">${window.claude?'Claude에 로그인되어 있지 않거나 저장소에 접근할 수 없습니다.':'파일로 직접 연 페이지라 로그인이 안 됩니다. 웹사이트 주소로 열면 GitHub 로그인을 쓸 수 있어요.'} 아래 <b>백업 코드</b>로 기록을 옮길 수 있습니다.</div></div>`;
+  }
+  h+=`<div class="asec"><h4>백업 코드 (직접 옮기기)</h4><div class="note">로그인 없이도 기록을 복사해서 다른 기기에 붙여넣을 수 있어요.</div>
+    <div class="row"><button class="btn ghost2" data-a="copy">${aArmed==='copied'?'✔ 복사됨':'코드 복사'}</button></div>
+    <textarea id="aCode" placeholder="여기에 백업 코드(PF2:…)를 붙여넣고 아래 버튼을 누르세요"></textarea>
+    <div class="row"><button class="btn ghost2" data-a="import">${aArmed==='import'?'이 기기 기록이 바뀝니다. 한 번 더':'코드로 불러오기'}</button></div>
+    ${aArmed==='err'?'<div class="bad">코드를 읽지 못했습니다. 전체를 정확히 붙여넣었는지 확인하세요.</div>':''}${aArmed==='imported'?'<div class="ok">✔ 불러왔습니다.</div>':''}</div>`;
+  const keep=$('#aCode')?$('#aCode').value:'',tok=$('#aToken')?$('#aToken').value:'';
+  el.innerHTML=h;
+  if($('#aCode'))$('#aCode').value=keep;if($('#aToken'))$('#aToken').value=tok;
+}
+function arm(k,ms){aArmed=k;renderAcct();clearTimeout(aTimer);aTimer=setTimeout(()=>{if(aArmed===k){aArmed='';renderAcct();}},ms||3000);}
+function openAcct(){CL.msg=CL.msg||'';aArmed='';$('#acct').hidden=false;renderAcct();}
+function closeAcct(){$('#acct').hidden=true;}
+$('#aClose').onclick=closeAcct;
+$('#acct').addEventListener('click',e=>{if(e.target.id==='acct')closeAcct();});
+$('#btnCloud').onclick=openAcct;
+$('#aBody').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='login')return ghLogin($('#aToken').value);
+  if(a==='push'){CL.msg='';await cloudPush();return;}
+  if(a==='pull'){if(aArmed!=='pull')return arm('pull');aArmed='';await cloudPull(false);return;}
+  if(a==='logout'){if(aArmed!=='logout')return arm('logout');aArmed='';ghLogout();return;}
+  if(a==='copy'){
+    const code=await makeCode();
+    $('#aCode').value=code;
+    try{await navigator.clipboard.writeText(code);}catch(err){$('#aCode').select();}
+    arm('copied',2500);return;
+  }
+  if(a==='import'){
+    const txt=$('#aCode').value;
+    if(!txt.trim())return;
+    if(aArmed!=='import')return arm('import');
+    try{const o=await readCode(txt);if(!o||typeof o!=='object'||typeof o.gold!=='number')throw new Error('x');
+      aArmed='imported';applyRemote(o,'📋 백업 코드로 기록을 불러왔습니다.');save();renderAcct();
+    }catch(err){arm('err',4000);}
+    return;
+  }
+});
+
 /* 시작 */
 load();
 
-if(!(S.hist.length&&S.lv===S.hist.length-1&&S.hist.every(id=>BY[id])&&S.types.length)){newMon();}
-S.hist.forEach(id=>S.dex[id]=1);
-if(!S.next||!S.next.length||!S.next.every(c=>BY[c.id]))refreshNext();
-$('#autoRange').value=S.auto.target;$('#autoSell').checked=S.auto.sell;
-renderLog();render();loadSprites();initTitle();claimGrant();
+function normalizeState(){
+  if(!(S.hist.length&&S.lv===S.hist.length-1&&S.hist.every(id=>BY[id])&&S.types.length)){newMon();}
+  S.hist.forEach(id=>S.dex[id]=1);
+  if(!S.next||!S.next.length||!S.next.every(c=>BY[c.id]))refreshNext();
+  $('#autoRange').value=S.auto.target;$('#autoSell').checked=S.auto.sell;
+}
+normalizeState();
+renderLog();render();loadSprites();initTitle();
+cloudInit().then(()=>claimGrant());    // 클라우드 기록을 먼저 맞춘 뒤에 선물을 받는다
 </script>
 </body>
 </html>
