@@ -315,8 +315,8 @@ html,body{height:100%;overflow:hidden}
   .log{max-height:calc(2 * 1.35em + .8em)}
 }
 /* ---------- 보스전 ---------- */
-.tabs{grid-template-columns:repeat(6,1fr)}
-.tabs button{font-size:12px}
+.tabs{grid-template-columns:repeat(7,1fr)}
+.tabs button{font-size:12px;white-space:nowrap;letter-spacing:-.3px}
 .trophy{border-color:#ffe66d;background:linear-gradient(180deg,#2a2550,var(--panel))}
 .lockbtn{background:#ffffff14;color:var(--mute);box-shadow:none}
 .bosslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -371,6 +371,74 @@ html,body{height:100%;overflow:hidden}
   #bBody.battle .bt-side{flex:1 1 0;justify-content:center}
 }
 @media(max-height:460px){#boss{gap:4px;font-size:12px}.bt-boss img{max-height:120px}.pm img{width:34px;height:34px}.stances button{padding:6px 2px}}
+
+/* ---------- 실전 배틀 / 포켓몬센터 ---------- */
+.stars{display:inline-flex;letter-spacing:-1px;font-size:12px;vertical-align:middle;line-height:1}
+.stars .st{font-style:normal;color:#4a5280}
+.stars .st.f{color:#ffd23f}
+.stars .st.h{background:linear-gradient(90deg,#ffd23f 50%,#4a5280 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ord{position:absolute;top:-6px;left:-6px;background:var(--gold);color:#2b1c00;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;font-style:normal;z-index:1}
+.pc{position:relative}
+.fhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.lvc{font-size:12px;font-weight:800;color:var(--mute)}
+.hpt{color:var(--mute);font-size:11px;font-weight:700;text-align:center}
+.foedots{display:flex;gap:5px;justify-content:center;min-height:9px}
+.foedots i{width:9px;height:9px;border-radius:50%;background:#5b648f}.foedots i.cur{background:#fbbf24}.foedots i.ko{background:#ef4444;opacity:.4}
+.mine{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 8px;flex:none}
+.mine img{width:52px;height:52px;image-rendering:pixelated;object-fit:contain;flex:none}
+.mine .mi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mine b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mine small{font-size:10px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mine .mab{color:#a5b4fc}
+.mine .mhp{height:8px;background:#0007;border-radius:99px;overflow:hidden}
+.mine .mhp i{display:block;height:100%;width:100%;transition:width .5s,background .3s;background:#4ade80}
+.bhp i{transition:width .5s,background .3s}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}
+.mvb{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 78%,#000),color-mix(in srgb,var(--tc) 48%,#000));border-radius:10px;padding:7px 8px;text-align:left;line-height:1.2;border:1px solid #fff3;color:#fff;text-shadow:0 1px 2px #0009;min-width:0}
+.mvb b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mvb small{font-size:10px;opacity:.92;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ef.up{color:#bbf7d0}.ef.dn{color:#fed7aa}.ef.no{color:#fecaca}
+.bparty{grid-template-columns:repeat(4,1fr);flex:none}
+button.pm{color:var(--text);font:inherit}
+.bparty .pm img{width:34px;height:34px}
+.pm.act{border-color:var(--gold)}
+.pm.pick{border-color:#4ade80;animation:blink2 .9s steps(2,jump-none) infinite}
+.pm.auto{justify-content:center}.pm.auto.on{background:#14532d;border-color:#4ade80}
+.pm.auto b{font-size:12px}
+#bBody.battle .log{flex:none;margin:0}
+.pslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pslot{position:relative;background:#0003;border:2px solid var(--gold);border-radius:12px;padding:6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;min-width:0}
+.pslot img{width:48px;height:48px;image-rendering:pixelated;object-fit:contain}
+.pslot b{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pslot small{color:var(--mute);font-size:11px}
+.pslot.empty{border:2px dashed var(--line);color:var(--mute);font-size:12px;cursor:default;justify-content:center;min-height:64px}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.cc{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.cc img{width:52px;height:52px;image-rendering:pixelated;object-fit:contain}
+.cc b{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc small{font-size:10px;color:var(--mute)}
+.cc.sel{border-color:var(--gold);background:#ffd23f22}
+.cc.inp::after{content:'출전';position:absolute;top:3px;right:4px;font-size:9px;font-weight:800;background:#4ade80;color:#053b1b;border-radius:6px;padding:0 4px}
+.cedit{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.chead{display:flex;gap:10px;align-items:center}.chead img{width:80px;height:80px;image-rendering:pixelated;object-fit:contain}
+.chead h3{font-size:18px}.chead small{color:var(--mute);font-size:13px}
+.stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stat4>div{background:#0003;border-radius:10px;padding:6px;text-align:center}
+.stat4 small{display:block;color:var(--mute);font-size:11px}.stat4 b{font-size:16px;font-variant-numeric:tabular-nums}
+.cedit .sec small{color:var(--mute);font-weight:600;font-size:11px}
+.abs{display:grid;gap:6px}
+.abbtn{background:#0003;border:2px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.abbtn.on{border-color:var(--gold);background:#ffd23f22}.abbtn small{color:#a5b4fc;font-size:12px;text-align:right}
+.mvslots{display:grid;gap:6px}
+.mvslot{position:relative;display:flex;align-items:center;gap:8px;background:#0003;border-left:5px solid var(--tc,#555);border-radius:10px;padding:6px 8px;cursor:pointer}
+.mvslot.empty{cursor:default;border-left-color:var(--line);opacity:.8}
+.mvslot em{font-style:normal;font-weight:900;color:var(--gold);width:16px;flex:none}
+.mvn{display:flex;flex-direction:column;min-width:0}.mvn b{font-size:14px}.mvn small{font-size:11px;color:var(--mute)}
+.mvslot .up{margin-left:auto;background:var(--panel2);border-radius:8px;padding:4px 9px;flex:none}
+.mvpool{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.mvp{background:#0003;border-left:5px solid var(--tc);border-radius:10px;padding:6px 8px;text-align:left;color:var(--text)}
+.mvp.on{background:#ffd23f22;outline:2px solid var(--gold)}.mvp.lock{opacity:.4}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+@media(max-height:460px){
+  .mine{padding:4px 6px}.mine img{width:38px;height:38px}.mvb{padding:4px 6px}.mvb b{font-size:12px}.bparty .pm img{width:24px;height:24px}.pm{padding:3px}
+  #bBody.battle .bt-side{gap:4px}.fhead h2{font-size:15px}.bwarn{font-size:11px;min-height:1.1em}
+}
 /* ---------- 목숨 / 트레이너 습격 ---------- */
 .lives{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:15px;color:#ff5d73;letter-spacing:1px;white-space:nowrap}
 .lives small{font-size:10px;color:var(--mute);letter-spacing:0;font-weight:700}
@@ -384,7 +452,7 @@ html,body{height:100%;overflow:hidden}
 @keyframes warnIn{from{transform:translate(-50%,-30px);opacity:0}}
 .rwrap{align-items:center;text-align:center}
 @media(max-width:430px){.hud{gap:5px;padding:4px 8px}.hud .btn.work{min-width:0;padding:3px 6px}.hud .gold b{font-size:clamp(15px,5vw,19px)}.hud .gold .coin{font-size:14px}.hud .best{font-size:9px}.hud .best b{font-size:12px}.hud .iconbtn{padding:3px 6px}.lives{font-size:12px;letter-spacing:0}.lives small{font-size:9px}}
-@media(max-height:460px){.top .hud{flex:1 1 56%;flex-wrap:nowrap}.top .tabs{flex:1 1 44%}.tabs button{font-size:12px;padding:5px 1px}.hud .btn.work{min-width:0;padding:2px 6px}.hud .btn.work small{display:none}.hud .gold b{font-size:clamp(14px,3.4vh,18px)}}
+@media(max-height:460px){.top .hud{flex:1 1 52%;flex-wrap:nowrap}.top .tabs{flex:1 1 48%}.tabs button{font-size:11px;padding:5px 0}.hud .btn.work{min-width:0;padding:2px 6px}.hud .btn.work small{display:none}.hud .gold b{font-size:clamp(14px,3.4vh,18px)}}
 /* ---------- 계정 / 저장 ---------- */
 #title .tlogin{font-family:'DotGothic16','Noto Sans KR',sans-serif;font-size:14px;color:#fff;background:#0a1a5acc;border:2px solid #fff;padding:6px 14px;box-shadow:3px 3px 0 #0a1a5a;cursor:pointer}
 #btnCloud{opacity:.8}
@@ -444,6 +512,7 @@ html,body{height:100%;overflow:hidden}
       <button data-t="main" class="on">강화</button>
       <button data-t="shop">상점</button>
       <button data-t="boss">보스전</button>
+      <button data-t="center">센터</button>
       <button data-t="bag">가방</button>
       <button data-t="dex">도감</button>
       <button data-t="stats">기록</button>
@@ -495,6 +564,9 @@ html,body{height:100%;overflow:hidden}
 
   <!-- 가방 -->
   <section class="tab" id="tab-boss"></section>
+
+  <!-- 포켓몬센터 -->
+  <section class="tab" id="tab-center"></section>
 
   <!-- 가방 -->
   <section class="tab" id="tab-bag"></section>
@@ -688,12 +760,12 @@ const SFX={
 const DEF=()=>({
   gold:200,lv:0,shiny:false,best:0,
   hist:[],types:[],next:[],bag:[],
-  savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false},
+  savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false,streak:0,bossWins:0},party:[],setup:{},
   inv:{protect:1,lucky:0,sure:0,ball:0,master:0},
   up:{luck:0,sell:0,save:0,start:0,shiny:0,box:0},
   autoUnlocked:false,auto:{target:10,sell:true},
   armed:{protect:true,lucky:false,sure:false},
-  stats:{raidWin:0,raidLose:0,gameover:0,boss:0,bossWin:0,stored:0,tries:0,ok:0,great:0,fail:0,drop:0,lost:0,sold:0,earned:0,spent:0,shinies:0,work:0,top:0},
+  stats:{raidWin:0,raidLose:0,raidBoss:0,gameover:0,boss:0,bossWin:0,stored:0,tries:0,ok:0,great:0,fail:0,drop:0,lost:0,sold:0,earned:0,spent:0,shinies:0,work:0,top:0},
   dex:{},log:[]
 });
 let S=DEF();
@@ -917,7 +989,7 @@ function render(){
   $('#autoBox').hidden=!S.autoUnlocked;
   $('#autoT').textContent=$('#autoRange').value;
   $('#workSub').textContent=workCd>0?`${(workCd/1000).toFixed(1)}초`:`+₽${fmt(workPay())}`;
-  renderLives();renderShop();renderBoss();renderBag();renderDex();renderStats();
+  renderLives();renderShop();renderBoss();renderCenter();renderBag();renderDex();renderStats();
 }
 function activeTab(){return document.querySelector('.tab.on').id;}
 
@@ -1000,7 +1072,7 @@ function renderStats(){
   $('#tab-stats').innerHTML=`<div class="stats">${rows.map(r=>`<div>${r[0]}</div><div>${r[1]}</div>`).join('')}</div>
     <button class="btn enh" id="btnAcct" style="width:100%">☁ 계정 · 저장 관리 (로그인 / 백업 코드)</button>
     <button class="btn danger" id="btnReset">${resetArmed?'정말 삭제할까요? 한 번 더 누르세요':'데이터 초기화'}</button>
-    <div class="note"><b>목숨·트레이너 습격</b> 목숨은 3개입니다. 판매·보관·도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 오고, 2번째에 미리 경고가 뜹니다. 이기면 돈을 받고, 지면 목숨이 1개 줄며, 목숨이 0이 되면 GAME OVER(골드 절반 손실)입니다. 습격 5번 승리마다 목숨 +1(최대 3). 습격 기록: 승 ${st.raidWin} · 패 ${st.raidLose} · 게임오버 ${st.gameover}<br><br>진행 상황은 이 기기에 자동 저장되고, 로그인하면 계정에도 저장됩니다. 판매가는 해당 레벨까지 가는 평균 강화 비용을 기준으로 정해져 있고, 높은 레벨일수록 파괴 위험이 큽니다. 상점의 지닌 물건으로 기대 수익을 끌어올리세요.</div>`;
+    <div class="note"><b>목숨·트레이너 습격</b> 목숨은 3개입니다. 판매·보관·도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 오고, 2번째에 미리 경고가 뜹니다. 싸움은 포켓몬식 실전 배틀(기술 4개·특성·타입 상성)입니다. 이기면 돈을 받고, 지면 목숨이 1개 줄며, 목숨이 0이 되면 GAME OVER(골드 절반 손실)입니다. 트레이너를 5번 이기면 훨씬 강한 보스몹이 나타납니다. 습격 5번 승리마다 목숨 +1(최대 3). 습격 기록: 승 ${st.raidWin} · 패 ${st.raidLose} · 보스몹 ${st.raidBoss||0} · 게임오버 ${st.gameover}<br><br>진행 상황은 이 기기에 자동 저장되고, 로그인하면 계정에도 저장됩니다. 판매가는 해당 레벨까지 가는 평균 강화 비용을 기준으로 정해져 있고, 높은 레벨일수록 파괴 위험이 큽니다. 상점의 지닌 물건으로 기대 수익을 끌어올리세요.</div>`;
 }
 
 /* =========================================================
@@ -1350,46 +1422,227 @@ async function claimGrant(){
 }
 
 /* =========================================================
-   보스전 — 초전설 25종과 싸워 이기면 포획 기회가 1번 생긴다
-   파티: 가방 + 지금 포켓몬 중 최대 3마리. 한 라운드마다 태세(전력/균형/방어)를 고른다.
-   가방 패시브: 성공 확률→공격력, 대성공 비율→급소 확률, 하락·파괴 완화→받는 피해 감소
+   실전 배틀 — 포켓몬식 턴제 (기술 4개 · 특성 · 타입 상성 · 속도 순서 · 교체)
+   · 능력치(체력·공격·방어·속도)는 종족값과 '강화 단계'에 비례해서 커진다. 높은 단계일수록 강한 기술도 배운다.
+   · 종족값 합계만 알고 있으므로, 능력치 배분은 포켓몬마다 정해진 비율(도감번호로 고정)로 나눈다.
+   · 초전설 보스전 3 대 1 / 트레이너 습격 3 대 3 / 트레이너를 5번 이기면 보스몹 습격.
+   · 포켓몬센터에서 출전 파티, 기술 4개, 특성을 고른다.
 ========================================================= */
-const BOSS_UNLOCK=20, BP=0.5, BA=0.9, BOSS_HP=11.5, CATCH_LV=28;
+const BOSS_UNLOCK=20, CATCH_LV=28;
 const TCH={1:{h:[6,9],z:[8]},10:{d:[12,15,7,9],h:[10,11,6,16]},11:{d:[10,5,6],h:[11,12,16]},13:{d:[11,3],h:[13,12,16],z:[5]},
   12:{d:[11,5,6],h:[10,12,4,3,7,16,9]},15:{d:[12,5,3,16],h:[10,11,15,9]},2:{d:[1,15,6,17,9],h:[4,3,14,7,18],z:[8]},
   4:{d:[12,18],h:[4,5,6,8],z:[9]},5:{d:[10,13,4,6,9],h:[12,7],z:[3]},3:{d:[12,2,7],h:[13,6,9]},14:{d:[2,4],h:[14,9],z:[17]},
   7:{d:[12,14,17],h:[10,2,4,3,8,9,18]},6:{d:[10,15,3,7],h:[2,5,9]},8:{d:[14,8],h:[17],z:[1]},16:{d:[16],h:[9],z:[18]},
   17:{d:[14,8],h:[2,17,18]},9:{d:[15,6,18],h:[10,11,13,9]},18:{d:[2,16,17],h:[10,4,9]}};
 function tMult(a,defTypes){let m=1;const c=TCH[a]||{};for(const t of defTypes){if(c.z&&c.z.includes(t)){m*=0;continue;}if(c.d&&c.d.includes(t))m*=2;if(c.h&&c.h.includes(t))m*=.5;}return m;}
-const bestMult=(atk,def)=>Math.max(.25,...atk.map(a=>tMult(a,def)));
-const STANCE={all:{a:1.35,t:1.35},bal:{a:1,t:1},def:{a:.55,t:.45}};
-function mkMember(e){
-  const d=BY[e.id];
-  return{id:e.id,name:d.n,types:d.t,lv:e.lv,shiny:!!e.shiny,atk:d.bst*(.55+e.lv*.025)*(e.shiny?1.1:1),max:Math.round(d.bst*(2.2+e.lv*.06)),hp:Math.round(d.bst*(2.2+e.lv*.06))};
+const bestMult=(atk,def)=>atk.length?Math.max(.25,...atk.map(a=>tMult(a,def))):1;
+
+/* ---------- 기술 ---------- */
+const MVN={1:['몸통박치기','필살앞니','이판사판태클','기가임팩트'],2:['마하펀치','태권당수','크로스촙','인파이트'],3:['쪼기','날개치기','제비반환','브레이브버드'],
+  4:['독침','독찌르기','크로스포이즌','더스트슈트'],5:['진흙뿌리기','뼈다귀치기','대지의힘','지진'],6:['돌떨구기','락블라스트','스톤에지','암석폭격'],
+  7:['벌레먹음','더블니들','시저크로스','메가혼'],8:['핥기','섀도크루','야습','고스트다이브'],9:['메탈크로','아이언헤드','아이언테일','메테오드라이브'],
+  10:['불꽃세례','화염방사','열풍','오버히트'],11:['물대포','거품광선','파도타기','하이드로펌프'],12:['덩굴채찍','잎날가르기','에너지볼','솔라빔'],
+  13:['전기쇼크','10만볼트','번개','볼트크래시'],14:['염동력','사이코쇼크','사이코키네시스','미래예지'],15:['얼음뭉치','냉동빔','눈보라','프리즈볼트'],
+  16:['용의숨결','용의파동','드래곤다이브','용성군'],17:['물어뜯기','악의파동','깨물어부수기','암흑강타'],18:['요정의바람','드레인키스','매지컬샤인','문포스']};
+const MVT=[{p:50,acc:100,pp:32,lv:0},{p:75,acc:100,pp:24,lv:6},{p:100,acc:95,pp:16,lv:14},{p:125,acc:90,pp:8,lv:24}];   // 강화 단계(lv)가 오르면 센 기술을 배운다
+const MVD={};
+for(let t=1;t<=18;t++)MVN[t].forEach((n,k)=>{const x=MVT[k];MVD[`a${t}_${k}`]={id:`a${t}_${k}`,n,t,k:'atk',p:x.p,acc:x.acc,pp:x.pp,lv:x.lv,pri:0};});
+Object.assign(MVD,{
+  q1:{id:'q1',n:'전광석화',t:1,k:'atk',p:45,acc:100,pp:20,lv:2,pri:1,d:'반드시 먼저 공격한다'},
+  u1:{id:'u1',n:'칼춤',t:1,k:'buff',pp:3,lv:4,pri:0,d:'공격 +40% (최대 3단계)'},
+  u2:{id:'u2',n:'철벽',t:9,k:'guard',pp:3,lv:3,pri:4,d:'이번 턴 받는 피해 75% 감소 (연속 사용 불가)'},
+  u3:{id:'u3',n:'자기재생',t:12,k:'heal',pp:2,lv:8,pri:0,d:'최대 체력의 45% 회복'},
+  sg:{id:'sg',n:'발버둥',t:1,k:'atk',p:50,acc:100,pp:99,lv:0,pri:0,recoil:.25,d:'기술이 바닥나면 쓴다. 반동 피해'}
+});
+function h32(n){n=Math.imul(n^0x9e3779b9,0x85ebca6b);n^=n>>>13;n=Math.imul(n,0xc2b2ae35);n^=n>>>16;return n>>>0;}
+const hf=(id,k)=>h32(id*131+k*977)/4294967296;
+const covOf=id=>{const T=BY[id].t;let c=1+Math.floor(hf(id,9)*18);for(let i=0;i<2&&T.includes(c);i++)c=c%18+1;return c;};
+const learnCache={};
+function learnable(id){      // 배울 수 있는 기술: 자기 타입 4단계 + 노말 초반 기술 + 다른 타입 기술 1종 + 전광석화·보조기
+  if(learnCache[id])return learnCache[id];
+  const d=BY[id],s=[];
+  d.t.forEach(t=>{for(let k=0;k<4;k++)s.push(`a${t}_${k}`);});
+  s.push('a1_0','a1_1');
+  const cv=covOf(id);s.push(`a${cv}_1`,`a${cv}_2`);
+  s.push('q1','u1','u2','u3');
+  return learnCache[id]=[...new Set(s)];
 }
-function mkBoss(id){const d=BY[id];return{id,name:d.n,types:d.t,atk:d.bst,max:Math.round(d.bst*BOSS_HP),hp:Math.round(d.bst*BOSS_HP),bst:d.bst};}
-/* 한 라운드를 계산한다 (화면과 시뮬레이션이 같이 쓴다) */
-function bossRound(st,stance,rnd){
-  const SC=STANCE[stance],pt=PT(),crit=.06+pt.great/100*1.5,dr=Math.min(.3,pt.keep/200),rb=1+pt.rate/100,ev=[];
-  const alive=()=>st.party.filter(m=>m.hp>0);
-  let total=0;
-  for(const m of alive()){
-    const mult=bestMult(m.types,st.boss.types),c=rnd()<crit;
-    const dmg=Math.round(m.atk*BP*mult*SC.a*rb*(.9+rnd()*.2)*(c?1.5:1));
-    total+=dmg;ev.push({t:'hit',m,dmg,mult,crit:c});
+const moveScore=(id,mv)=>mv.p*(BY[id].t.includes(mv.t)?1.5:1)*mv.acc/100;
+function defaultMoves(id,lv){   // 기본 배치: 서로 다른 타입의 센 공격기 3개 + 회복/철벽/전광석화
+  const un=learnable(id).map(k=>MVD[k]).filter(m=>m.lv<=lv);
+  const atk=un.filter(m=>m.k==='atk'&&m.id!=='q1').sort((a,b)=>moveScore(id,b)-moveScore(id,a));
+  const out=[],seen=new Set();
+  atk.forEach(m=>{if(out.length<3&&!seen.has(m.t)){seen.add(m.t);out.push(m.id);}});
+  atk.forEach(m=>{if(out.length<3&&!out.includes(m.id))out.push(m.id);});
+  const u=['u3','u2','q1'].find(k=>un.some(m=>m.id===k));
+  if(u)out.push(u);else{const x=atk.find(m=>!out.includes(m.id));if(x)out.push(x.id);}
+  return out;
+}
+function movesOf(id,lv){      // 센터에서 정한 기술(습득 가능한 것만). 없으면 기본 배치
+  const L=learnable(id),sv=(S.setup[id]||{}).mv;
+  let m=(Array.isArray(sv)?sv:[]).filter((k,i,a)=>MVD[k]&&L.includes(k)&&MVD[k].lv<=lv&&a.indexOf(k)===i).slice(0,4);
+  if(!m.length)return defaultMoves(id,lv);
+  if(!m.some(k=>MVD[k].k==='atk')){const a=defaultMoves(id,lv).find(k=>MVD[k].k==='atk');if(a){if(m.length>=4)m.pop();m.push(a);}}
+  return m;
+}
+const setupOf=id=>(S.setup[id]=S.setup[id]||{});
+
+/* ---------- 특성 → 실전 효과 ---------- */
+const BAB={rate:t=>({atk:1+.06*t}),great:t=>({crit:.05*t}),keep:t=>({dr:.05*t}),save:t=>({spd:1+.07*t}),sell:t=>({hp:1+.06*t}),
+  refund:t=>({regen:.03*t}),shiny:t=>({eva:.04*t}),work:t=>({first:.1*t}),start:t=>({atk:1+.03*t,spd:1+.03*t})};
+const BABT={rate:t=>`공격 +${6*t}%`,great:t=>`급소율 +${5*t}%p`,keep:t=>`받는 피해 −${5*t}%`,save:t=>`속도 +${7*t}%`,sell:t=>`체력 +${6*t}%`,
+  refund:t=>`매 턴 체력 ${3*t}% 회복`,shiny:t=>`상대 기술 명중 −${4*t}%p`,work:t=>`첫 공격 위력 +${10*t}%`,start:t=>`공격·속도 +${3*t}%`};
+const abList=id=>(SPAB[id-1]||[]).map(i=>({i,name:ABIL[i][0],kind:ABIL[i][1],tier:ABIL[i][2]}));
+function abOf(id){const l=abList(id);if(!l.length)return null;const sv=(S.setup[id]||{}).ab;return l.find(a=>a.i===sv)||l[0];}
+const abFx=a=>Object.assign({atk:1,spd:1,hp:1,crit:0,dr:0,regen:0,eva:0,first:0},a?BAB[a.kind](a.tier):{});
+
+/* ---------- 능력치: 강화 단계에 비례 ---------- */
+const LVM=lv=>1+lv*.065;
+const KD=.32,HPK=1.05;
+function statsOf(id,lv,shiny){
+  const d=BY[id],b=d.bst/6,m=LVM(lv)*(shiny?1.08:1);
+  let wa=.7+hf(id,1)*.6,wd=.7+hf(id,2)*.6,ws=.7+hf(id,3)*.6;const k=3/(wa+wd+ws);wa*=k;wd*=k;ws*=k;
+  const wh=.85+hf(id,4)*.3;
+  return{hp:Math.round(b*wh*m*HPK),atk:Math.round(b*wa*m),def:Math.round(b*wd*m),spd:Math.round(b*ws*m)};
+}
+const starsOf=bst=>Math.max(.5,Math.min(5,Math.round(bst/600*5*2)/2));   // 종족값 합계 600 이상이면 별 5개
+function starHTML(bst){
+  const v=starsOf(bst);let h='';
+  for(let i=1;i<=5;i++)h+=`<i class="st${v>=i?' f':v>=i-.5?' h':''}">★</i>`;
+  return `<span class="stars" title="종족값 합계 ${bst}">${h}</span>`;
+}
+
+function mkBattler(o){
+  const d=BY[o.id],s=statsOf(o.id,o.lv,o.shiny),ab=o.ab===undefined?abOf(o.id):o.ab,fx=abFx(ab),sm=o.sm||1;
+  const hp=Math.round(s.hp*fx.hp*(o.hm||1)*sm);
+  return{id:o.id,name:d.n,label:o.label||d.n,types:d.t,lv:o.lv,shiny:!!o.shiny,max:hp,hp,atk:s.atk*fx.atk*sm,def:s.def*sm,spd:s.spd*fx.spd*sm,ab,fx,
+    mv:(o.mv||movesOf(o.id,o.lv)).map(k=>({id:k,pp:o.inf?99:MVD[k].pp})),stage:0,guard:false,lg:false,first:true,side:o.side||'p'};
+}
+
+/* ---------- 전투 엔진 (화면과 시뮬레이션이 같이 쓴다) ---------- */
+const stageMul=s=>1+.4*s;
+function strike(a,d,mv,rnd,charged){
+  if(rnd()>=mv.acc/100*(1-d.fx.eva))return{miss:true,dmg:0,mult:1,crit:false};
+  const mult=tMult(mv.t,d.types);
+  if(mult===0)return{miss:false,dmg:0,mult:0,crit:false};
+  const stab=a.types.includes(mv.t)?1.5:1,crit=rnd()<.0625+a.fx.crit;
+  const A=a.atk*stageMul(a.stage),ratio=Math.max(.5,Math.min(2,A/d.def));
+  let dmg=mv.p/100*A*ratio*KD*mult*stab*(.85+rnd()*.15)*(crit?1.5:1)*(1-Math.min(.5,d.fx.dr));
+  if(a.first&&a.fx.first)dmg*=1+a.fx.first;
+  if(charged)dmg*=1.5;
+  if(d.guard)dmg*=.25;
+  return{miss:false,dmg:Math.max(1,Math.round(dmg)),mult,crit};
+}
+function foeChoose(st,rnd){
+  const f=st.foes[st.fi],p=st.party[st.pi];
+  const opts=f.mv.map((m,i)=>({i,mv:MVD[m.id],pp:m.pp})).filter(x=>x.pp>0&&x.mv.k==='atk');
+  if(!opts.length)return -1;
+  const sc=x=>x.mv.p*tMult(x.mv.t,p.types)*(f.types.includes(x.mv.t)?1.5:1)*x.mv.acc/100;
+  opts.sort((a,b)=>sc(b)-sc(a));
+  const top=opts.filter(x=>sc(x)>=sc(opts[0])*.8);
+  return (rnd()<.12?opts[Math.floor(rnd()*opts.length)]:top[Math.floor(rnd()*top.length)]).i;
+}
+const chargedTurn=st=>!!st.charge&&st.turn%3===0;
+function battleTurn(st,cmd,rnd){
+  const ev=[],P=()=>st.party[st.pi],F=()=>st.foes[st.fi],charged=chargedTurn(st);
+  const acts=[];
+  if(cmd.type==='switch'){P().stage=0;P().guard=false;st.pi=cmd.to;P().stage=0;ev.push({t:'send',side:'p',b:P(),sw:true});}
+  else{const slot=P().mv[cmd.i];acts.push({side:'p',mv:slot?MVD[slot.id]:MVD.sg,slot});}
+  const fi=foeChoose(st,rnd),fslot=fi<0?null:F().mv[fi];
+  acts.push({side:'f',mv:fslot?MVD[fslot.id]:MVD.sg,slot:fslot});
+  const spd=a=>(a.side==='p'?P():F()).spd;
+  acts.sort((a,b)=>b.mv.pri-a.mv.pri||spd(b)-spd(a)||rnd()-.5);
+  for(const a of acts){
+    const me=a.side==='p'?P():F(),tg=a.side==='p'?F():P(),mv=a.mv;
+    if(me.hp<=0||tg.hp<=0)continue;
+    if(a.slot&&a.slot.pp>0)a.slot.pp--;
+    if(mv.k==='atk'){
+      const ch=a.side==='f'&&charged,r=strike(me,tg,mv,rnd,ch);
+      if(!r.miss)tg.hp=Math.max(0,tg.hp-r.dmg);
+      me.first=false;
+      ev.push({t:'hit',side:a.side,me,tg,mv,miss:r.miss,dmg:r.dmg,mult:r.mult,crit:r.crit,charged:ch,hp:tg.hp});
+      if(tg.hp<=0)ev.push({t:'faint',side:a.side==='p'?'f':'p',b:tg});
+      if(mv.recoil){const rc=Math.max(1,Math.round(me.max*mv.recoil));me.hp=Math.max(0,me.hp-rc);ev.push({t:'recoil',side:a.side,me,dmg:rc,hp:me.hp});if(me.hp<=0)ev.push({t:'faint',side:a.side,b:me});}
+    }else if(mv.k==='buff'){me.stage=Math.min(3,me.stage+1);ev.push({t:'buff',side:a.side,me});}
+    else if(mv.k==='guard'){if(me.lg)ev.push({t:'fail',side:a.side,me});else{me.guard=true;ev.push({t:'guard',side:a.side,me});}}
+    else if(mv.k==='heal'){const h=Math.min(me.max-me.hp,Math.round(me.max*.45));me.hp+=h;ev.push({t:'heal',side:a.side,me,amt:h,hp:me.hp});}
   }
-  st.boss.hp=Math.max(0,st.boss.hp-total);
-  if(st.boss.hp<=0){ev.push({t:'win'});return ev;}
-  const special=st.round%3===0,al=alive();
-  const targets=special?al:[al[Math.floor(rnd()*al.length)]];
-  for(const m of targets){
-    const mult=bestMult(st.boss.types,m.types);
-    let dmg=st.boss.atk*BA*mult*SC.t*(1-dr)*(.9+rnd()*.2);if(special)dmg*=.8;
-    dmg=Math.round(dmg);m.hp=Math.max(0,m.hp-dmg);ev.push({t:'boss',m,dmg,mult,special});
+  if(F().hp<=0){
+    if(st.fi<st.foes.length-1){st.fi++;ev.push({t:'send',side:'f',b:F()});}
+    else{st.over='win';ev.push({t:'end',win:true});return ev;}
   }
-  if(!alive().length)ev.push({t:'lose'});
+  if(P().hp<=0){
+    if(st.party.some(m=>m.hp>0))st.needSwitch=true;
+    else{st.over='lose';ev.push({t:'end',win:false});return ev;}
+  }
+  for(const b of [P(),F()]){
+    if(b.hp>0&&b.fx.regen){const h=Math.min(b.max-b.hp,Math.max(1,Math.round(b.max*b.fx.regen)));if(h>0){b.hp+=h;ev.push({t:'regen',side:b.side,me:b,amt:h,hp:b.hp});}}
+    b.lg=b.guard;b.guard=false;
+  }
+  st.turn++;
   return ev;
 }
+function playerSend(st,to){st.pi=to;st.party[to].stage=0;st.needSwitch=false;return[{t:'send',side:'p',b:st.party[to]}];}
+const matchup=(m,foe)=>{   // 내 포켓몬이 상대에게 얼마나 유리한가
+  const at=m.mv.map(x=>MVD[x.id]).filter(x=>x.k==='atk').map(x=>x.t);
+  return bestMult(at,foe.types)/Math.max(.5,Math.min(2,bestMult(foe.mv.map(x=>MVD[x.id]).map(x=>x.t),m.types)));
+};
+function pickSend(st){   // 쓰러진 뒤 내보낼 포켓몬 (자동 선택)
+  const f=st.foes[st.fi];let best=-1,bv=-1;
+  st.party.forEach((m,i)=>{if(m.hp<=0||i===st.pi)return;const v=matchup(m,f)*(m.hp/m.max+.5)*m.atk;if(v>bv){bv=v;best=i;}});
+  return best;
+}
+function autoCmd(st){      // 자동 전투용 (내 포켓몬의 행동)
+  const p=st.party[st.pi],f=st.foes[st.fi],ch=chargedTurn(st);
+  const opts=p.mv.map((m,i)=>({i,mv:MVD[m.id],pp:m.pp})).filter(x=>x.pp>0);
+  if(!opts.length)return{type:'move',i:-1};
+  const sc=x=>x.mv.p*tMult(x.mv.t,f.types)*(p.types.includes(x.mv.t)?1.5:1)*x.mv.acc/100+(x.mv.pri>0?8:0);
+  const guard=opts.find(x=>x.mv.k==='guard'),heal=opts.find(x=>x.mv.k==='heal'),buff=opts.find(x=>x.mv.k==='buff');
+  if(ch&&guard&&!p.lg)return{type:'move',i:guard.i};
+  if(heal&&p.hp<p.max*.38)return{type:'move',i:heal.i};
+  if(buff&&p.stage<2&&p.hp>p.max*.6&&f.hp>f.max*.5)return{type:'move',i:buff.i};
+  const atk=opts.filter(x=>x.mv.k==='atk').sort((a,b)=>sc(b)-sc(a));
+  return{type:'move',i:atk.length?atk[0].i:opts[0].i};
+}
+
+/* ---------- 상대 팀 만들기 ---------- */
+const fsm=n=>Math.min(1.15,.85+.01*n);                 // 습격 횟수에 따른 상대 능력 배율 (처음엔 조금 약하고 서서히 강해진다)
+let BM_HP=1.6,BM_SM=1.0;
+function foeMovesFor(id,lv){   // 상대의 기술: 자기 타입 위주의 센 공격기 4개
+  const un=learnable(id).map(k=>MVD[k]).filter(m=>m.k==='atk'&&m.lv<=lv&&m.id!=='q1').sort((a,b)=>moveScore(id,b)-moveScore(id,a));
+  const out=[],cnt={};
+  un.forEach(m=>{if(out.length<4&&(cnt[m.t]||0)<2){cnt[m.t]=(cnt[m.t]||0)+1;out.push(m.id);}});
+  return out;
+}
+const mkFoe=(id,lv,o)=>mkBattler(Object.assign({id,lv,side:'f',ab:null,mv:foeMovesFor(id,lv),inf:true},o||{}));
+function strongest3(){        // 내 파티 수준: 가진 포켓몬 중 가장 센 3마리 (출전 선택과 무관)
+  const cs=candidates().map(c=>({c,p:BY[c.id].bst*LVM(c.lv)})).sort((a,b)=>b.p-a.p).slice(0,3);
+  return{lv:cs.reduce((a,x)=>a+x.c.lv,0)/cs.length,bst:cs.reduce((a,x)=>a+BY[x.c.id].bst,0)/cs.length};
+}
+const pickN=(arr,n)=>shuffle(arr).slice(0,n);
+function legendTeam(id){return[mkFoe(id,LEG_LV,{hm:LEG_HP,sm:LEG_SM})];}
+let LEG_LV=26,LEG_HP=2.2,LEG_SM=1.0;
+function makeRaid(n,isBoss){
+  const {lv,bst}=strongest3();
+  const trainer=TRAINER_NAMES[Math.floor(Math.random()*TRAINER_NAMES.length)];
+  if(isBoss){
+    let pool=DEX.filter(x=>!specialKind(x)&&x.bst>=Math.max(480,bst*1.12)&&x.bst<=bst*1.5+60);
+    if(!pool.length)pool=DEX.filter(x=>!specialKind(x)&&x.bst>=480);
+    const ace=pool[Math.floor(Math.random()*pool.length)],L=Math.round(lv)+2;
+    const label='보스몹 '+ace.n;
+    return{foes:[mkFoe(ace.id,L,{hm:BM_HP,sm:fsm(n)*BM_SM,label})],label,charge:true,boss:true};
+  }
+  let pool=DEX.filter(x=>!specialKind(x)&&x.bst>=bst*.88&&x.bst<=bst*1.12+10);
+  if(pool.length<3)pool=DEX.filter(x=>!specialKind(x)&&x.bst>=bst*.8&&x.bst<=bst*1.3+20);
+  const L=Math.max(1,Math.round(lv)),mons=pickN(pool,3);
+  const foes=mons.map((x,i)=>mkFoe(x.id,L+(i===mons.length-1?1:0),{sm:fsm(n)}));
+  return{foes,label:trainerTitle(n)+' '+trainer,charge:false,boss:false};
+}
+
+/* =========================================================
+   보스전 — 초전설 25종과 싸워 이기면 포획 기회가 1번 생긴다
+   파티: 가방 + 지금 포켓몬 중 최대 3마리 (포켓몬센터에서 정한 파티·기술·특성 그대로)
+========================================================= */
 const caughtIds=()=>S.bag.filter(b=>b.locked).map(b=>b.id);
 const bossUnlocked=()=>S.best>=BOSS_UNLOCK;
 const arrow=m=>m>1?'<span class="adv up">▲</span>':m<1?'<span class="adv dn">▼</span>':'';
@@ -1399,13 +1652,13 @@ function renderBoss(){
   const got=new Set(caughtIds()),ids=[...BOX_LEGEND].sort((a,b)=>a-b);
   const bp=SHOP_ITEMS.find(x=>x.k==='ball').price(),mp=SHOP_ITEMS.find(x=>x.k==='master').price();
   let h=`<div class="bsum"><b>보스전 — 초전설 ${got.size} / ${ids.length}종 포획</b>
-    <div class="note">초전설은 강화로 나오지 않습니다. 보스전에서 이긴 뒤 <b>잡을 기회 1번</b>이 주어지고, <b>몬스터볼 10% · 마스터볼 100%</b>입니다. 잡은 초전설은 가방에 영구 보관되며(판매 불가) 강력한 패시브를 줍니다.</div>
+    <div class="note">초전설은 강화로 나오지 않습니다. 실전 배틀(3 대 1)에서 이긴 뒤 <b>잡을 기회 1번</b>이 주어지고, <b>몬스터볼 10% · 마스터볼 100%</b>입니다. 잡은 초전설은 가방에 영구 보관되며(판매 불가) 강력한 패시브를 줍니다. 파티와 기술은 <b>센터</b> 탭에서 정합니다.</div>
     <div class="row"><span>${ico('ball',22)} 몬스터볼 ${S.inv.ball}개 <small class="note">₽ ${fmt(bp)}</small></span><span>${ico('master',22)} 마스터볼 ${S.inv.master}개 <small class="note">₽ ${fmt(mp)}</small></span><span>입장료 ₽ ${fmt(bossFee())}</span></div>
     ${bossUnlocked()?'':`<div class="note" style="color:var(--warn)">🔒 강화 +${BOSS_UNLOCK}을 달성하면 보스전이 열립니다. (최고 기록 +${S.best})</div>`}
   </div><div class="bosslist">`;
   ids.forEach(id=>{
     const d=BY[id],done=got.has(id),lock=!bossUnlocked();
-    h+=`<div class="bc${done?' done':''}${lock?' lock':''}" data-boss="${id}"><img data-id="${id}" alt=""><b>${d.n}</b><div class="tp">${typeChips(d.t)}</div><small>종족값 ${d.bst}</small><small>${done?'✔ 포획 완료':lock?'잠김':'도전 가능'}</small></div>`;
+    h+=`<div class="bc${done?' done':''}${lock?' lock':''}" data-boss="${id}"><img data-id="${id}" alt=""><b>${d.n}</b><div class="tp">${typeChips(d.t)}</div><small>종족값 ${starHTML(d.bst)}</small><small>${done?'✔ 포획 완료':lock?'잠김':'도전 가능'}</small></div>`;
   });
   h+='</div>';
   $('#tab-boss').innerHTML=h;
@@ -1413,42 +1666,63 @@ function renderBoss(){
 }
 
 let BS=null,bBusy=false;
+const UI={f:null,m:null};
 const raidFinal=()=>BS&&BS.mode==='raid'&&['rwin','rlose','gameover'].includes(BS.view);
-function bossOpen(id){
-  if(!bossUnlocked()||caughtIds().includes(id))return;
-  BS={mode:'boss',id,boss:mkBoss(id),sel:[],view:'party',round:1,party:[],log:[]};
-  $('#boss').hidden=false;document.body.style.overflow='hidden';renderBossView();
-}
-function bossClose(){
-  if(bBusy)return;
-  if(BS&&BS.mode==='raid'&&!raidFinal())return;   // 습격은 도망칠 수 없다
-  const wasGameOver=BS&&BS.view==='gameover';
-  $('#boss').hidden=true;document.body.style.overflow='';$('#bClose').style.display='';BS=null;save();render();renderStage(true);
-  setTimeout(maybeRaid,300);
-}
 function candidates(){   // 출전 후보: 지금 포켓몬 + 가방
   const l=[{id:curId(),lv:S.lv,shiny:S.shiny,src:'now'}];
   S.bag.forEach((b,i)=>l.push({id:b.id,lv:b.lv,shiny:b.shiny,src:'bag'+i}));
   return l;
 }
+function partyList(){      // 센터에서 저장한 출전 파티를 후보 번호로 바꾼다
+  const cs=candidates(),used=new Set(),out=[];
+  (S.party||[]).forEach(id=>{const i=cs.findIndex((c,k)=>c.id===id&&!used.has(k));if(i>=0){used.add(i);out.push(i);}});
+  return out.slice(0,3);
+}
+function recommended(foes){
+  const cs=candidates();
+  return cs.map((c,i)=>{
+    const s=statsOf(c.id,c.lv,c.shiny),at=movesOf(c.id,c.lv).map(k=>MVD[k]).filter(m=>m.k==='atk').map(m=>m.t);
+    const off=foes.reduce((a,f)=>a+bestMult(at,f.types),0)/foes.length;
+    const def=foes.reduce((a,f)=>a+bestMult(f.mv.map(x=>MVD[x.id].t),BY[c.id].t),0)/foes.length;
+    return{i,v:(s.atk+s.hp*.35+s.spd*.2)*off/Math.sqrt(Math.max(.5,def))};
+  }).sort((a,b)=>b.v-a.v).slice(0,3).map(x=>x.i);
+}
+function bossOpen(id){
+  if(!bossUnlocked()||caughtIds().includes(id))return;
+  const foes=legendTeam(id);
+  BS={mode:'boss',id,boss:{id,name:BY[id].n,label:null},foes,charge:true,sel:[],view:'party',turn:1,party:[],log:[],auto:false};
+  BS.sel=partyList();if(!BS.sel.length)BS.sel=recommended(foes);
+  $('#boss').hidden=false;document.body.style.overflow='hidden';renderBossView();
+}
+function bossClose(){
+  if(bBusy)return;
+  if(BS&&BS.mode==='raid'&&!raidFinal())return;   // 습격은 도망칠 수 없다
+  $('#boss').hidden=true;document.body.style.overflow='';$('#bClose').style.display='';BS=null;UI.f=UI.m=null;save();render();renderStage(true);
+  setTimeout(maybeRaid,300);
+}
+const effTxt=m=>m===0?'효과가 없는 것 같다…':m>1?'효과가 굉장했다!':m<1?'효과가 별로인 듯하다…':'';
+const mvArrow=m=>m===0?'✕':m>1?'▲':m<1?'▼':'';
 function renderBossView(){
   const body=$('#bBody');if(!BS)return;
-  const b=BS.boss,bd=BY[b.id],rc=rarOf(b.id),raid=BS.mode==='raid',dn=b.label||bd.n;
-  $('#boss').style.setProperty('--bc',rc.c);
+  const b=BS.boss,bd=BY[b.id],rc=rarOf(b.id),raid=BS.mode==='raid',dn=b.label||bd.n,isBM=raid&&BS.isBoss;
+  $('#boss').style.setProperty('--bc',isBM?'#f43f5e':rc.c);
   $('#bClose').style.display=(raid&&!raidFinal())?'none':'';
   if(BS.view==='party'){
-    $('#bTitle').textContent=raid?`트레이너 습격 ${S.raid.n}번째 — 출전 선택`:'보스전 — 출전 포켓몬 선택';body.className='';
-    const cs=candidates(),ok=raid?BS.sel.length>0:(BS.sel.length>0&&S.gold>=bossFee()&&S.bag.length<slots());
-    let h=raid?`<div class="bsum"><b>⚔ ${dn}이(가) 승부를 걸어왔다!</b>
-      <div class="row"><span>에이스 ${bd.n}</span><span>${typeChips(bd.t)}</span><span>이기면 ₽ ${fmt(raidReward(S.raid.n))}</span><span style="color:#ff5d73">지면 목숨 −1 (남은 목숨 ${S.lives})</span></div>
-      <div class="note">3마리까지 고르세요. ▲는 상대에게 유리한 타입, ▼는 불리한 타입입니다. 이 승부는 피할 수 없습니다.</div></div>
+    $('#bTitle').textContent=isBM?`👹 보스몹 습격 — 출전 선택`:raid?`트레이너 습격 ${S.raid.n}번째 — 출전 선택`:'보스전 — 출전 포켓몬 선택';body.className='';
+    const cs=candidates(),lead=BS.foes[0],ok=raid?BS.sel.length>0:(BS.sel.length>0&&S.gold>=bossFee()&&S.bag.length<slots());
+    const roster=BS.foes.map(f=>`<span>${f.name} <small>Lv.${f.lv}</small></span>`).join('');
+    let h=raid?`<div class="bsum"><b>${isBM?'👹':'⚔'} ${jo(dn,'이')} ${isBM?'나타났다!':'승부를 걸어왔다!'}</b>
+      <div class="row">${roster}<span>${typeChips(BS.foes[BS.foes.length-1].types)}</span></div>
+      <div class="row"><span>이기면 ₽ ${fmt(raidReward(S.raid.n,isBM))}</span><span style="color:#ff5d73">지면 목숨 −1 (남은 목숨 ${S.lives})</span></div>
+      <div class="note">${isBM?'보스몹은 체력이 매우 높고, 3턴마다 힘을 모아 강력한 공격을 합니다. <b>철벽</b>으로 막아 보세요. ':''}3마리까지 고르세요. 먼저 고른 포켓몬이 선두로 나갑니다. ▲는 상대에게 유리한 기술 타입, ▼는 불리한 타입입니다. 이 승부는 피할 수 없습니다.</div></div>
       <div class="bplist">`:`<div class="bsum"><b>${bd.n} <span class="chip" style="background:${rc.bg||rc.c};color:#1b1f4b;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:800">${rc.n}</span></b>
-      <div class="row"><span>${typeChips(bd.t)}</span><span>종족값 ${bd.bst}</span><span>입장료 ₽ ${fmt(bossFee())}</span></div>
-      <div class="note">3마리까지 고르세요. ▲는 보스에게 유리한 타입, ▼는 불리한 타입입니다. 질 때는 입장료만 잃습니다.${S.bag.length>=slots()?' <b style="color:var(--warn)">가방에 빈 칸이 있어야 도전할 수 있습니다.</b>':''}</div></div>
+      <div class="row"><span>${typeChips(bd.t)}</span><span>종족값 ${starHTML(bd.bst)}</span><span>Lv.${lead.lv}</span><span>입장료 ₽ ${fmt(bossFee())}</span></div>
+      <div class="note">3마리까지 고르세요. 먼저 고른 포켓몬이 선두로 나갑니다. 3턴마다 보스가 힘을 모아 강력한 공격을 하니 <b>철벽</b>으로 막아 보세요. ▲는 보스에게 유리한 기술 타입, ▼는 불리한 타입입니다. 질 때는 입장료만 잃습니다.${S.bag.length>=slots()?' <b style="color:var(--warn)">가방에 빈 칸이 있어야 도전할 수 있습니다.</b>':''}</div></div>
       <div class="bplist">`;
     cs.forEach((c,i)=>{
-      const m=mkMember(c),mult=bestMult(m.types,b.types),sel=BS.sel.includes(i);
-      h+=`<div class="pc${sel?' sel':''}" data-pc="${i}"><img data-id="${c.id}" alt=""><div><b>${c.shiny?'✨ ':''}${nameOf(c.id)}${c.src==='now'?' <small>(지금)</small>':''}</b><small>+${c.lv} · <span style="color:${rarOf(c.id).c}">${rarOf(c.id).n}</span></small><small>공격 ${Math.round(m.atk)} ${arrow(mult)} · 체력 ${m.max}</small></div></div>`;
+      const s=statsOf(c.id,c.lv,c.shiny),mvs=movesOf(c.id,c.lv).map(k=>MVD[k]),at=mvs.filter(m=>m.k==='atk').map(m=>m.t);
+      const mult=bestMult(at,lead.types),sel=BS.sel.includes(i);
+      h+=`<div class="pc${sel?' sel':''}" data-pc="${i}">${sel?`<em class="ord">${BS.sel.indexOf(i)+1}</em>`:''}<img data-id="${c.id}" alt=""><div><b>${c.shiny?'✨ ':''}${nameOf(c.id)}${c.src==='now'?' <small>(지금)</small>':''}</b><small>+${c.lv} · <span style="color:${rarOf(c.id).c}">${rarOf(c.id).n}</span> ${starHTML(BY[c.id].bst)}</small><small>체력 ${s.hp} · 공격 ${s.atk} ${arrow(mult)} · 속도 ${s.spd}</small></div></div>`;
     });
     h+=`</div><div class="actions" style="grid-template-columns:1fr 1.4fr;flex:none"><button class="btn sm" id="bAuto" style="background:var(--panel2)">추천 3마리 자동 선택</button>
       <button class="btn enh" id="bStart" ${ok?'':'disabled'}>전투 시작<small>${raid?'':'₽ '+fmt(bossFee())+' · '}${BS.sel.length}/3마리</small></button></div>`;
@@ -1456,17 +1730,7 @@ function renderBossView(){
     body.querySelectorAll('img[data-id]').forEach(im=>chain(im,+im.dataset.id));
     return;
   }
-  if(BS.view==='battle'){
-    $('#bTitle').textContent=`${raid?'트레이너 습격':'보스전'} — 라운드 ${BS.round}`;body.className='battle';
-    const special=BS.round%3===0;
-    body.innerHTML=`<div class="bt-boss"><div class="bimg"><img id="bImg" data-id="${b.id}" alt=""></div>
-        <div class="nm"><h2>${dn}</h2>${typeChips(bd.t)}</div>${raid?`<div class="note">에이스 ${bd.n}</div>`:''}<div class="bhp"><i id="bHp" style="width:${b.hp/b.max*100}%"></i></div>
-        <div class="bwarn" id="bWarn">${special?`⚠ ${raid?'상대가':'보스가'} 힘을 모으고 있다! 이번 라운드는 전체 공격!`:''}</div></div>
-      <div class="bt-side"><div class="bparty" id="bParty"></div>
-        <div class="stances"><button class="st-all" data-st="all">전력 공격<small>공격 ×1.35 · 피해 ×1.35</small></button><button class="st-bal" data-st="bal">균형<small>기본</small></button><button class="st-def" data-st="def">방어 태세<small>공격 ×0.55 · 피해 ×0.45</small></button></div>
-        <ul class="log" id="bLog"></ul></div>`;
-    chain($('#bImg'),b.id);renderParty();renderBLog();return;
-  }
+  if(BS.view==='battle'){buildBattle();return;}
   if(BS.view==='catch'){
     $('#bTitle').textContent='보스전 — 승리! 포획 기회 1번';body.className='';
     const bp=SHOP_ITEMS.find(x=>x.k==='ball').price(),mp=SHOP_ITEMS.find(x=>x.k==='master').price();
@@ -1479,12 +1743,12 @@ function renderBossView(){
     chain($('#bImg'),b.id);return;
   }
   if(BS.view==='rwin'){
-    $('#bTitle').textContent='트레이너 습격 — 승리!';body.className='';
+    $('#bTitle').textContent=isBM?'보스몹 습격 — 승리!':'트레이너 습격 — 승리!';body.className='';
     body.innerHTML=`<div class="bsum rwrap"><b style="font-size:20px">🎉 ${dn}에게 이겼다!</b><div class="note">${BS.msg}</div></div>
       <button class="btn enh" id="bGive">돌아가기</button>`;return;
   }
   if(BS.view==='rlose'){
-    $('#bTitle').textContent='트레이너 습격 — 패배';body.className='';
+    $('#bTitle').textContent=isBM?'보스몹 습격 — 패배':'트레이너 습격 — 패배';body.className='';
     body.innerHTML=`<div class="bsum rwrap"><b style="font-size:20px">💔 ${dn}에게 졌다…</b><div class="note">${BS.msg}</div></div>
       <button class="btn enh" id="bGive">돌아가기</button>`;return;
   }
@@ -1495,16 +1759,81 @@ function renderBossView(){
   }
   if(BS.view==='lose'){
     $('#bTitle').textContent='보스전 — 패배';body.className='';
-    body.innerHTML=`<div class="bsum" style="align-items:center;text-align:center"><b style="font-size:20px">눈앞이 깜깜해졌다…</b><div class="note">${bd.n}에게 졌다. 입장료 ₽ ${fmt(bossFee())}을 잃었다. 파티를 다시 짜서 도전해 보자.</div></div>
+    body.innerHTML=`<div class="bsum" style="align-items:center;text-align:center"><b style="font-size:20px">눈앞이 깜깜해졌다…</b><div class="note">${bd.n}에게 졌다. 입장료 ₽ ${fmt(bossFee())}을 잃었다. 센터에서 기술과 특성을 다듬고 다시 도전해 보자.</div></div>
       <div class="actions" style="grid-template-columns:1fr 1fr;flex:none"><button class="btn enh" id="bRetry">다시 도전</button><button class="btn sm" id="bGive" style="background:var(--panel2)">돌아가기</button></div>`;
   }
 }
+
+/* ---------- 전투 화면 ---------- */
+function buildBattle(){
+  const body=$('#bBody'),isBM=BS.mode==='raid'&&BS.isBoss;
+  body.className='battle';
+  body.innerHTML=`<div class="bt-boss">
+      <div class="fhead"><h2 id="fName"></h2><span class="lvc" id="fLv"></span><span id="fTypes"></span></div>
+      <div class="bhp"><i id="bHp"></i></div><small class="hpt" id="fHpT"></small>
+      <div class="bimg"><img id="bImg" alt=""></div>
+      <div class="foedots" id="fDots"></div><div class="bwarn" id="bWarn"></div></div>
+    <div class="bt-side">
+      <div class="mine"><img id="mImg" alt=""><div class="mi"><b id="mName"></b><div class="mhp"><i id="mHp"></i></div><small id="mHpT"></small><small id="mAb" class="mab"></small></div></div>
+      <div class="moves" id="bMoves"></div>
+      <div class="bparty" id="bParty"></div>
+      <ul class="log" id="bLog"></ul></div>`;
+  UI.f=UI.m=null;
+  refreshBattle();
+}
+const resetImg=s=>{const e=$(s);if(e)e.getAnimations().forEach(a=>a.cancel());};
+function paintFoe(f){
+  UI.f=f;resetImg('#bImg');
+  const raid=BS.mode==='raid';
+  $('#fName').textContent=(raid&&!BS.isBoss?f.name:f.label);$('#fLv').textContent='Lv.'+f.lv;$('#fTypes').innerHTML=typeChips(f.types);
+  chain($('#bImg'),f.id);setHp('f',f);
+  $('#fDots').innerHTML=BS.foes.length>1?BS.foes.map((x,i)=>`<i class="${x.hp<=0?'ko':i===BS.fi?'cur':''}"></i>`).join(''):'';
+}
+function paintMine(m){
+  UI.m=m;resetImg('#mImg');
+  $('#mName').textContent=(m.shiny?'✨ ':'')+m.name+'  Lv.'+m.lv;
+  $('#mAb').textContent=m.ab?`${m.ab.name} · ${BABT[m.ab.kind](m.ab.tier)}`:'';
+  chain($('#mImg'),m.id);setHp('m',m);
+}
+function setHp(side,b){
+  const e=side==='f'?$('#bHp'):$('#mHp'),t=side==='f'?$('#fHpT'):$('#mHpT');if(!e)return;
+  const r=Math.max(0,b.hp)/b.max;e.style.width=(r*100)+'%';e.style.background=r>.5?'#4ade80':r>.2?'#fbbf24':'#ef4444';
+  if(side==='f'){e.style.background=r>.5?'#ef4444':r>.2?'#f97316':'#fbbf24';t.textContent='HP '+Math.ceil(r*100)+'%';}
+  else t.textContent=`${Math.max(0,b.hp)} / ${b.max}`;
+}
+function refreshBattle(){
+  if(!BS||BS.view!=='battle')return;
+  const P=BS.party[BS.pi],F=BS.foes[BS.fi];
+  paintFoe(F);paintMine(P);renderMoves();renderParty();renderBLog();
+  const w=$('#bWarn');if(w)w.textContent=chargedTurn(BS)?`⚠ ${jo(F.label,'이')} 힘을 모으고 있다! 이번 턴 강력한 공격! (철벽으로 막자)`:'';
+  const dis=bBusy||BS.needSwitch||BS.over;
+  const ab=$('#bAutoT');if(ab)ab.disabled=!!BS.over;
+  $('#bTitle').textContent=`${BS.mode==='raid'?(BS.isBoss?'👹 보스몹 습격':'트레이너 습격'):'보스전'} — 턴 ${BS.turn}`;
+  void dis;
+}
+function renderMoves(){
+  const el=$('#bMoves');if(!el)return;
+  const P=BS.party[BS.pi],F=BS.foes[BS.fi],busy=bBusy||BS.needSwitch||!!BS.over||BS.auto;
+  const live=P.mv.map((m,i)=>({m,i,mv:MVD[m.id]}));
+  if(!live.some(x=>x.m.pp>0)){
+    el.innerHTML=`<button class="mvb" data-mv="-1" style="--tc:${TYPE_COL[1]}" ${busy?'disabled':''}><b>발버둥</b><small>기술이 바닥났다 · 반동 피해</small></button>`;return;
+  }
+  el.innerHTML=live.map(({m,i,mv})=>{
+    const ef=mv.k==='atk'?mvArrow(tMult(mv.t,F.types)):'';
+    const sub=mv.k==='atk'?`위력 ${mv.p}${mv.pri>0?' · 선공':''}`:mv.k==='buff'?'공격↑':mv.k==='guard'?'피해 −75%':'체력 회복';
+    return `<button class="mvb" data-mv="${i}" style="--tc:${TYPE_COL[mv.t]}" title="${mv.d||''}" ${busy||m.pp<=0?'disabled':''}><b>${mv.n} ${ef?`<span class="ef${ef==='▲'?' up':ef==='▼'?' dn':' no'}">${ef}</span>`:''}</b><small>${sub} · PP ${m.pp}/${mv.pp}</small></button>`;
+  }).join('');
+}
 function renderParty(){
   const el=$('#bParty');if(!el)return;
-  el.innerHTML=BS.party.map(m=>`<div class="pm${m.hp<=0?' ko':''}"><img data-id="${m.id}" alt=""><b>${m.name}</b><div class="mhp"><i style="width:${m.hp/m.max*100}%"></i></div><small>${m.hp}/${m.max}</small></div>`).join('');
+  el.innerHTML=BS.party.map((m,i)=>{
+    const act=i===BS.pi,ko=m.hp<=0,can=!ko&&!act&&!bBusy&&!BS.over&&!BS.auto;
+    return `<button class="pm${ko?' ko':''}${act?' act':''}${BS.needSwitch&&can?' pick':''}" data-sw="${i}" ${can?'':'disabled'}><img data-id="${m.id}" alt=""><b>${m.name}</b><div class="mhp"><i style="width:${Math.max(0,m.hp)/m.max*100}%"></i></div></button>`;
+  }).join('')+`<button class="pm auto${BS.auto?' on':''}" id="bAutoT" ${BS.over?'disabled':''}><b>${BS.auto?'자동 ON':'자동 전투'}</b><small>${BS.auto?'눌러서 끄기':'알아서 싸움'}</small></button>`;
   el.querySelectorAll('img[data-id]').forEach(im=>chain(im,+im.dataset.id));
+  if(BS.needSwitch&&!BS.auto){const w=$('#bWarn');if(w)w.textContent='쓰러졌다! 내보낼 포켓몬을 고르세요.';}
 }
-function renderBLog(){const el=$('#bLog');if(el)el.innerHTML=BS.log.slice(0,3).map(t=>`<li>${t}</li>`).join('');}
+function renderBLog(){const el=$('#bLog');if(el&&BS)el.innerHTML=BS.log.slice(0,3).map(t=>`<li>${t}</li>`).join('');}
 function blog(t){BS.log.unshift(t);renderBLog();}
 
 function bossStart(){
@@ -1513,36 +1842,76 @@ function bossStart(){
   if(!raid){
     if(S.gold<bossFee()||S.bag.length>=slots())return;
     S.gold-=bossFee();S.stats.boss++;S.stats.spent+=bossFee();
+    BS.foes=legendTeam(BS.id);
   }
   const cs=candidates();
-  BS.party=BS.sel.map(i=>mkMember(cs[i]));if(!raid)BS.boss=mkBoss(BS.id);BS.round=1;BS.log=[raid?'⚔ 트레이너 습격 시작!':'⚔ 보스전 시작!'];BS.view='battle';
+  BS.party=BS.sel.map(i=>mkBattler({id:cs[i].id,lv:cs[i].lv,shiny:cs[i].shiny}));
+  S.party=BS.sel.map(i=>cs[i].id);
+  BS.pi=0;BS.fi=0;BS.turn=1;BS.over=null;BS.needSwitch=false;BS.auto=false;
+  BS.log=[`⚔ ${raid?(BS.isBoss?'보스몹 습격':'트레이너 습격'):'보스전'} 시작! ${jo(BS.boss.label||BS.boss.name,'이')} ${jo(BS.foes[0].name,'을')} 내보냈다!`];BS.view='battle';
   save();render();SFX.charge();renderBossView();
 }
-async function bossAct(stance){
-  if(bBusy||!BS||BS.view!=='battle')return;
-  bBusy=true;
-  const ev=bossRound(BS,stance,Math.random);
-  const bImg=$('#bImg');
-  let won=false,lost=false;
+async function playEvents(ev){
+  const fast=BS.auto?.6:1;
   for(const e of ev){
-    if(e.t==='hit'){
-      blog(`${e.m.name}의 공격! ${e.dmg.toLocaleString()} 피해${e.mult>1?' (효과 굉장!)':e.mult<1?' (별로…)':''}${e.crit?' 급소!':''}`);
-      if(bImg)bImg.animate([{transform:'translateX(0)',filter:'brightness(1)'},{transform:'translateX(-8px)',filter:'brightness(2.2)'},{transform:'translateX(6px)'},{transform:'none',filter:'brightness(1)'}],{duration:260});
-      beep(220,.08,'sawtooth',.04,80);
-      await sleep(260);
-    }else if(e.t==='boss'){
-      blog(`${BS.boss.name}의 ${e.special?'전체 공격':'공격'}! ${e.m.name}에게 ${e.dmg.toLocaleString()} 피해${e.m.hp<=0?' — 쓰러졌다!':''}`);
-      beep(e.special?120:180,.14,'square',.05,60);
-      await sleep(320);
-    }else if(e.t==='win')won=true;else if(e.t==='lose')lost=true;
-    const hpEl=$('#bHp');if(hpEl)hpEl.style.width=(BS.boss.hp/BS.boss.max*100)+'%';
-    renderParty();
+    if(!BS||BS.view!=='battle')return;
+    if(e.t==='send'){
+      if(e.side==='p'){paintMine(e.b);blog(e.sw?`돌아와! 가랏, ${e.b.name}!`:`가랏, ${e.b.name}!`);}
+      else{paintFoe(e.b);blog(`${BS.boss.label&&BS.mode==='raid'&&!BS.isBoss?jo(BS.boss.label,'은')+' ':'상대는 '}${jo(e.b.name,'을')} 내보냈다!`);}
+      beep(520,.08,'triangle',.04,720);await sleep(450*fast);
+    }else if(e.t==='hit'){
+      const who=e.side==='p'?e.me.name:(BS.mode==='raid'&&!BS.isBoss?'상대 ':'')+e.me.name;
+      if(e.miss){blog(`${who}의 ${e.mv.n}! 하지만 빗나갔다!`);beep(300,.1,'sine',.03,200);await sleep(450*fast);continue;}
+      if(e.mult===0){blog(`${who}의 ${e.mv.n}! ${e.tg.name}에게는 효과가 없다…`);await sleep(500*fast);continue;}
+      const img=e.side==='p'?$('#bImg'):$('#mImg'),atkImg=e.side==='p'?$('#mImg'):$('#bImg');
+      if(atkImg)atkImg.animate([{transform:'translateX(0)'},{transform:`translateX(${e.side==='p'?14:-14}px)`},{transform:'none'}],{duration:220});
+      await sleep(120*fast);
+      blog(`${who}의 ${e.mv.n}!${e.charged?' <b>전력 공격!</b>':''} ${e.dmg.toLocaleString()} 피해${e.crit?' 급소!':''} ${effTxt(e.mult)}`);
+      if(img)img.animate([{filter:'brightness(1)'},{transform:'translateX(-7px)',filter:'brightness(2.4)'},{transform:'translateX(6px)'},{transform:'none',filter:'brightness(1)'}],{duration:260});
+      beep(e.mult>1?260:180,.1,'sawtooth',.045,80);
+      if(UI.f===e.tg)setHp('f',e.tg);if(UI.m===e.tg)setHp('m',e.tg);
+      await sleep(480*fast);
+    }else if(e.t==='recoil'){
+      blog(`${e.me.name}도 반동으로 ${e.dmg} 피해를 입었다!`);if(UI.m===e.me)setHp('m',e.me);if(UI.f===e.me)setHp('f',e.me);await sleep(350*fast);
+    }else if(e.t==='faint'){
+      blog(`${jo(e.b.name,'은')} 쓰러졌다!`);const img=e.side==='f'?$('#bImg'):$('#mImg');
+      if(img)img.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(18px)'}],{duration:380,fill:'forwards'});
+      beep(240,.3,'triangle',.05,90);await sleep(520*fast);
+    }else if(e.t==='buff'){blog(`${e.me.name}의 공격이 올라갔다!`);beep(660,.12,'square',.04,990);await sleep(380*fast);}
+    else if(e.t==='guard'){blog(`${jo(e.me.name,'은')} 몸을 단단히 지켰다!`);beep(420,.12,'triangle',.05);await sleep(380*fast);}
+    else if(e.t==='fail'){blog(`${e.me.name}의 철벽은 연속으로 쓸 수 없다! 실패했다…`);await sleep(380*fast);}
+    else if(e.t==='heal'){blog(`${jo(e.me.name,'은')} 체력을 ${e.amt} 회복했다!`);if(UI.m===e.me)setHp('m',e.me);if(UI.f===e.me)setHp('f',e.me);beep(784,.14,'sine',.05,1180);await sleep(420*fast);}
+    else if(e.t==='regen'){blog(`${jo(e.me.name,'은')} 특성으로 체력을 ${e.amt} 회복했다.`);if(UI.m===e.me)setHp('m',e.me);if(UI.f===e.me)setHp('f',e.me);await sleep(260*fast);}
   }
-  await sleep(300);
-  if(BS.mode==='raid'){if(won)raidWin();else if(lost)raidLose();if(won||lost){bBusy=false;renderBossView();return;}}
-  else if(won){S.stats.bossWin++;SFX.big();BS.view='catch';BS.msg='';save();bBusy=false;renderBossView();return;}
-  else if(lost){SFX.fail();BS.view='lose';bBusy=false;renderBossView();return;}
-  BS.round++;bBusy=false;renderBossView();
+}
+async function battleAct(cmd){
+  if(bBusy||!BS||BS.view!=='battle'||BS.over||BS.needSwitch)return;
+  bBusy=true;renderMoves();renderParty();
+  const ev=battleTurn(BS,cmd,Math.random);
+  await playEvents(ev);
+  await sleep(200);
+  if(!BS){bBusy=false;return;}
+  if(BS.over){
+    const won=BS.over==='win';
+    if(BS.mode==='raid'){if(won)raidWin();else raidLose();bBusy=false;renderBossView();return;}
+    if(won){S.stats.bossWin++;SFX.big();BS.view='catch';BS.msg='';save();bBusy=false;renderBossView();return;}
+    SFX.fail();BS.view='lose';bBusy=false;renderBossView();return;
+  }
+  bBusy=false;refreshBattle();
+  autoStep();
+}
+async function sendIn(to){
+  if(bBusy||!BS||BS.view!=='battle'||!BS.needSwitch)return;
+  bBusy=true;
+  const ev=playerSend(BS,to);await playEvents(ev);
+  bBusy=false;refreshBattle();autoStep();
+}
+async function autoStep(){
+  if(!BS||BS.view!=='battle'||!BS.auto||bBusy||BS.over)return;
+  await sleep(380);
+  if(!BS||BS.view!=='battle'||!BS.auto||bBusy||BS.over)return;
+  if(BS.needSwitch)return sendIn(pickSend(BS));
+  return battleAct(autoCmd(BS));
 }
 function bossCatch(kind){
   if(!BS||BS.done||S.inv[kind]<=0)return;
@@ -1572,36 +1941,35 @@ $('#bBody').onclick=e=>{
     if(at>=0)BS.sel.splice(at,1);else if(BS.sel.length<3)BS.sel.push(i);
     SFX.click();renderBossView();return;
   }
-  if(t.id==='bAuto'){
-    const cs=candidates(),b=BS.boss;
-    BS.sel=cs.map((c,i)=>{const m=mkMember(c);return{i,v:m.atk*bestMult(m.types,b.types)+m.max*.15};}).sort((x,y)=>y.v-x.v).slice(0,3).map(x=>x.i);
-    SFX.click();renderBossView();return;
-  }
+  if(t.id==='bAuto'){BS.sel=recommended(BS.foes);SFX.click();renderBossView();return;}
   if(t.id==='bStart')return bossStart();
-  if(t.dataset.st)return bossAct(t.dataset.st);
+  if(t.dataset.mv!==undefined)return battleAct({type:'move',i:+t.dataset.mv});
+  if(t.dataset.sw!==undefined){const to=+t.dataset.sw;return BS.needSwitch?sendIn(to):battleAct({type:'switch',to});}
+  if(t.id==='bAutoT'){BS.auto=!BS.auto;SFX.click();renderMoves();renderParty();if(BS.auto){if(BS.needSwitch&&!bBusy)sendIn(pickSend(BS));else autoStep();}return;}
   if(t.id==='bBall')return bossCatch('ball');
   if(t.id==='bMaster')return bossCatch('master');
   if(t.id==='bBuyBall')return bossBuy('ball');
   if(t.id==='bBuyMaster')return bossBuy('master');
   if(t.id==='bGive')return bossClose();
-  if(t.id==='bRetry'){BS.view='party';BS.boss=mkBoss(BS.id);BS.round=1;renderBossView();return;}
+  if(t.id==='bRetry'){BS.view='party';BS.foes=legendTeam(BS.id);BS.turn=1;renderBossView();return;}
 };
 
 /* =========================================================
    목숨 3개 + 트레이너 습격
-   · 판매 / 보관 / 도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 온다.
+   · 판매 / 보관 / 도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 온다 (실전 배틀 3 대 3).
    · 2번째에 미리 경고가 뜬다 (다음 행동에서 습격).
    · 이기면 돈, 지면 목숨 −1. 목숨이 0이 되면 GAME OVER (골드 절반, 지금 포켓몬 도망, 목숨 회복).
-   · 습격 승리 5번마다 목숨 +1 (최대 3). 난이도는 습격 횟수와 내 파티 수준에 맞춰 조금씩 오른다.
+   · 트레이너를 5번 이기면 다음 습격은 훨씬 강한 '보스몹'. 이기면 큰 보상, 지면 목숨 −1.
+   · 승리 5번마다 목숨 +1 (최대 3). 난이도는 습격 횟수와 내 파티 수준에 맞춰 조금씩 오른다.
 ========================================================= */
 const TRAINER_NAMES=['민수','지우','한솔','다은','서준','하린','도윤','유나','태양','보라','현우','아라','나연','시우','가온'];
 const trainerTitle=n=>n<=3?'꼬마 트레이너':n<=6?'에이스 트레이너':n<=10?'엘리트 트레이너':n<=15?'사천왕':'챔피언';
-const raidReward=n=>Math.max(300,Math.round(PRICE[Math.max(1,S.best)]*Math.min(1.5,.12+.04*n)));
-const raidDiff=n=>Math.min(2,.95+.055*n);                  // 상대 공격 배율
-const raidRounds=n=>Math.min(11,4.6+.3*n);                              // 내 파티가 상대를 쓰러뜨리는 데 걸리는 대략의 라운드
+const raidReward=(n,boss)=>Math.max(300,Math.round(PRICE[Math.max(1,S.best)]*Math.min(1.5,.12+.04*n)))*(boss?3:1);
+const BOSS_EVERY=5;
+const bossDue=()=>S.raid.streak>=BOSS_EVERY;
 function renderLives(){
   const el=$('#lives');if(!el)return;
-  el.innerHTML=`${'♥'.repeat(S.lives)}<span style="opacity:.3">${'♥'.repeat(3-S.lives)}</span><small>${S.raid.count>=2?'⚠ 다음 행동에서 습격':'습격 '+S.raid.count+'/3'}</small>`;
+  el.innerHTML=`${'♥'.repeat(S.lives)}<span style="opacity:.3">${'♥'.repeat(3-S.lives)}</span><small>${S.raid.count>=2?(bossDue()?'⚠ 다음 행동에서 보스몹':'⚠ 다음 행동에서 습격'):(bossDue()?'👹 보스몹 대기 '+S.raid.count+'/3':'습격 '+S.raid.count+'/3')}</small>`;
   el.classList.toggle('hot',S.raid.count>=2);
 }
 let warnTimer=null;
@@ -1613,8 +1981,10 @@ $('#warn').onclick=()=>{$('#warn').hidden=true;};
 function noteAction(){   // 판매 / 보관 / 도망 한 번
   S.raid.count++;
   if(S.raid.count===2){
-    log('⚠ 트레이너가 다가오고 있다… 다음 판매·보관·도망 뒤에 도전해 온다!','bad');
-    warnToast('⚠ <b>주의!</b> 트레이너가 다가오고 있다…<br>한 번 더 <b>판매·보관·도망(파괴)</b>이 일어나면 트레이너가 도전해 온다! (남은 목숨 '+S.lives+')',6500);
+    const bm=bossDue();
+    log(bm?'⚠ 보스몹이 다가오고 있다… 다음 판매·보관·도망 뒤에 나타난다!':'⚠ 트레이너가 다가오고 있다… 다음 판매·보관·도망 뒤에 도전해 온다!','bad');
+    warnToast(bm?'👹 <b>경고!</b> 보스몹이 다가오고 있다…<br>한 번 더 <b>판매·보관·도망(파괴)</b>이 일어나면 보스몹이 나타난다! (남은 목숨 '+S.lives+')'
+      :'⚠ <b>주의!</b> 트레이너가 다가오고 있다…<br>한 번 더 <b>판매·보관·도망(파괴)</b>이 일어나면 트레이너가 도전해 온다! (남은 목숨 '+S.lives+')',6500);
     beep(300,.15,'square',.05,150);beep(300,.15,'square',.05,150,.2);
   }
   if(S.raid.count>=3){S.raid.count=0;S.raid.pending=true;}
@@ -1625,50 +1995,124 @@ function maybeRaid(){
   if(!$('#title').classList.contains('hide'))return;
   S.raid.pending=false;startRaid();
 }
-function makeTrainer(n,members){            // members: 추천 파티 (mkMember 결과)
-  const avgAtk=members.reduce((a,m)=>a+m.atk,0)/members.length,avgBst=members.reduce((a,m)=>a+BY[m.id].bst,0)/members.length;
-  let pool=DEX.filter(x=>!specialKind(x)&&x.bst>=avgBst*.9&&x.bst<=avgBst*1.15+10);
-  if(!pool.length)pool=DEX.filter(x=>!specialKind(x));
-  const ace=pool[Math.floor(Math.random()*pool.length)];
-  const label=trainerTitle(n)+' '+TRAINER_NAMES[Math.floor(Math.random()*TRAINER_NAMES.length)];
-  const hp=Math.round(avgAtk*BP*3*raidRounds(n));
-  return{id:ace.id,name:label,label,types:ace.t,atk:avgAtk*raidDiff(n),max:hp,hp,bst:ace.bst};
-}
-function recommended(boss){
-  const cs=candidates();
-  return cs.map((c,i)=>{const m=mkMember(c);return{i,m,v:m.atk*(boss?bestMult(m.types,boss.types):1)+m.max*.15};}).sort((a,b)=>b.v-a.v).slice(0,3);
-}
 function startRaid(){
   S.raid.n++;
-  const base=recommended(null),boss=makeTrainer(S.raid.n,base.map(x=>x.m));
-  const sel=recommended(boss).map(x=>x.i);
-  BS={mode:'raid',id:boss.id,boss,sel,view:'party',round:1,party:[],log:[]};
+  const isBoss=bossDue(),team=makeRaid(S.raid.n,isBoss),last=team.foes[team.foes.length-1];
+  BS={mode:'raid',isBoss,id:last.id,boss:{id:last.id,name:last.name,label:team.label},foes:team.foes,charge:team.charge,sel:[],view:'party',turn:1,party:[],log:[],auto:false};
+  BS.sel=partyList();if(!BS.sel.length)BS.sel=recommended(team.foes);
   S.stats.raidTotal=(S.stats.raidTotal||0)+1;
   $('#warn').hidden=true;
   $('#boss').hidden=false;document.body.style.overflow='hidden';SFX.boom();renderBossView();
 }
 function raidWin(){
-  const n=S.raid.n,gold=raidReward(n);
-  S.gold+=gold;S.stats.raidWin++;S.raid.wins++;
+  const n=S.raid.n,boss=BS.isBoss,gold=raidReward(n,boss);
+  S.gold+=gold;S.stats.raidWin++;
   let extra='';
-  if(S.raid.wins%5===0&&S.lives<3){S.lives++;extra=` 승리 ${S.raid.wins}번째! 목숨이 하나 회복되었다. (♥ ${S.lives})`;}
-  BS.view='rwin';BS.msg=`보상으로 <b>₽ ${fmt(gold)}</b>을 받았다!${extra}<br>다음 습격은 조금 더 강해진다.`;
-  log(`⚔ 트레이너 습격 승리! <b>+₽ ${fmt(gold)}</b>`,'gold');SFX.big();goldFloat('+'+fmt(gold),'var(--ok)');save();renderLives();
+  if(boss){
+    S.raid.streak=0;S.raid.bossWins=(S.raid.bossWins||0)+1;S.stats.raidBoss=(S.stats.raidBoss||0)+1;
+    extra=` 보스몹을 쓰러뜨렸다! (누적 ${S.raid.bossWins}번)`;
+  }else{
+    S.raid.wins++;S.raid.streak=(S.raid.streak||0)+1;
+    if(S.raid.wins%5===0&&S.lives<3){S.lives++;extra=` 승리 ${S.raid.wins}번째! 목숨이 하나 회복되었다. (♥ ${S.lives})`;}
+    if(S.raid.streak>=BOSS_EVERY)extra+=`<br>👹 트레이너를 ${BOSS_EVERY}번 이겼다! <b>다음 습격에는 훨씬 강한 보스몹</b>이 나타난다!`;
+  }
+  BS.view='rwin';BS.msg=`보상으로 <b>₽ ${fmt(gold)}</b>을 받았다!${extra}<br>${boss?'다음 습격은 다시 트레이너부터 시작된다.':'다음 습격은 조금 더 강해진다.'}`;
+  log(boss?`👹 보스몹 습격 승리! <b>+₽ ${fmt(gold)}</b>`:`⚔ 트레이너 습격 승리! <b>+₽ ${fmt(gold)}</b>`,'gold');SFX.big();goldFloat('+'+fmt(gold),'var(--ok)');save();renderLives();
 }
 function raidLose(){
   S.stats.raidLose++;S.lives--;SFX.fail();
+  if(BS.isBoss)S.raid.streak=Math.max(0,BOSS_EVERY-2);   // 보스몹에게 졌다: 트레이너 2번만 더 이기면 다시 도전
   if(S.lives<=0){
     const half=Math.floor(S.gold/2);S.gold-=half;
     BS.view='gameover';
     BS.msg=`목숨을 모두 잃었다…<br>골드의 절반(₽ ${fmt(half)})을 잃고, 지금 데리고 있던 포켓몬은 도망쳤다. 목숨 3개로 다시 시작한다.`;
     log('💀 GAME OVER — 골드 절반을 잃고 목숨이 회복되었다.','bad');
-    S.stats.gameover++;newMon();S.lives=3;S.raid={count:0,n:0,wins:0,pending:false};
+    S.stats.gameover++;newMon();S.lives=3;S.raid={count:0,n:0,wins:0,pending:false,streak:0,bossWins:0};
   }else{
-    BS.view='rlose';BS.msg=`목숨이 하나 줄었다. 남은 목숨 ${'♥'.repeat(S.lives)}`;
-    log(`💔 트레이너에게 졌다. 남은 목숨 ${S.lives}`,'bad');
+    BS.view='rlose';BS.msg=`목숨이 하나 줄었다. 남은 목숨 ${'♥'.repeat(S.lives)}${BS.isBoss?'<br>보스몹은 트레이너를 2번 더 이기면 다시 나타난다.':''}`;
+    log(`💔 ${BS.isBoss?'보스몹':'트레이너'}에게 졌다. 남은 목숨 ${S.lives}`,'bad');
   }
   save();renderLives();
 }
+
+/* =========================================================
+   포켓몬센터 — 출전 파티 편성 · 기술 4개 배치 · 특성 선택
+   · 설정은 '포켓몬 종류'마다 저장된다 (같은 포켓몬이면 어디서든 같은 설정).
+   · 강한 기술은 강화 단계가 높아야 배운다.
+========================================================= */
+let CSEL='now',CMSG='';
+function mvChip(mv,lv,extra){
+  const lock=mv.lv>lv;
+  const det=mv.k==='atk'?`위력 ${mv.p} · 명중 ${mv.acc}${mv.pri>0?' · 선공':''}`:mv.d;
+  return `<span class="mvn" style="--tc:${TYPE_COL[mv.t]}"><b>${mv.n}</b><small>${det} · PP ${mv.pp}${lock?` · 🔒 +${mv.lv}부터`:''}</small></span>`;
+}
+function renderCenter(){
+  if(activeTab()!=='tab-center')return;
+  const cs=candidates();
+  if(!cs.some(c=>c.src===CSEL))CSEL=cs[0].src;
+  const party=partyList(),pset=new Set(party);
+  let h=`<div class="bsum"><b>🏥 포켓몬센터</b>
+    <div class="note">실전 배틀에 나갈 <b>파티(최대 3마리)</b>를 정하고, 포켓몬마다 <b>기술 4개</b>와 <b>특성</b>을 설정하세요. 능력치는 강화 단계에 비례해서 강해지고, 센 기술은 높은 단계에서 배웁니다. 종족값은 별 5개(총합)로 표시됩니다.</div>
+    <div class="pslots">${[0,1,2].map(k=>{const i=party[k];if(i===undefined)return `<div class="pslot empty">${k+1}번<br><small>비어 있음</small></div>`;const c=cs[i];return `<div class="pslot" data-cs="${c.src}"><em class="ord">${k+1}</em><img data-id="${c.id}" alt=""><b>${nameOf(c.id)}</b><small>+${c.lv}</small></div>`;}).join('')}</div>
+    ${party.length?'':'<div class="note" style="color:var(--warn)">파티가 비어 있으면 전투 때 추천 파티가 자동으로 고른다.</div>'}</div>
+    <div class="clist">`;
+  cs.forEach((c,i)=>{
+    h+=`<button class="cc${c.src===CSEL?' sel':''}${pset.has(i)?' inp':''}" data-cs="${c.src}"><img data-id="${c.id}" alt=""><b>${c.shiny?'✨ ':''}${nameOf(c.id)}</b><small>+${c.lv}${c.src==='now'?' · 지금':''}</small>${starHTML(BY[c.id].bst)}</button>`;
+  });
+  h+='</div>';
+  const ci=cs.findIndex(c=>c.src===CSEL),c=cs[ci],d=BY[c.id],s=statsOf(c.id,c.lv,c.shiny),rc=rarOf(c.id);
+  const cur=movesOf(c.id,c.lv),ab=abOf(c.id),inParty=pset.has(ci);
+  h+=`<div class="cedit"><div class="chead"><img data-id="${c.id}" alt=""><div><h3>${c.shiny?'✨ ':''}${d.n} <small>+${c.lv}</small></h3>
+      <div class="note"><span style="color:${rc.c};font-weight:800">${rc.n}</span> · ${typeChips(d.t)}</div>
+      <div class="note">종족값 ${starHTML(d.bst)} <small>(합계 ${d.bst})</small></div></div></div>
+    <div class="stat4"><div><small>체력</small><b>${s.hp}</b></div><div><small>공격</small><b>${s.atk}</b></div><div><small>방어</small><b>${s.def}</b></div><div><small>속도</small><b>${s.spd}</b></div></div>
+    <div class="note">강화 단계 +${c.lv} → 능력치 ×${LVM(c.lv).toFixed(2)} (+0일 때의 ${Math.round(LVM(c.lv)*100)}%)</div>
+    <button class="btn ${inParty?'sell':'enh'} sm" data-cact="party" style="width:100%">${inParty?'출전 파티에서 빼기':party.length>=3?'파티가 가득 참 (먼저 다른 포켓몬을 빼세요)':'출전 파티에 넣기'}</button>
+    <div class="sec">특성 <small>(전투 중 효과)</small></div><div class="abs">`;
+  abList(c.id).forEach(a=>{h+=`<button class="abbtn${ab&&ab.i===a.i?' on':''}" data-cact="ab" data-v="${a.i}"><b>${a.name}</b><small>${BABT[a.kind](a.tier)}</small></button>`;});
+  h+=`</div><div class="sec">기술 배치 <small>(위에서부터 버튼 순서 · 눌러서 빼기)</small></div><div class="mvslots">`;
+  for(let k=0;k<4;k++){
+    const id=cur[k];
+    h+=id?`<div class="mvslot" data-cact="del" data-v="${id}" style="--tc:${TYPE_COL[MVD[id].t]}"><em>${k+1}</em>${mvChip(MVD[id],c.lv)}${k>0?`<button class="up" data-cact="up" data-v="${id}" aria-label="한 칸 위로">▲</button>`:''}</div>`:`<div class="mvslot empty"><em>${k+1}</em><span class="note">빈 슬롯 — 아래에서 기술을 고르세요</span></div>`;
+  }
+  h+=`</div><div class="sec">배울 수 있는 기술</div><div class="mvpool">`;
+  const L=learnable(c.id).map(k=>MVD[k]).sort((a,b)=>(a.k==='atk'?0:1)-(b.k==='atk'?0:1)||b.p-a.p||0);
+  L.forEach(m=>{
+    const has=cur.includes(m.id),lock=m.lv>c.lv;
+    h+=`<button class="mvp${has?' on':''}${lock?' lock':''}" ${lock?'disabled':''} data-cact="add" data-v="${m.id}" style="--tc:${TYPE_COL[m.t]}">${mvChip(m,c.lv)}</button>`;
+  });
+  h+=`</div><div class="row2"><button class="btn sm" data-cact="auto" style="background:var(--panel2)">추천 배치로 되돌리기</button></div>${CMSG?`<div class="note" style="color:var(--warn)">${CMSG}</div>`:''}</div>`;
+  $('#tab-center').innerHTML=h;
+  $('#tab-center').querySelectorAll('img[data-id]').forEach(im=>chain(im,+im.dataset.id));
+}
+$('#tab-center').onclick=e=>{
+  const t=e.target.closest('[data-cs],[data-cact]');if(!t)return;
+  const cs=candidates();CMSG='';
+  if(t.dataset.cs&&!t.dataset.cact){CSEL=t.dataset.cs;SFX.click();renderCenter();return;}
+  const ci=cs.findIndex(c=>c.src===CSEL);if(ci<0)return;
+  const c=cs[ci],a=t.dataset.cact,v=t.dataset.v,su=setupOf(c.id);
+  if(a==='party'){
+    const party=partyList();
+    if(party.includes(ci))S.party=party.filter(i=>i!==ci).map(i=>cs[i].id);
+    else if(party.length<3)S.party=party.concat(ci).map(i=>cs[i].id);
+    else CMSG='파티는 3마리까지입니다.';
+  }else if(a==='ab'){su.ab=+v;}
+  else{
+    const cur=movesOf(c.id,c.lv).slice();
+    if(a==='add'){
+      if(cur.includes(v)){const k=cur.indexOf(v);cur.splice(k,1);}
+      else if(cur.length>=4)CMSG='기술은 4개까지입니다. 먼저 하나를 빼세요.';
+      else cur.push(v);
+      su.mv=cur;
+    }else if(a==='del'){
+      const k=cur.indexOf(v);if(k>=0)cur.splice(k,1);
+      if(!cur.some(x=>MVD[x].k==='atk')){CMSG='공격 기술이 하나는 있어야 합니다.';}else su.mv=cur;
+    }else if(a==='up'){
+      const k=cur.indexOf(v);if(k>0){[cur[k-1],cur[k]]=[cur[k],cur[k-1]];su.mv=cur;}
+    }else if(a==='auto'){delete su.mv;delete su.ab;}
+  }
+  SFX.click();save();renderCenter();
+};
 
 /* =========================================================
    계정 · 클라우드 저장 — 어느 기기에서든 이어서 하기
@@ -2042,6 +2486,9 @@ function normalizeState(){
   if(!(S.hist.length&&S.lv===S.hist.length-1&&S.hist.every(id=>BY[id])&&S.types.length)){newMon();}
   S.hist.forEach(id=>S.dex[id]=1);
   if(!S.next||!S.next.length||!S.next.every(c=>BY[c.id]))refreshNext();
+  if(!S.setup||typeof S.setup!=='object'||Array.isArray(S.setup))S.setup={};
+  if(!Array.isArray(S.party))S.party=[];S.party=S.party.filter(id=>BY[id]).slice(0,3);
+  S.raid.streak=S.raid.streak|0;S.raid.bossWins=S.raid.bossWins|0;
   $('#autoRange').value=S.auto.target;$('#autoSell').checked=S.auto.sell;
 }
 normalizeState();
