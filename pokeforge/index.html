@@ -561,6 +561,7 @@ for(let T=1;T<=MAX;T++)PRICE[T]=nice(expectedCost(T)*(1.2+1.2*Math.exp(-T/5)));
 /* 희귀도 등급
    · 일반 포켓몬: 종합 점수(종족값 + 실전 배틀 평가)로 일반·고급·희귀·영웅·에이스·챔피언
    · 특수 분류: 패러독스, 울트라비스트, 전설(준전설 포함), 환상, 초전설(표지 전설) — 실제 분류에 따라 붙는다
+   · +25 이상으로 가는 강화는 준전설·전설·패러독스·환상만 나온다 (TOP_FROM)
    · 모든 등급은 '이 강화 단계(+N) 이후에만' 나온다 (minLv). 파괴가 없는 낮은 단계에는 높은 등급이 나오지 않는다. */
 const RARITY=[
   {min:0, n:'일반',  c:'#9aa6c8'},{min:20,n:'고급',c:'#4ade80'},{min:50,n:'희귀',c:'#38bdf8'},
@@ -719,6 +720,7 @@ function save(){S.savedAt=Date.now();try{localStorage.setItem('pcn_enhance_v2',J
    · 시작 포켓몬의 타입(1~2개)이 이 포켓몬의 '계열'이 된다. 이후 진화는 항상 그 계열 타입을 하나라도 가진 포켓몬으로만 한다.
    · 진화 전→후 관계가 실제로 있으면(피츄→피카츄→라이츄) 후보에 우선 올라온다.
    · 그 밖에는 같은 계열 타입 중 종족값이 한 단계 높은 포켓몬이 후보가 된다. 실제로 진화하는 포켓몬은 후보 중에서 무작위. */
+const TOP_FROM=25,TOP_KINDS=['전설','패러독스','환상'];   // +25 이상: 이 등급만 등장
 const poolCache={};
 function getPool(types){
   const k=types.join();
@@ -736,8 +738,18 @@ function candsFor(cur,L,types,hist){
   /* 1) 실제 진화(진화 후 포켓몬이 계열 타입을 가진 경우)는 항상 후보에 올라오고 선택 확률이 높다 */
   const ok=d=>L+1>=lateFrom(d);                                            // 등급별 최소 등장 단계
   const okKid=d=>L+1>=Math.max(0,lateFrom(d)-(rarOf(d.id).special?0:5));   // 실제 진화는 일반 등급에 한해 5단계 일찍 허용
+  /* 0) +25 이상으로 가는 강화에서는 준전설·전설·패러독스·환상만 나온다 (같은 계열 타입 우선, 모자라면 다른 타입에서 보충) */
+  if(L+1>=TOP_FROM){
+    const top=DEX.filter(d=>TOP_KINDS.includes(rarOf(d.id).n)&&!used.has(d.id)&&d.id!==cur.id&&ok(d));
+    const same=top.filter(d=>d.t.some(t=>types.includes(t)));
+    same.filter(d=>(cur.kids||[]).includes(d.id)).forEach(d=>add(d,5,1));
+    shuffle(same).slice(0,4).forEach(d=>add(d,1,0));
+    if(out.length<3)shuffle(top.filter(d=>!seen.has(d.id)&&d.sc>=Math.max(0,cur.sc-5))).slice(0,3-out.length).forEach(d=>add(d,1,0));
+    if(out.length<2)top.sort((a,b)=>b.sc-a.sc).slice(0,2).forEach(d=>add(d,1,0));
+    if(out.length)return out;
+  }
   (cur.kids||[]).map(id=>BY[id]).filter(d=>d.t.some(t=>types.includes(t))&&okKid(d)).forEach(d=>add(d,5,1));
-  /* 2) 같은 계열 타입 안에서의 '순위'를 남은 단계 수에 맞춰 조금씩 올린다. 30강이면 그 타입의 최상위권에 닿는다 */
+  /* 2)같은 계열 타입 안에서의 '순위'를 남은 단계 수에 맞춰 조금씩 올린다. 30강이면 그 타입의 최상위권에 닿는다 */
   const ci=pool.idx[cur.id],n=pool.length;
   const stepRank=Math.max(1,(n-1-ci)/Math.max(1,MAX-L));
   const reserve=new Set(pool.slice(-8).map(d=>d.id));   // 타입 최상위 8종은 마지막 4단계를 위해 아껴둔다
