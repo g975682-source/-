@@ -483,6 +483,67 @@ button.pm{color:var(--text);font:inherit}
   .rt{gap:4px}.rt-bn b{font-size:13px}.rt-stick{width:92px;height:92px}.rt-stick i{width:42px;height:42px;margin:-21px 0 0 -21px}
   .rt-sk{width:60px;height:42px}.rt-sk b{font-size:11px}.rt-dodge{width:50px;height:50px}.rt-pm{padding:1px 3px}.rt-pm img{width:22px;height:22px}
 }
+
+/* ---------- 턴제 배틀 화면 (처음 만든 '포켓몬 챔피언 배틀' 화면) ---------- */
+#bBody.ob{flex-direction:column;gap:8px;overflow:hidden}
+.ob-field{position:relative;width:100%;aspect-ratio:4/3;max-height:48vh;flex:none;border-radius:18px;overflow:hidden;
+  background:linear-gradient(#6fb7ff 0%,#bfe4ff 42%,#9bd77a 42%,#5aa449 100%);border:3px solid #0008;box-shadow:0 10px 30px #0009}
+.ob-plat{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,#0004,#0000 70%)}
+.ob-plat.foe{right:4%;top:38%;width:40%;height:14%}.ob-plat.me{left:2%;bottom:5%;width:50%;height:16%}
+.ob-spr{position:absolute;display:flex;align-items:flex-end;justify-content:center}
+.ob-spr img{width:100%;height:100%;object-fit:contain;object-position:bottom;image-rendering:pixelated;filter:drop-shadow(0 6px 4px #0005)}
+.ob-spr.foe{right:9%;top:6%;width:30%;height:38%}.ob-spr.me{left:8%;bottom:9%;width:36%;height:46%}
+.ob-hud{position:absolute;background:linear-gradient(180deg,#fff,#e8ecf8);color:#1c2036;border-radius:12px;padding:5px 9px 6px;width:min(46%,290px);box-shadow:0 4px 12px #0006;border-left:6px solid var(--bc,#888)}
+.ob-hud.foe{left:3%;top:11%}.ob-hud.me{right:3%;bottom:5%}
+.ob-hud .l1{display:flex;align-items:center;gap:6px;font-weight:800;font-size:clamp(12px,3vw,16px)}
+.ob-hud .l1 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ob-hud .l1 .lv{margin-left:auto;font-size:11px;color:#555;white-space:nowrap}
+.ob-hud .hpw{display:flex;align-items:center;gap:6px;margin-top:3px}
+.ob-hud .hpw b{font-size:10px;color:#e6a100;background:#222;padding:0 4px;border-radius:4px}
+.ob .hpb{flex:1;height:9px;background:#2a2f45;border-radius:99px;overflow:hidden;border:1px solid #0008}
+.ob .hpb i{display:block;height:100%;width:100%;background:#2ecc71;transition:width .9s cubic-bezier(.3,.7,.4,1),background .3s}
+.ob .hpb i.mid{background:#f5c518}.ob .hpb i.low{background:#e74c3c}
+.ob-hud .hpn{font-size:11px;text-align:right;color:#444;margin-top:1px;min-height:13px}
+.ob-hud .pips{display:flex;gap:3px;margin-top:2px}
+.ob-hud .pips s{width:9px;height:9px;border-radius:50%;background:#e63946;border:1.5px solid #222;display:block}
+.ob-hud .pips s.f{background:#999}.ob-hud .pips s.a{outline:2px solid var(--gold)}
+.ob-tag{position:absolute;left:3%;top:2.5%;font-size:11px;font-weight:700;background:#0009;color:#fff;border-radius:99px;padding:2px 10px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ob-proj{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;box-shadow:0 0 18px 6px var(--c)}
+.ob-burst{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;pointer-events:none}
+.ob-side{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.ob-msg{background:#0d1230;border:2px solid var(--line);border-radius:14px;padding:10px 14px;min-height:58px;font-size:clamp(13px,3.4vw,16px);font-weight:600;line-height:1.45;cursor:pointer;display:flex;align-items:center;flex:none}
+.ob-cmd{flex:1;min-height:0;overflow:auto}
+.ob-cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob-cb{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:11px 8px;font-weight:800;font-size:15px;text-align:center;color:var(--text)}
+.ob-cb:hover:not(:disabled){background:var(--panel2)}
+.ob-cb.atk{background:linear-gradient(180deg,#f0453a,#b3201b);border-color:#ff9d94}
+.ob-cb.sw{background:linear-gradient(180deg,#32b36b,#17803f);border-color:#8cf0b4}
+.ob-cb.auto{background:linear-gradient(180deg,#8a3cf0,#4c1aa6);border-color:#c9a2ff}
+.ob-cb.run{background:#2a3050;border-color:#4a5280;font-size:14px}.ob-cb.run.on{border-color:#ffd23f;color:#ffd23f}
+.ob-mv{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;background:linear-gradient(90deg,var(--c),#161c40 70%);border:2px solid #ffffff30;border-radius:14px;padding:8px 11px;color:#fff;min-width:0}
+.ob-mv:hover:not(:disabled){filter:brightness(1.15)}
+.ob-mv .n{font-weight:800;font-size:15px;text-shadow:0 1px 2px #0008;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-mv .p{font-size:12px;text-align:right;font-weight:700}
+.ob-mv .m{font-size:11px;color:#ffffffcc;grid-column:1/3;display:flex;justify-content:space-between;gap:6px}
+.ob-mv .ef{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;padding:1px 6px;border-radius:99px;background:#000a;vertical-align:middle}
+.ob .ef.up{color:#7dffa0}.ob .ef.dn{color:#ffb35e}.ob .ef.no{color:#ff7e7e}
+.ob-info{font-size:12px;color:var(--mute);min-height:30px;padding:6px 4px 0}
+.ob-row{display:flex;gap:8px;margin-top:6px}
+.ob-swl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob-sw{display:flex;gap:8px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:5px 8px;text-align:left;color:var(--text);min-width:0}
+.ob-sw img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;flex:none}
+.ob-sw .i{flex:1;min-width:0;font-weight:700;font-size:13px}.ob-sw .i small{color:var(--mute);font-weight:500;font-size:11px}
+.ob-sw .hpb{height:7px;margin:3px 0}
+.ob-sw:disabled{opacity:.35}
+@media (orientation:landscape){
+  #bBody.ob{flex-direction:row}
+  .ob-field{aspect-ratio:auto;max-height:none;flex:1.15 1 0;height:100%;min-width:0}
+  .ob-side{flex:1 1 0;min-width:0}
+}
+@media (max-height:460px){
+  .ob-msg{min-height:44px;padding:6px 10px;font-size:13px}.ob-cb{padding:8px 6px;font-size:13px}.ob-mv{padding:5px 9px}.ob-mv .n{font-size:13px}.ob-info{min-height:22px;padding-top:3px;font-size:11px}.ob-sw img{width:34px;height:34px}.ob-hud .hpn{display:none}
+}
 /* ---------- 목숨 / 트레이너 습격 ---------- */
 .lives{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:15px;color:#ff5d73;letter-spacing:1px;white-space:nowrap}
 .lives small{font-size:10px;color:var(--mute);letter-spacing:0;font-weight:700}
@@ -1813,77 +1874,143 @@ function renderBossView(){
   }
 }
 
-/* ---------- 전투 화면 ---------- */
+/* ---------- 전투 화면 (처음 만든 '포켓몬 챔피언 배틀' 화면 그대로: 필드 · HUD · 메시지창 · 명령창) ---------- */
+const OB_PHYS=[1,2,3,4,5,6,7,8,9];   // 이 타입의 기술은 몸으로 부딪치고, 나머지는 탄을 쏜다
+const obSide=b=>b.side==='f'?$('#obSprFoe'):$('#obSprMe');
+const obLbl=b=>(b.side==='f'?'상대 ':'')+b.name;
+const shownHp=m=>m.dhp===undefined?m.hp:m.dhp;
 function buildBattle(){
   const body=$('#bBody'),isBM=BS.mode==='raid'&&BS.isBoss;
-  body.className='battle';
-  body.innerHTML=`<div class="bt-boss">
-      <div class="fhead"><h2 id="fName"></h2><span class="lvc" id="fLv"></span><span id="fTypes"></span></div>
-      <div class="bhp"><i id="bHp"></i></div><small class="hpt" id="fHpT"></small>
-      <div class="bimg"><img id="bImg" alt=""></div>
-      <div class="foedots" id="fDots"></div><div class="bwarn" id="bWarn"></div></div>
-    <div class="bt-side">
-      <div class="mine"><img id="mImg" alt=""><div class="mi"><b id="mName"></b><div class="mhp"><i id="mHp"></i></div><small id="mHpT"></small><small id="mAb" class="mab"></small></div></div>
-      <div class="moves" id="bMoves"></div>
-      <div class="bparty" id="bParty"></div>
-      <ul class="log" id="bLog"></ul></div>`;
+  body.className='battle ob';
+  body.innerHTML=`<div class="ob-field" id="obField">
+      <div class="ob-plat foe"></div><div class="ob-plat me"></div>
+      <div class="ob-spr foe" id="obSprFoe"><img alt=""></div><div class="ob-spr me" id="obSprMe"><img alt=""></div>
+      <div class="ob-hud foe" id="obHudFoe"></div><div class="ob-hud me" id="obHudMe"></div>
+      <div class="ob-tag">${isBM?'👹 ':'⚔ '}${BS.boss.label||BS.boss.name}</div>
+      <div class="ob-fx" id="obFx"></div></div>
+    <div class="ob-side"><div class="ob-msg" id="obMsg"></div><div class="ob-cmd" id="obCmd"></div></div>`;
   UI.f=UI.m=null;
-  refreshBattle();
-}
-const resetImg=s=>{const e=$(s);if(e)e.getAnimations().forEach(a=>a.cancel());};
-function paintFoe(f){
-  UI.f=f;resetImg('#bImg');
-  const raid=BS.mode==='raid';
-  $('#fName').textContent=(raid&&!BS.isBoss?f.name:f.label);$('#fLv').textContent='Lv.'+f.lv;$('#fTypes').innerHTML=typeChips(f.types);
-  chain($('#bImg'),f.id);setHp('f',f);
-  $('#fDots').innerHTML=BS.foes.length>1?BS.foes.map((x,i)=>`<i class="${x.hp<=0?'ko':i===BS.fi?'cur':''}"></i>`).join(''):'';
-}
-function paintMine(m){
-  UI.m=m;resetImg('#mImg');
-  $('#mName').textContent=(m.shiny?'✨ ':'')+m.name+'  Lv.'+m.lv;
-  $('#mAb').textContent=m.ab?`${m.ab.name} · ${BABT[m.ab.kind](m.ab.tier)}`:'';
-  chain($('#mImg'),m.id);setHp('m',m);
-}
-function setHp(side,b){
-  const e=side==='f'?$('#bHp'):$('#mHp'),t=side==='f'?$('#fHpT'):$('#mHpT');if(!e)return;
-  const r=Math.max(0,b.hp)/b.max;e.style.width=(r*100)+'%';e.style.background=r>.5?'#4ade80':r>.2?'#fbbf24':'#ef4444';
-  if(side==='f'){e.style.background=r>.5?'#ef4444':r>.2?'#f97316':'#fbbf24';t.textContent='HP '+Math.ceil(r*100)+'%';}
-  else t.textContent=`${Math.max(0,b.hp)} / ${b.max}`;
-}
-function refreshBattle(){
-  if(!BS||BS.view!=='battle')return;
+  $('#bTitle').textContent=isBM?'👹 보스몹 습격':'트레이너 습격';
   const P=BS.party[BS.pi],F=BS.foes[BS.fi];
-  paintFoe(F);paintMine(P);renderMoves();renderParty();renderBLog();
-  const w=$('#bWarn');if(w)w.textContent=chargedTurn(BS)?`⚠ ${jo(F.label,'이')} 힘을 모으고 있다! 이번 턴 강력한 공격! (철벽으로 막자)`:'';
-  const dis=bBusy||BS.needSwitch||BS.over;
-  const ab=$('#bAutoT');if(ab)ab.disabled=!!BS.over;
-  $('#bTitle').textContent=`${BS.mode==='raid'?(BS.isBoss?'👹 보스몹 습격':'트레이너 습격'):'보스전'} — 턴 ${BS.turn}`;
-  void dis;
+  obSprite(P,true,false);obSprite(F,false,false);obHud();
+  bBusy=true;$('#obCmd').innerHTML='';
+  (async()=>{
+    await obSay(`${jo(BS.boss.label||BS.boss.name,'이')} 승부를 걸어왔다!`,380);
+    if(!BS||BS.view!=='battle')return;
+    await obSay(`${BS.mode==='raid'&&!BS.isBoss?jo(BS.boss.label,'은')+' ':'상대는 '}${jo(F.name,'을')} 내보냈다!`,300);
+    if(!BS||BS.view!=='battle')return;
+    await obSay(`가랏, ${P.name}!`,200);
+    bBusy=false;obNext();
+  })();
 }
-function renderMoves(){
-  const el=$('#bMoves');if(!el)return;
-  const P=BS.party[BS.pi],F=BS.foes[BS.fi],busy=bBusy||BS.needSwitch||!!BS.over||BS.auto;
-  const live=P.mv.map((m,i)=>({m,i,mv:MVD[m.id]}));
-  if(!live.some(x=>x.m.pp>0)){
-    el.innerHTML=`<button class="mvb" data-mv="-1" style="--tc:${TYPE_COL[1]}" ${busy?'disabled':''}><b>발버둥</b><small>기술이 바닥났다 · 반동 피해</small></button>`;return;
+function obSprite(b,enter,flipTest){
+  const box=obSide(b),img=box.querySelector('img'),back=b.side!=='f';
+  const urls=[];if(back)urls.push(PA+'back/'+b.id+'.png');sprUrls(b.id).forEach(u=>urls.push(u));
+  let i=0;img.style.scale='';box.style.opacity=1;box.getAnimations().forEach(a=>a.cancel());
+  img.onerror=()=>{i++;if(i<urls.length){if(back)img.style.scale='-1 1';img.src=urls[i];}else{img.onerror=null;img.style.scale='';img.src=ph(b.name);}};
+  img.src=urls[0];
+  if(enter)box.animate([{transform:'translateY(24px) scale(.2)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'ease-out'});
+  void flipTest;
+}
+function obHud(){
+  if(!BS||BS.view!=='battle')return;
+  [['me',BS.party[BS.pi],BS.party,BS.pi,'#obHudMe'],['foe',BS.foes[BS.fi],BS.foes,BS.fi,'#obHudFoe']].forEach(([k,m,team,ai,sel])=>{
+    const hud=$(sel);if(!hud)return;
+    const hp=Math.max(0,shownHp(m)),r=hp/m.max,key=m.name+'|'+m.lv+'|'+(m.shiny?1:0);
+    hud.style.setProperty('--bc',TYPE_COL[m.types[0]]);
+    if(hud.dataset.key!==key){
+      hud.dataset.key=key;
+      hud.innerHTML=`<div class="l1"><span>${m.shiny?'✨ ':''}${m.name}</span><span class="lv">Lv.${m.lv}</span></div>
+        <div class="hpw"><b>HP</b><div class="hpb"><i></i></div></div><div class="hpn"></div><div class="pips"></div>`;
+    }
+    const bar=hud.querySelector('.hpb i');bar.style.width=(r*100)+'%';bar.className=r>.5?'':r>.2?'mid':'low';
+    hud.querySelector('.hpn').textContent=k==='me'?`${Math.ceil(hp)} / ${m.max}`:`${Math.ceil(r*100)}%`;
+    hud.querySelector('.pips').innerHTML=team.map((x,i)=>`<s class="${shownHp(x)<=0?'f':''}${i===ai?' a':''}"></s>`).join('');
+  });
+}
+async function obSay(text,hold){
+  const box=$('#obMsg');if(!box)return;
+  let skip=false;const onC=()=>{skip=true;};box.addEventListener('click',onC);
+  const fast=BS&&(BS.fast||BS.auto);
+  box.textContent='';
+  for(let i=1;i<=text.length;i++){if(skip)break;box.textContent=text.slice(0,i);await sleep(fast?4:14);}
+  box.textContent=text;box.removeEventListener('click',onC);
+  await sleep(hold!==undefined?hold:(fast?220:560));
+}
+const obCenter=el=>{const f=$('#obField').getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-f.left+r.width/2,y:r.top-f.top+r.height/2};};
+async function obAttack(u,t,mv){
+  const ue=obSide(u),te=obSide(t),uc=obCenter(ue),tc=obCenter(te),col=TYPE_COL[mv.t],fx=$('#obFx');
+  if(OB_PHYS.includes(mv.t)){
+    ue.animate([{transform:'none'},{transform:`translate(${(tc.x-uc.x)*.65}px,${(tc.y-uc.y)*.65}px)`,offset:.42},{transform:'none'}],{duration:430,easing:'ease-in-out'});
+    await sleep(190);
+  }else{
+    const p=document.createElement('div');p.className='ob-proj';p.style.background=col;p.style.setProperty('--c',col);
+    p.style.left=uc.x+'px';p.style.top=uc.y+'px';fx.appendChild(p);
+    const a=p.animate([{transform:'translate(0,0) scale(.6)'},{transform:`translate(${tc.x-uc.x}px,${tc.y-uc.y}px) scale(1.3)`}],{duration:340,easing:'ease-in'});
+    await a.finished.catch(()=>{});p.remove();
   }
-  el.innerHTML=live.map(({m,i,mv})=>{
-    const ef=mv.k==='atk'?mvArrow(tMult(mv.t,F.types)):'';
-    const sub=mv.k==='atk'?`위력 ${mv.p}${mv.pri>0?' · 선공':''}`:mv.k==='buff'?'공격↑':mv.k==='guard'?'피해 −75%':'체력 회복';
-    return `<button class="mvb" data-mv="${i}" style="--tc:${TYPE_COL[mv.t]}" title="${mv.d||''}" ${busy||m.pp<=0?'disabled':''}><b>${mv.n} ${ef?`<span class="ef${ef==='▲'?' up':ef==='▼'?' dn':' no'}">${ef}</span>`:''}</b><small>${sub} · PP ${m.pp}/${mv.pp}</small></button>`;
-  }).join('');
+  const b=document.createElement('div');b.className='ob-burst';b.style.left=tc.x+'px';b.style.top=tc.y+'px';
+  b.style.background=`radial-gradient(circle,#fff 0,${col} 35%,transparent 70%)`;fx.appendChild(b);
+  b.animate([{transform:'scale(.2)',opacity:1},{transform:'scale(1.6)',opacity:0}],{duration:420,easing:'ease-out'}).finished.then(()=>b.remove(),()=>b.remove());
 }
-function renderParty(){
-  const el=$('#bParty');if(!el)return;
-  el.innerHTML=BS.party.map((m,i)=>{
-    const act=i===BS.pi,ko=m.hp<=0,can=!ko&&!act&&!bBusy&&!BS.over&&!BS.auto;
-    return `<button class="pm${ko?' ko':''}${act?' act':''}${BS.needSwitch&&can?' pick':''}" data-sw="${i}" ${can?'':'disabled'}><img data-id="${m.id}" alt=""><b>${m.name}</b><div class="mhp"><i style="width:${Math.max(0,m.hp)/m.max*100}%"></i></div></button>`;
-  }).join('')+`<button class="pm auto${BS.auto?' on':''}" id="bAutoT" ${BS.over?'disabled':''}><b>${BS.auto?'자동 ON':'자동 전투'}</b><small>${BS.auto?'눌러서 끄기':'알아서 싸움'}</small></button>`;
-  el.querySelectorAll('img[data-id]').forEach(im=>chain(im,+im.dataset.id));
-  if(BS.needSwitch&&!BS.auto){const w=$('#bWarn');if(w)w.textContent='쓰러졌다! 내보낼 포켓몬을 고르세요.';}
+const obShake=b=>obSide(b).animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(-10px)',opacity:.4},{transform:'translateX(10px)',opacity:1},{transform:'translateX(-8px)',opacity:.4},{transform:'translateX(6px)',opacity:1},{transform:'none'}],{duration:420});
+const obFlash=(b,color)=>obSide(b).animate([{filter:'brightness(1)'},{filter:`brightness(2.2) drop-shadow(0 0 12px ${color})`},{filter:'brightness(1)'}],{duration:520});
+
+/* --- 명령창 --- */
+function obIdleText(){
+  const P=BS.party[BS.pi],F=BS.foes[BS.fi];
+  return `${jo(P.name,'은')} 무엇을 할까?`+(chargedTurn(BS)?`  ⚠ ${jo(F.name,'이')} 힘을 모으고 있다! (철벽으로 막자)`:'');
 }
-function renderBLog(){const el=$('#bLog');if(el&&BS)el.innerHTML=BS.log.slice(0,3).map(t=>`<li>${t}</li>`).join('');}
-function blog(t){BS.log.unshift(t);renderBLog();}
+function obNext(){   // 한 턴이 끝난 뒤(또는 시작 때) 다음 입력 상태로
+  if(!BS||BS.view!=='battle'||BS.over)return;
+  obHud();
+  if(BS.needSwitch){$('#obMsg').textContent='쓰러졌다! 다음에 내보낼 포켓몬을 고르세요.';if(BS.auto){autoStep();return;}obSwitch(true);return;}
+  $('#obMsg').textContent=obIdleText();
+  if(BS.auto){obAutoPanel();autoStep();return;}
+  obMain();
+}
+function obAutoPanel(){
+  $('#obCmd').innerHTML=`<div class="ob-info" style="padding:26px 0;text-align:center">자동 전투 중…</div><button class="ob-cb run" data-ob="auto" style="width:100%">자동 전투 해제</button>`;
+}
+function obMain(){
+  const P=BS.party[BS.pi],alive=BS.party.filter(m=>m.hp>0).length;
+  $('#obCmd').innerHTML=`<div class="ob-cg">
+      <button class="ob-cb atk" data-ob="fight">⚔ 싸운다</button>
+      <button class="ob-cb sw" data-ob="switch" ${alive<2?'disabled':''}>🔄 포켓몬</button>
+      <button class="ob-cb auto" data-ob="auto">🤖 자동 전투</button>
+      <button class="ob-cb run${BS.fast?' on':''}" data-ob="fast">⏩ 빠르게 ${BS.fast?'ON':'OFF'}</button></div>
+    <div class="ob-info">${P.name} — HP ${Math.ceil(P.hp)}/${P.max}${P.ab?` · 특성 ${P.ab.name}(${BABT[P.ab.kind](P.ab.tier)})`:''} · 도망칠 수 없다!</div>`;
+}
+const obEf=(mv,F)=>{if(mv.k!=='atk')return '';const m=tMult(mv.t,F.types);return m===0?'<span class="ef no">효과없음</span>':m>1?'<span class="ef up">효과굉장</span>':m<1?'<span class="ef dn">별로</span>':'';};
+function obMoves(){
+  const P=BS.party[BS.pi],F=BS.foes[BS.fi],anyPP=P.mv.some(s=>s.pp>0);
+  $('#obCmd').innerHTML=`<div class="ob-cg">${P.mv.map((s,i)=>{
+      const mv=MVD[s.id];
+      return `<button class="ob-mv" data-ob="mv" data-i="${i}" data-d="${mv.d||''}" style="--c:${TYPE_COL[mv.t]}" ${s.pp<=0?'disabled':''}>
+        <span class="n">${mv.n}${obEf(mv,F)}</span><span class="p">${mv.k==='atk'?'위력 '+mv.p:'변화'}</span>
+        <span class="m"><span>${TYPE_KO[mv.t]} · ${mv.k==='atk'?(OB_PHYS.includes(mv.t)?'물리':'특수'):'변화'}${mv.pri>0?' · 선공':''}</span><span>PP ${s.pp}/${mv.pp}</span></span></button>`;}).join('')}</div>
+    <div class="ob-info" id="obInfo">${anyPP?'기술을 골라 공격하자! (변화 기술은 눌러 설명 확인)':'쓸 수 있는 기술이 없다! 발버둥을 쓴다.'}</div>
+    <div class="ob-row"><button class="ob-cb run" data-ob="back" style="flex:1">← 돌아가기</button>${!anyPP?'<button class="ob-cb atk" data-ob="mv" data-i="-1" style="flex:1">발버둥</button>':''}</div>`;
+}
+function obSwitch(forced){
+  $('#obCmd').innerHTML=`<div class="ob-swl">${BS.party.map((m,i)=>{
+      const r=Math.max(0,m.hp)/m.max,off=m.hp<=0||i===BS.pi;
+      return `<button class="ob-sw" data-ob="sw" data-i="${i}" ${off?'disabled':''}><img data-id="${m.id}" alt=""><div class="i"><div>${m.name} <small>Lv.${m.lv}</small></div>
+        <div class="hpb"><i class="${r>.5?'':r>.2?'mid':'low'}" style="width:${r*100}%"></i></div><small>${Math.ceil(m.hp)}/${m.max}${m.hp<=0?' · 기절':''}${i===BS.pi?' · 배틀 중':''}</small></div></button>`;}).join('')}</div>
+    ${forced?'':'<div class="ob-row" style="margin-top:6px"><button class="ob-cb run" data-ob="back" style="flex:1">← 돌아가기</button></div>'}`;
+  $('#obCmd').querySelectorAll('img[data-id]').forEach(im=>chain(im,+im.dataset.id));
+}
+function obClick(t){
+  if(!BS||BS.view!=='battle'||bBusy)return;
+  const k=t.dataset.ob;SFX.click();
+  if(k==='fight')return obMoves();
+  if(k==='switch')return obSwitch(false);
+  if(k==='back')return obMain();
+  if(k==='fast'){BS.fast=!BS.fast;return obMain();}
+  if(k==='auto'){BS.auto=!BS.auto;return obNext();}
+  if(k==='mv')return battleAct({type:'move',i:+t.dataset.i});
+  if(k==='sw'){const to=+t.dataset.i;return BS.needSwitch?sendIn(to):battleAct({type:'switch',to});}
+}
 
 function bossStart(){
   const raid=BS.mode==='raid';
@@ -1901,59 +2028,67 @@ function bossStart(){
   save();render();SFX.charge();renderBossView();
 }
 async function playEvents(ev){
-  const fast=BS.auto?.6:1;
   for(const e of ev){
     if(!BS||BS.view!=='battle')return;
     if(e.t==='send'){
-      if(e.side==='p'){paintMine(e.b);blog(e.sw?`돌아와! 가랏, ${e.b.name}!`:`가랏, ${e.b.name}!`);}
-      else{paintFoe(e.b);blog(`${BS.boss.label&&BS.mode==='raid'&&!BS.isBoss?jo(BS.boss.label,'은')+' ':'상대는 '}${jo(e.b.name,'을')} 내보냈다!`);}
-      beep(520,.08,'triangle',.04,720);await sleep(450*fast);
+      if(e.side==='p'){
+        if(e.sw)await obSay('돌아와!',120);
+        obSprite(e.b,true);obHud();SFX.click();await obSay(`가랏, ${e.b.name}!`,220);
+      }else{
+        obSprite(e.b,true);obHud();SFX.click();
+        await obSay(`${BS.mode==='raid'&&!BS.isBoss?jo(BS.boss.label,'은')+' ':'상대는 '}${jo(e.b.name,'을')} 내보냈다!`,260);
+      }
     }else if(e.t==='hit'){
-      const who=e.side==='p'?e.me.name:(BS.mode==='raid'&&!BS.isBoss?'상대 ':'')+e.me.name;
-      if(e.miss){blog(`${who}의 ${e.mv.n}! 하지만 빗나갔다!`);beep(300,.1,'sine',.03,200);await sleep(450*fast);continue;}
-      if(e.mult===0){blog(`${who}의 ${e.mv.n}! ${e.tg.name}에게는 효과가 없다…`);await sleep(500*fast);continue;}
-      const img=e.side==='p'?$('#bImg'):$('#mImg'),atkImg=e.side==='p'?$('#mImg'):$('#bImg');
-      if(atkImg)atkImg.animate([{transform:'translateX(0)'},{transform:`translateX(${e.side==='p'?14:-14}px)`},{transform:'none'}],{duration:220});
-      await sleep(120*fast);
-      blog(`${who}의 ${e.mv.n}!${e.charged?' <b>전력 공격!</b>':''} ${e.dmg.toLocaleString()} 피해${e.crit?' 급소!':''} ${effTxt(e.mult)}`);
-      if(img)img.animate([{filter:'brightness(1)'},{transform:'translateX(-7px)',filter:'brightness(2.4)'},{transform:'translateX(6px)'},{transform:'none',filter:'brightness(1)'}],{duration:260});
-      beep(e.mult>1?260:180,.1,'sawtooth',.045,80);
-      if(UI.f===e.tg)setHp('f',e.tg);if(UI.m===e.tg)setHp('m',e.tg);
-      await sleep(480*fast);
+      const u=e.me,t=e.tg,mv=e.mv;
+      await obSay(`${obLbl(u)}의 ${mv.n}!${e.charged?' 전력 공격!':''}`,140);
+      if(e.miss){await obSay(`${jo(obLbl(t),'은')} 공격을 피했다!`);continue;}
+      if(e.mult===0){await obSay(`${obLbl(t)}에게는 효과가 없는 것 같다…`);continue;}
+      await obAttack(u,t,mv);
+      t.dhp=e.hp;obHud();obShake(t);beep(e.mult>1?260:180,.1,'sawtooth',.045,80);
+      await sleep(BS.fast||BS.auto?200:520);
+      if(e.crit)await obSay('급소에 맞았다!',200);
+      const ef=effTxt(e.mult);if(ef)await obSay(ef,260);
     }else if(e.t==='recoil'){
-      blog(`${e.me.name}도 반동으로 ${e.dmg} 피해를 입었다!`);if(UI.m===e.me)setHp('m',e.me);if(UI.f===e.me)setHp('f',e.me);await sleep(350*fast);
+      e.me.dhp=e.hp;obHud();obShake(e.me);await obSay(`${jo(obLbl(e.me),'은')} 반동으로 피해를 입었다!`);
     }else if(e.t==='faint'){
-      blog(`${jo(e.b.name,'은')} 쓰러졌다!`);const img=e.side==='f'?$('#bImg'):$('#mImg');
-      if(img)img.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(18px)'}],{duration:380,fill:'forwards'});
-      beep(240,.3,'triangle',.05,90);await sleep(520*fast);
-    }else if(e.t==='buff'){blog(`${e.me.name}의 공격이 올라갔다!`);beep(660,.12,'square',.04,990);await sleep(380*fast);}
-    else if(e.t==='guard'){blog(`${jo(e.me.name,'은')} 몸을 단단히 지켰다!`);beep(420,.12,'triangle',.05);await sleep(380*fast);}
-    else if(e.t==='fail'){blog(`${e.me.name}의 철벽은 연속으로 쓸 수 없다! 실패했다…`);await sleep(380*fast);}
-    else if(e.t==='heal'){blog(`${jo(e.me.name,'은')} 체력을 ${e.amt} 회복했다!`);if(UI.m===e.me)setHp('m',e.me);if(UI.f===e.me)setHp('f',e.me);beep(784,.14,'sine',.05,1180);await sleep(420*fast);}
-    else if(e.t==='regen'){blog(`${jo(e.me.name,'은')} 특성으로 체력을 ${e.amt} 회복했다.`);if(UI.m===e.me)setHp('m',e.me);if(UI.f===e.me)setHp('f',e.me);await sleep(260*fast);}
+      const box=obSide(e.b);e.b.dhp=0;obHud();
+      box.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(26px)'}],{duration:480,fill:'forwards'});beep(240,.3,'triangle',.05,90);
+      await obSay(`${jo(obLbl(e.b),'은')} 쓰러졌다!`,320);
+    }else if(e.t==='buff'){
+      obFlash(e.me,'#fbbf24');beep(660,.12,'square',.04,990);await obSay(`${obLbl(e.me)}의 공격이 올라갔다!`);
+    }else if(e.t==='guard'){
+      obFlash(e.me,'#93c5fd');beep(420,.12,'triangle',.05);await obSay(`${jo(obLbl(e.me),'은')} 몸을 단단히 지켰다!`);
+    }else if(e.t==='fail'){
+      await obSay(`${obLbl(e.me)}의 철벽은 연속으로 쓸 수 없다! 실패했다…`);
+    }else if(e.t==='heal'){
+      e.me.dhp=e.hp;obHud();obFlash(e.me,'#6f6');beep(784,.14,'sine',.05,1180);await obSay(`${jo(obLbl(e.me),'은')} 체력을 회복했다!`);
+    }else if(e.t==='regen'){
+      e.me.dhp=e.hp;obHud();await obSay(`${jo(obLbl(e.me),'은')} 특성으로 체력을 회복했다.`,260);
+    }
   }
 }
 async function battleAct(cmd){
   if(bBusy||!BS||BS.view!=='battle'||BS.over||BS.needSwitch)return;
-  bBusy=true;renderMoves();renderParty();
+  bBusy=true;$('#obCmd').innerHTML='<div class="ob-info" style="padding:34px 0;text-align:center">…</div>';
   const ev=battleTurn(BS,cmd,Math.random);
   await playEvents(ev);
   await sleep(200);
   if(!BS){bBusy=false;return;}
+  BS.party.concat(BS.foes).forEach(m=>{delete m.dhp;});
   if(BS.over){
     const won=BS.over==='win';
     if(BS.mode==='raid'){if(won)raidWin();else raidLose();bBusy=false;renderBossView();return;}
     if(won){S.stats.bossWin++;SFX.big();BS.view='catch';BS.msg='';save();bBusy=false;renderBossView();return;}
     SFX.fail();BS.view='lose';bBusy=false;renderBossView();return;
   }
-  bBusy=false;refreshBattle();
-  autoStep();
+  bBusy=false;obNext();
 }
 async function sendIn(to){
   if(bBusy||!BS||BS.view!=='battle'||!BS.needSwitch)return;
-  bBusy=true;
+  bBusy=true;$('#obCmd').innerHTML='<div class="ob-info" style="padding:34px 0;text-align:center">…</div>';
   const ev=playerSend(BS,to);await playEvents(ev);
-  bBusy=false;refreshBattle();autoStep();
+  BS.party.concat(BS.foes).forEach(m=>{delete m.dhp;});
+  bBusy=false;obNext();
 }
 async function autoStep(){
   if(!BS||BS.view!=='battle'||!BS.auto||bBusy||BS.over)return;
@@ -1992,9 +2127,7 @@ $('#bBody').onclick=e=>{
   }
   if(t.id==='bAuto'){BS.sel=recommended(BS.foes);SFX.click();renderBossView();return;}
   if(t.id==='bStart')return bossStart();
-  if(t.dataset.mv!==undefined)return battleAct({type:'move',i:+t.dataset.mv});
-  if(t.dataset.sw!==undefined){const to=+t.dataset.sw;return BS.needSwitch?sendIn(to):battleAct({type:'switch',to});}
-  if(t.id==='bAutoT'){BS.auto=!BS.auto;SFX.click();renderMoves();renderParty();if(BS.auto){if(BS.needSwitch&&!bBusy)sendIn(pickSend(BS));else autoStep();}return;}
+  if(t.dataset.ob)return obClick(t);
   if(t.id==='bBall')return bossCatch('ball');
   if(t.id==='bMaster')return bossCatch('master');
   if(t.id==='bBuyBall')return bossBuy('ball');
