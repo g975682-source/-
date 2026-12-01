@@ -506,6 +506,7 @@ html,body{height:100%;overflow:hidden}
   <section class="tab" id="tab-stats"></section>
 </div>
 
+<script src="config.js"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -1294,7 +1295,7 @@ function startGame(){
   t.classList.add('hide');document.body.classList.remove('intro');
   SFX.ok();
   setTimeout(()=>{t.style.display='none';maybeRaid();
-    if(CL.provider==='none'&&CL.webOK&&!lsGet('pcn_login_asked')){lsSet('pcn_login_asked','1');setTimeout(openAcct,500);}   // 웹사이트에서 처음 한 번 로그인을 권한다
+    if(CL.provider==='none'&&(CL.webOK||ACCT_ON)&&!lsGet('pcn_login_asked')){lsSet('pcn_login_asked','1');setTimeout(openAcct,500);}   // 웹사이트에서 처음 한 번 로그인을 권한다
   },800);
 }
 function titleSave(){
@@ -1722,9 +1723,93 @@ async function gistWrite(json){
   lsSet(GH_GIST_KEY,g.id);
 }
 
+/* --- 아이디 / 비밀번호 계정 (Supabase: 인증 + 데이터베이스) ---
+   아이디는 내부적으로 '아이디@pokeforge-game.app' 형태의 가짜 이메일로 바꿔서 로그인한다.
+   기록은 saves 테이블에 계정마다 한 줄로 저장되고, 행 단위 보안(RLS)으로 본인만 읽고 쓸 수 있다. 설정 방법은 ACCOUNT_SETUP.md */
+const CFG=window.POKEFORGE_CONFIG||{};
+const SB=String(CFG.supabaseUrl||'').replace(/\/+$/,''),SBKEY=String(CFG.supabaseAnonKey||'');
+const ACCT_ON=!!(SB&&SBKEY&&!window.claude),ACCT_KEY='pcn_acct',MAIL_DOMAIN='@pokeforge-game.app';
+const idMail=id=>id+MAIL_DOMAIN;
+const validId=id=>/^[a-z0-9_]{4,20}$/.test(id);
+const acctSession=()=>{try{return JSON.parse(lsGet(ACCT_KEY)||'null');}catch(e){return null;}};
+const setSession=x=>{x?lsSet(ACCT_KEY,JSON.stringify(x)):lsDel(ACCT_KEY);};
+const mkSession=(r,id)=>({id,uid:r.user&&r.user.id,access_token:r.access_token,refresh_token:r.refresh_token,expires_at:Date.now()+((r.expires_in||3600)*1000)-60000});
+async function sbAuth(path,body,method,token){
+  const h={apikey:SBKEY,'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;
+  const r=await fetch(SB+path,{method:method||'POST',headers:h,body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.msg||j.error_description||j.message||('auth '+r.status));e.status=r.status;e.code=j.error_code||j.code||'';e.body=j;throw e;}
+  return j;
+}
+async function acctRefresh(s){
+  const j=await sbAuth('/auth/v1/token?grant_type=refresh_token',{refresh_token:s.refresh_token});
+  const ns=mkSession(j,s.id);setSession(ns);return ns;
+}
+async function acctApi(path,opt){
+  let s=acctSession();if(!s){const e=new Error('no session');e.status=401;throw e;}
+  if(Date.now()>=s.expires_at)s=await acctRefresh(s);
+  const call=tok=>fetch(SB+path,Object.assign({},opt,{headers:Object.assign({apikey:SBKEY,Authorization:'Bearer '+tok,'Content-Type':'application/json'},(opt&&opt.headers)||{})}));
+  let r=await call(s.access_token);
+  if(r.status===401){s=await acctRefresh(s);r=await call(s.access_token);}   // 토큰이 만료됐으면 한 번 갱신
+  if(!r.ok){const e=new Error('api '+r.status);e.status=r.status;throw e;}
+  if(r.status===204)return null;
+  return r.json().catch(()=>null);
+}
+async function acctRead(){
+  const s=acctSession();
+  const rows=await acctApi('/rest/v1/saves?select=data,saved_at&user_id=eq.'+s.uid);
+  return rows&&rows[0]?Object.assign({},rows[0].data,{savedAt:rows[0].saved_at}):null;
+}
+async function acctWrite(json,t){
+  const s=acctSession();
+  await acctApi('/rest/v1/saves?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:s.uid,data:JSON.parse(json),saved_at:t})});
+}
+function acctErr(e){
+  const m=String(e&&e.message||'');
+  if(e&&(e.status===400||e.status===422)&&/already|registered|exists/i.test(m+(e.code||'')))return '이미 사용 중인 아이디입니다.';
+  if(e&&e.status===400&&/invalid login|credentials/i.test(m))return '아이디 또는 비밀번호가 올바르지 않습니다.';
+  if(/email.*(confirm|not confirmed)/i.test(m))return '서버 설정에서 "이메일 확인(Confirm email)"을 꺼야 합니다. ACCOUNT_SETUP.md를 확인하세요.';
+  if(/password/i.test(m)&&/(short|least|weak)/i.test(m))return '비밀번호가 너무 짧거나 쉽습니다.';
+  if(e&&e.status===429)return '시도가 너무 많습니다. 잠시 뒤에 다시 해 주세요.';
+  if(e&&e.status===401)return '로그인이 만료되었습니다. 다시 로그인해 주세요.';
+  if(e&&e.status)return '서버 오류 ('+e.status+'): '+m;
+  return '인터넷에 연결되어 있지 않거나 서버에 닿지 못했습니다.';
+}
+async function acctLogin(id,pw,signup,pw2){
+  id=(id||'').trim().toLowerCase();
+  if(!validId(id)){CL.err='아이디는 영문 소문자·숫자·밑줄(_) 4~20자로 입력해 주세요.';CL.status='err';renderAcct();return;}
+  if(!pw||pw.length<8){CL.err='비밀번호는 8자 이상이어야 합니다.';CL.status='err';renderAcct();return;}
+  if(signup&&pw!==pw2){CL.err='비밀번호 확인이 일치하지 않습니다.';CL.status='err';renderAcct();return;}
+  CL.status='sync';CL.err='';CL.msg='';renderAcct();
+  try{
+    let j;
+    if(signup){
+      j=await sbAuth('/auth/v1/signup',{email:idMail(id),password:pw});
+      if(!j.access_token)j=await sbAuth('/auth/v1/token?grant_type=password',{email:idMail(id),password:pw});   // 가입 직후 로그인
+    }else j=await sbAuth('/auth/v1/token?grant_type=password',{email:idMail(id),password:pw});
+    setSession(mkSession(j,id));
+    CL.provider='acct';CL.label=id;
+    await cloudPull(true);
+    if(signup)CL.msg='🎉 가입 완료! '+CL.msg;
+  }catch(e){CL.provider='none';CL.status='err';CL.err=acctErr(e);}
+  renderCloud();titleSave();
+}
+async function acctLogout(){
+  const s=acctSession();
+  try{if(s)await sbAuth('/auth/v1/logout',null,'POST',s.access_token);}catch(e){}
+  setSession(null);CL.provider='none';CL.label='';CL.status='idle';CL.msg='로그아웃했습니다. 이 기기의 기록은 그대로 남아 있습니다.';CL.err='';renderCloud();titleSave();
+}
+async function acctChangePw(pw){
+  if(!pw||pw.length<8){CL.err='새 비밀번호는 8자 이상이어야 합니다.';CL.status='err';renderAcct();return;}
+  try{await acctApi('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:pw})});CL.err='';CL.msg='✔ 비밀번호를 바꿨습니다.';CL.status='ok';}
+  catch(e){CL.status='err';CL.err=acctErr(e);}
+  renderAcct();
+}
+
 /* --- 공통 --- */
-const cloudRemote=()=>CL.provider==='claude'?claudeRead():CL.provider==='gist'?gistRead():Promise.resolve(null);
+const cloudRemote=()=>CL.provider==='claude'?claudeRead():CL.provider==='acct'?acctRead():CL.provider==='gist'?gistRead():Promise.resolve(null);
 function errText(e){
+  if(CL.provider==='acct')return acctErr(e);
   if(e&&e.status===401)return '로그인이 만료되었거나 토큰이 올바르지 않습니다.';
   if(e&&e.status===403)return 'GitHub 사용량 제한이거나 권한이 부족합니다. 토큰에 gist 권한이 있는지 확인하세요.';
   if(e&&e.status)return 'GitHub 오류 ('+e.status+')';
@@ -1740,6 +1825,11 @@ function applyRemote(remote,note){
 }
 async function cloudInit(){
   if(await claudeInit()){}
+  else if(ACCT_ON&&acctSession()){
+    CL.provider='acct';CL.label=acctSession().id;
+    try{await acctApi('/rest/v1/saves?select=saved_at&limit=1');}      // 세션이 살아 있는지 확인(필요하면 자동 갱신)
+    catch(e){if(e.status===401){setSession(null);CL.provider='none';CL.err='로그인이 만료되었습니다. 다시 로그인해 주세요.';}else CL.err=errText(e);}
+  }
   else if(lsGet(GH_TOKEN_KEY)){
     CL.provider='gist';
     try{const u=await ghFetch('/user');CL.label=u.login;}
@@ -1774,7 +1864,7 @@ async function cloudPush(){
   const v=CL.ver;
   try{
     const json=JSON.stringify(S),t=S.savedAt||Date.now();
-    if(CL.provider==='claude')await claudeWrite(json,t);else await gistWrite(json);
+    if(CL.provider==='claude')await claudeWrite(json,t);else if(CL.provider==='acct')await acctWrite(json,t);else await gistWrite(json);
     CL.last=Date.now();CL.status='ok';CL.err='';
     if(CL.ver===v)CL.dirty=false;
   }catch(e){CL.status='err';CL.err=errText(e);}
@@ -1837,51 +1927,81 @@ function renderCloud(){
     b.title=CL.provider==='none'?'로그인 / 계정·저장':'☁ '+(CL.label||'연결됨')+(CL.status==='err'?' — '+CL.err:'');}
   if(!$('#acct').hidden)renderAcct();
 }
-let aArmed='',aTimer=null;
+let aArmed='',aTimer=null,aTab='login';
 function renderAcct(){
   const el=$('#aBody');if(!el)return;
-  const stat=CL.status==='sync'?'<span class="wait">⟳ 동기화 중…</span>':CL.status==='err'?`<span class="bad">⚠ ${CL.err}</span>`:CL.status==='ok'?`<span class="ok">✔ 저장됨 (${timeText(CL.last)})</span>`:'';
+  const stat=CL.status==='sync'?'<span class="wait">⟳ 처리 중…</span>':CL.status==='err'?`<span class="bad">⚠ ${CL.err}</span>`:CL.status==='ok'?`<span class="ok">✔ 저장됨 (${timeText(CL.last)})</span>`:'';
+  const msg=CL.msg?`<div class="note">${CL.msg}</div>`:'';
+  const common=`<div class="row"><button class="btn enh" data-a="push">지금 저장</button><button class="btn ghost2" data-a="pull">${aArmed==='pull'?'정말 교체할까요? 한 번 더':'클라우드 기록으로 교체'}</button></div>`;
+  const keep={};['aId','aPw','aPw2','aNewPw','aToken','aCode'].forEach(k=>{if($('#'+k))keep[k]=$('#'+k).value;});
+  const wasOpen=!!(document.querySelector('#aBody details[open]'));
   let h='';
   if(CL.provider==='claude'){
     h+=`<div class="asec"><h4>계정 연결됨</h4><div><b class="ok">✔ ${CL.label}</b></div>
       <div class="note">이 게임은 <b>Claude 계정에 자동으로 저장</b>됩니다. 같은 Claude 계정으로 어느 기기에서 열어도 이어서 할 수 있어요. 따로 로그인할 필요가 없습니다.</div>
-      <div>${stat}</div>${CL.msg?`<div class="note">${CL.msg}</div>`:''}
-      <div class="row"><button class="btn enh" data-a="push">지금 저장</button><button class="btn ghost2" data-a="pull">${aArmed==='pull'?'정말 교체할까요? 한 번 더':'클라우드 기록으로 교체'}</button></div></div>`;
+      <div>${stat}</div>${msg}${common}</div>`;
+  }else if(CL.provider==='acct'){
+    h+=`<div class="asec"><h4>로그인됨</h4><div><b class="ok">✔ ${CL.label}</b> 님</div>
+      <div class="note">기록이 <b>내 계정에 자동 저장</b>됩니다. 다른 기기에서 같은 아이디로 로그인하면 이어서 할 수 있어요.</div>
+      <div>${stat}</div>${msg}${common}
+      <div class="row"><button class="btn ghost2" data-a="acctlogout">${aArmed==='acctlogout'?'정말 로그아웃? 한 번 더':'로그아웃'}</button></div>
+      <details><summary class="note">비밀번호 변경</summary><div class="row" style="margin-top:6px"><input type="password" id="aNewPw" placeholder="새 비밀번호 (8자 이상)" autocomplete="new-password"><button class="btn ghost2" data-a="chpw">변경</button></div></details></div>`;
   }else if(CL.provider==='gist'){
     h+=`<div class="asec"><h4>GitHub 로그인됨</h4><div><b class="ok">✔ ${CL.label}</b></div>
-      <div class="note">기록이 내 GitHub의 <b>비공개 Gist</b>(<code>${GIST_FILE}</code>)에 자동으로 저장됩니다. 다른 기기에서 같은 방법으로 로그인하면 이어서 할 수 있어요.</div>
-      <div>${stat}</div>${CL.msg?`<div class="note">${CL.msg}</div>`:''}
-      <div class="row"><button class="btn enh" data-a="push">지금 저장</button><button class="btn ghost2" data-a="pull">${aArmed==='pull'?'정말 교체할까요? 한 번 더':'클라우드 기록으로 교체'}</button></div>
+      <div class="note">기록이 내 GitHub의 <b>비공개 Gist</b>(<code>${GIST_FILE}</code>)에 자동으로 저장됩니다.</div>
+      <div>${stat}</div>${msg}${common}
       <div class="row"><button class="btn ghost2" data-a="logout">${aArmed==='logout'?'정말 로그아웃? 한 번 더':'로그아웃'}</button></div></div>`;
-  }else if(CL.webOK){
-    h+=`<div class="asec"><h4>GitHub로 로그인</h4>
-      <div class="note">로그인하면 기록이 <b>내 GitHub 계정(비공개 Gist)</b>에 자동 저장되어, 폰·PC 어디서든 이어서 할 수 있어요.</div>
-      <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=PokeForge" target="_blank" rel="noopener">여기를 눌러 토큰 만들기</a> (권한은 <b>gist</b>만 체크된 상태 그대로)</li><li>맨 아래 <b>Generate token</b>을 누르고 나온 <code>ghp_…</code> 문자열을 복사</li><li>아래 칸에 붙여넣고 로그인</li></ol>
-      <input type="password" id="aToken" placeholder="ghp_… 토큰 붙여넣기" autocomplete="off">
-      <div class="row"><button class="btn enh" data-a="login">GitHub로 로그인</button></div>
-      <div>${stat}</div>${CL.err&&CL.status!=='err'?`<div class="bad">${CL.err}</div>`:''}${CL.msg?`<div class="note">${CL.msg}</div>`:''}
-      <div class="note">토큰은 <b>이 기기의 브라우저에만</b> 저장되고, gist 권한만 있어 저장소나 다른 정보에는 접근하지 못합니다. 공용 기기에서는 사용 후 로그아웃하세요.</div></div>`;
   }else{
-    h+=`<div class="asec"><h4>계정 저장을 쓸 수 없는 환경</h4><div class="note">${window.claude?'Claude에 로그인되어 있지 않거나 저장소에 접근할 수 없습니다.':'파일로 직접 연 페이지라 로그인이 안 됩니다. 웹사이트 주소로 열면 GitHub 로그인을 쓸 수 있어요.'} 아래 <b>백업 코드</b>로 기록을 옮길 수 있습니다.</div></div>`;
+    if(ACCT_ON){
+      const su=aTab==='signup';
+      h+=`<div class="asec"><div class="row"><button class="btn ${su?'ghost2':'enh'}" data-a="tab-login">로그인</button><button class="btn ${su?'enh':'ghost2'}" data-a="tab-signup">회원가입</button></div>
+        <div class="note">${su?'아이디와 비밀번호만으로 가입해요. 이메일이 필요 없습니다.':'가입한 아이디로 로그인하면 어느 기기에서든 이어서 할 수 있어요.'}</div>
+        <input type="text" id="aId" placeholder="아이디 (영문 소문자·숫자·_ 4~20자)" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
+        <input type="password" id="aPw" placeholder="비밀번호 (8자 이상)" autocomplete="${su?'new-password':'current-password'}">
+        ${su?'<input type="password" id="aPw2" placeholder="비밀번호 확인" autocomplete="new-password">':''}
+        <div class="row"><button class="btn enh" data-a="${su?'signup':'acctlogin'}">${su?'가입하고 시작하기':'로그인'}</button></div>
+        <div>${stat}</div>${msg}
+        <div class="note">${su?'<b>비밀번호를 잊어버리면 되찾을 수 없어요.</b> 아래 백업 코드를 따로 보관해 두면 안전합니다. ':''}이 기기에 이미 진행한 기록이 있으면 가입·로그인 때 계정에 올라가거나(계정이 처음일 때), 더 최근 쪽이 사용됩니다.</div></div>`;
+    }else if(CL.webOK){
+      h+=`<div class="asec"><h4>계정 서버가 아직 설정되지 않았어요</h4><div class="note">아이디·비밀번호 로그인을 쓰려면 서버(Supabase) 설정이 한 번 필요합니다. 설정 방법은 저장소의 <code>pokeforge/ACCOUNT_SETUP.md</code>를 보세요. 그 전에는 아래 GitHub 로그인이나 백업 코드를 쓸 수 있습니다.</div></div>`;
+    }else{
+      h+=`<div class="asec"><h4>계정 저장을 쓸 수 없는 환경</h4><div class="note">${window.claude?'Claude에 로그인되어 있지 않거나 저장소에 접근할 수 없습니다.':'파일로 직접 연 페이지라 로그인이 안 됩니다. 웹사이트 주소로 열면 로그인할 수 있어요.'} 아래 <b>백업 코드</b>로 기록을 옮길 수 있습니다.</div></div>`;
+    }
+    if(CL.webOK){
+      h+=`<details class="asec"${wasOpen&&!ACCT_ON?' open':''}><summary class="note" style="cursor:pointer">GitHub 토큰으로 로그인 (고급)</summary>
+        <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=PokeForge" target="_blank" rel="noopener">여기를 눌러 토큰 만들기</a> (권한은 <b>gist</b>만)</li><li>생성된 <code>ghp_…</code> 문자열을 복사해 아래에 붙여넣기</li></ol>
+        <input type="password" id="aToken" placeholder="ghp_… 토큰 붙여넣기" autocomplete="off">
+        <div class="row"><button class="btn ghost2" data-a="login">GitHub로 로그인</button></div></details>`;
+    }
   }
   h+=`<div class="asec"><h4>백업 코드 (직접 옮기기)</h4><div class="note">로그인 없이도 기록을 복사해서 다른 기기에 붙여넣을 수 있어요.</div>
     <div class="row"><button class="btn ghost2" data-a="copy">${aArmed==='copied'?'✔ 복사됨':'코드 복사'}</button></div>
     <textarea id="aCode" placeholder="여기에 백업 코드(PF2:…)를 붙여넣고 아래 버튼을 누르세요"></textarea>
     <div class="row"><button class="btn ghost2" data-a="import">${aArmed==='import'?'이 기기 기록이 바뀝니다. 한 번 더':'코드로 불러오기'}</button></div>
     ${aArmed==='err'?'<div class="bad">코드를 읽지 못했습니다. 전체를 정확히 붙여넣었는지 확인하세요.</div>':''}${aArmed==='imported'?'<div class="ok">✔ 불러왔습니다.</div>':''}</div>`;
-  const keep=$('#aCode')?$('#aCode').value:'',tok=$('#aToken')?$('#aToken').value:'';
   el.innerHTML=h;
-  if($('#aCode'))$('#aCode').value=keep;if($('#aToken'))$('#aToken').value=tok;
+  for(const k in keep)if($('#'+k))$('#'+k).value=keep[k];
 }
 function arm(k,ms){aArmed=k;renderAcct();clearTimeout(aTimer);aTimer=setTimeout(()=>{if(aArmed===k){aArmed='';renderAcct();}},ms||3000);}
 function openAcct(){CL.msg=CL.msg||'';aArmed='';$('#acct').hidden=false;renderAcct();}
 function closeAcct(){$('#acct').hidden=true;}
 $('#aClose').onclick=closeAcct;
+$('#aBody').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!e.target.matches('#aId,#aPw,#aPw2'))return;
+  e.preventDefault();
+  if(aTab==='signup')acctLogin($('#aId').value,$('#aPw').value,true,$('#aPw2')?$('#aPw2').value:'');else acctLogin($('#aId').value,$('#aPw').value,false);
+});
 $('#acct').addEventListener('click',e=>{if(e.target.id==='acct')closeAcct();});
 $('#btnCloud').onclick=openAcct;
 $('#aBody').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a;
+  if(a==='tab-login'){aTab='login';CL.err='';CL.status='idle';CL.msg='';return renderAcct();}
+  if(a==='tab-signup'){aTab='signup';CL.err='';CL.status='idle';CL.msg='';return renderAcct();}
+  if(a==='acctlogin')return acctLogin($('#aId').value,$('#aPw').value,false);
+  if(a==='signup')return acctLogin($('#aId').value,$('#aPw').value,true,$('#aPw2').value);
+  if(a==='acctlogout'){if(aArmed!=='acctlogout')return arm('acctlogout');aArmed='';return acctLogout();}
+  if(a==='chpw')return acctChangePw($('#aNewPw').value);
   if(a==='login')return ghLogin($('#aToken').value);
   if(a==='push'){CL.msg='';await cloudPush();return;}
   if(a==='pull'){if(aArmed!=='pull')return arm('pull');aArmed='';await cloudPull(false);return;}
