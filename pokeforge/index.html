@@ -550,6 +550,9 @@ button.pm{color:var(--text);font:inherit}
 .bc.final>div{display:flex;flex-direction:column;gap:3px}.bc.final b{font-size:16px;color:#fda4af}.bc.final img{width:88px;height:88px}
 .bc.final.done{border-color:#ffe66d}
 .tiny{font-size:10px;color:var(--mute);opacity:.75;text-align:center;padding:2px 0 6px}
+.hint{color:var(--mute);opacity:.6;font-size:10px;font-weight:500}
+.dx.ar{border-image:linear-gradient(135deg,#fff3,#ffd23f55,#7dffb055,#6ec6ff55,#fff3) 1;animation:arShimmer 4s ease-in-out infinite}
+@keyframes arShimmer{50%{box-shadow:0 0 14px #ffd6f566}}
 /* ---------- 목숨 / 트레이너 습격 ---------- */
 .lives{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:15px;color:#ff5d73;letter-spacing:1px;white-space:nowrap}
 .lives small{font-size:10px;color:var(--mute);letter-spacing:0;font-weight:700}
@@ -755,13 +758,16 @@ const SPECIAL={
   '울트라비스트':{c:'#a3e635',minLv:20},
   '전설':       {c:'#facc15',minLv:22},
   '환상':       {c:'#f9a8d4',minLv:24},
-  '초전설':     {c:'#ffffff',minLv:999,bossOnly:true,bg:'linear-gradient(90deg,#ff8a8a,#ffd23f,#7dffb0,#6ec6ff,#c084fc)'}
+  '초전설':     {c:'#ffffff',minLv:999,bossOnly:true,bg:'linear-gradient(90deg,#ff8a8a,#ffd23f,#7dffb0,#6ec6ff,#c084fc)'},
+  '신':         {c:'#fff3c4',minLv:999,bossOnly:true,bg:'linear-gradient(90deg,#fff,#ffe9a8,#ffd6f5,#bfe9ff,#fff)'}
 };
+const ARCEUS=493;   // 강화·보관·보스전 어디서도 얻을 수 없다. 도감을 모두 채운 사람에게만 찾아온다.
 const TIER_MINLV={'일반':0,'고급':0,'희귀':3,'영웅':7,'에이스':12,'챔피언':16};
-const UB=new Set([793,794,795,796,797,798,799,803,804,805,806]);                                   // 울트라비스트
+const UB=new Set([793,794,795,796,797,798,799,804,805,806]);                                   // 울트라비스트
 const PARADOX=new Set([984,985,986,987,988,989,990,991,992,993,994,995,1005,1006,1009,1010,1020,1021,1022,1023]);
 const BOX_LEGEND=new Set([150,249,250,382,383,384,483,484,487,643,644,646,716,717,718,791,792,800,888,889,890,898,1007,1008,1024]);  // 표지 전설
 function specialKind(d){
+  if(d.id===ARCEUS)return'신';
   if(d.fl===2)return'환상';
   if(BOX_LEGEND.has(d.id))return'초전설';
   if(d.fl===1)return'전설';
@@ -908,7 +914,7 @@ const poolCache={};
 function getPool(types){
   const k=types.join();
   if(!poolCache[k]){
-    const pool=DEX.filter(d=>d.t.some(t=>types.includes(t))).sort((a,b)=>a.sc-b.sc||a.bst-b.bst||a.id-b.id);
+    const pool=DEX.filter(d=>d.id!==ARCEUS&&d.t.some(t=>types.includes(t))).sort((a,b)=>a.sc-b.sc||a.bst-b.bst||a.id-b.id);
     pool.idx={};pool.forEach((d,i)=>pool.idx[d.id]=i);
     poolCache[k]=pool;
   }
@@ -971,7 +977,7 @@ function newMon(startLv){     /* 새 포켓몬 등장 (시작 레벨은 달의�
   S.lv=S.hist.length-1;
   S.shiny=Math.random()<shinyChance();
   if(S.shiny)S.stats.shinies++;
-  S.hist.forEach(id=>S.dex[id]=1);
+  S.hist.forEach(id=>{if(id!==ARCEUS||S.mig.arceus)S.dex[id]=1;});
   refreshNext();
 }
 
@@ -1066,7 +1072,16 @@ function renderStage(force){
   }
 }
 const pct=x=>{const v=Math.round(x*1000)/10;return (v%1===0?v.toFixed(0):v.toFixed(1))+'%';};
+function checkArceus(){   // 도감의 나머지 1024칸을 모두 채우면 아르세우스가 찾아온다
+  if(S.mig.arceus||Object.keys(S.dex).length<1024)return;
+  if(!DEX.every(d=>d.id===ARCEUS||S.dex[d.id]))return;
+  S.mig.arceus=1;S.dex[ARCEUS]=1;S.bag.push({id:ARCEUS,lv:30,shiny:false,locked:true,iv:5});S.stats.stored++;
+  log('🌌 도감을 완성했다! 모든 것의 시작, <b>아르세우스</b>가 응답했다!','gold');
+  warnToast('🌌 <b>도감 완성!</b><br>모든 것을 빚은 신 <b>아르세우스</b>가 당신의 가방에 찾아왔습니다.',12000);
+  SFX.big();save();
+}
 function render(){
+  checkArceus();
   $('#gold').textContent=fmt(S.gold);
   $('#best').textContent=S.best;
   renderStage();
@@ -1120,6 +1135,7 @@ function renderShop(){
   h+='<div class="sec">기기</div>';
   h+=`<div class="item"><div class="ic">${ico('auto',44)}</div><div><h3>학습장치 ${S.autoUnlocked?'<span class="own">해금됨</span>':''}</h3><p>자동 강화 기능이 들어 있다. 목표 레벨까지 알아서 강화하고, 도달하면 판매까지 반복한다.</p></div>
       <button class="buy${S.autoUnlocked?' max':''}" data-auto="1" ${S.autoUnlocked||S.gold<AUTO_PRICE?'disabled':''}>${S.autoUnlocked?'보유':'₽ '+fmt(AUTO_PRICE)}</button></div>`;
+  h+='<div class="tiny">※ 판을 열여덟 장 모은 자에게, 신이 눈길을 준다는 소문이 있다.</div>';
   el.innerHTML=h;
 }
 let dexSel=0;
@@ -1136,6 +1152,7 @@ function renderDex(){
         <li><b>실전 평가</b> Smogon 공식 티어(싱글·더블·전국도감)로 매기고, 메가진화가 있으면 그 평가도 반영합니다. 진화 전 포켓몬은 낮게 평가됩니다.</li>
         <li><b>일반 포켓몬 등급</b> 일반 0~19점 · 고급 20~49 · 희귀 50~55 · 영웅 56~66 · 에이스 67~77 · 챔피언 78~</li>
         <li><b>특수 등급</b> 패러독스 · 울트라비스트 · 전설(준전설 포함) · 환상 · 초전설(표지 전설). 실제 분류에 따라 붙고, 점수와 상관없이 항상 이 등급입니다.</li>
+        <li><b>등급표에 없는 존재</b> 어떤 등급에도 속하지 않는 포켓몬이 하나 있다. 강화·보관·보스전 어디서도 만날 수 없다.</li>
         <li><b>진화 순서</b> 같은 계열 타입 안에서 이 점수가 높은 포켓몬 쪽으로 진화합니다.</li>
         <li><b>등장 단계</b> 높은 등급일수록 강화 후반에만 나옵니다. 희귀 +3 · 영웅 +7 · 에이스 +12 · 챔피언 +16 · 패러독스 +16 · 울트라비스트 +20 · 전설 +22 · 환상 +24 이후. (파괴는 +15부터 생깁니다.) <b>초전설은 강화로 나오지 않고</b> 보스전에서 이기고 볼로 포획해야 합니다.</li></ul></details>
       <div class="dexctl"><input id="dexQ" type="search" placeholder="이름 또는 번호 검색" autocomplete="off">
@@ -1150,16 +1167,18 @@ function renderDex(){
 function dexInfo(){
   const el=$('#dexInfo');if(!el)return;
   const d=BY[dexSel];
+  if(d&&d.id===ARCEUS&&!S.dex[d.id]){el.innerHTML='<div class="note">#0493 … 시작도 끝도 없던 곳에서 모든 것을 빚은 이. 천 하고도 스물네 개의 이름이 모두 모이는 날, 이 칸이 응답한다.</div>';return;}
   if(!d||!S.dex[d.id]){el.innerHTML=d?'<div class="note">아직 만나지 못한 포켓몬입니다. 강화로 진화시켜 발견해 보세요.</div>':'';return;}
   const pre=d.par?BY[d.par]:null,kids=(d.kids||[]).map(i=>BY[i]);
   el.innerHTML=`<div class="dinfo"><b>#${String(d.id).padStart(4,'0')} ${d.n}</b><div class="trow">${typeChips(d.t)}</div>
-    <div class="note">희귀도 <b style="color:${rarOf(d.id).c}">${rarOf(d.id).n}</b> (종합 ${d.sc}점) · 종족값 합계 ${d.bst} · 실전 평가 ${battleText(d)}${rarOf(d.id).bossOnly?' · <b>보스전에서만 포획 가능</b>':(lateFrom(d)?` · +${lateFrom(d)} 이후 등장`:'')}<br>
+    <div class="note">희귀도 <b style="color:${rarOf(d.id).c}">${rarOf(d.id).n}</b> (종합 ${d.sc}점) · 종족값 합계 ${d.bst} · 실전 평가 ${battleText(d)}${d.id===ARCEUS?' · <b>도감을 완성한 자에게만 응답한다</b>':rarOf(d.id).bossOnly?' · <b>보스전에서만 포획 가능</b>':(lateFrom(d)?` · +${lateFrom(d)} 이후 등장`:'')}<br>
     진화: ${pre?pre.n:'(없음)'} → <b>${d.n}</b> → ${kids.length?kids.map(k=>k.n).join(' / '):'(없음)'}</div></div>`;
 }
 function buildDexList(){
   const q=$('#dexQ').value.trim(),tp=+$('#dexT').value,only=$('#dexOnly').checked;
   const found=Object.keys(S.dex).length;
-  $('#dexSum').innerHTML=`발견한 포켓몬 <b style="color:var(--gold)">${found}</b> / ${DEX.length} (${Math.round(found/DEX.length*1000)/10}%) · 이로치 ${S.stats.shinies}마리 만남`;
+  const dh=[[1000,'마지막 한 칸이 숨을 쉰다…'],[900,'도감 어딘가가 희미하게 빛난다.'],[500,'도감이 조금 따뜻해진 것 같다.']].find(x=>found>=x[0]);
+  $('#dexSum').innerHTML=`발견한 포켓몬 <b style="color:var(--gold)">${found}</b> / ${DEX.length} (${Math.round(found/DEX.length*1000)/10}%) · 이로치 ${S.stats.shinies}마리 만남${dh?`<br><small class="hint">${dh[1]}</small>`:''}<br><small class="hint">※ 마지막 한 칸은 강화로 열리지 않는다.</small>`;
   const list=DEX.filter(d=>{
     if(tp&&!d.t.includes(tp))return false;
     const ok=S.dex[d.id];
@@ -1168,7 +1187,7 @@ function buildDexList(){
     return true;
   });
   $('#dexList').innerHTML=list.map(d=>{const ok=S.dex[d.id];
-    return `<div class="dx${ok?'':' lock'}${d.id===curId()?' cur':''}" data-id="${d.id}"${ok?` style="border-color:${rarOf(d.id).c}"`:''}><div class="im"><img data-id="${d.id}" alt=""></div><b>${ok?d.n:'???'}</b><small>#${String(d.id).padStart(4,'0')}${ok?' · '+rarOf(d.id).n:''}</small></div>`;}).join('')
+    return `<div class="dx${ok?'':' lock'}${d.id===curId()?' cur':''}${d.id===ARCEUS?' ar':''}" data-id="${d.id}"${ok?` style="border-color:${rarOf(d.id).c}"`:''}><div class="im"><img data-id="${d.id}" alt=""></div><b>${ok?d.n:'???'}</b><small>#${String(d.id).padStart(4,'0')}${ok?' · '+rarOf(d.id).n:''}</small></div>`;}).join('')
     ||'<div class="note">조건에 맞는 포켓몬이 없습니다.</div>';
   $('#dexList').querySelectorAll('img').forEach(im=>{if(dexIO)dexIO.observe(im);else chain(im,+im.dataset.id);});
   dexInfo();
@@ -1183,7 +1202,7 @@ function renderStats(){
   $('#tab-stats').innerHTML=`<div class="stats">${rows.map(r=>`<div>${r[0]}</div><div>${r[1]}</div>`).join('')}</div>
     <button class="btn enh" id="btnAcct" style="width:100%">☁ 계정 · 저장 관리 (로그인 / 백업 코드)</button>
     <button class="btn danger" id="btnReset">${resetArmed?'정말 삭제할까요? 한 번 더 누르세요':'데이터 초기화'}</button>
-    <div class="note"><b>목숨·트레이너 습격</b> 목숨은 3개입니다. 판매·보관·도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 오고, 2번째에 미리 경고가 뜹니다. 습격은 포켓몬식 턴제 실전 배틀, 초전설 보스전은 2D 레이드입니다. 이기면 돈을 받고, 지면 목숨이 1개 줄며, 목숨이 0이 되면 GAME OVER(골드 절반 손실)입니다. 트레이너를 5번 이기면 훨씬 강한 보스몹이 나타납니다. 습격 5번 승리마다 목숨 +1(최대 3). 습격 기록: 승 ${st.raidWin} · 패 ${st.raidLose} · 보스몹 ${st.raidBoss||0} · 게임오버 ${st.gameover}<br><br>진행 상황은 이 기기에 자동 저장되고, 로그인하면 계정에도 저장됩니다. 판매가는 해당 레벨까지 가는 평균 강화 비용을 기준으로 정해져 있고, 높은 레벨일수록 파괴 위험이 큽니다. 상점의 지닌 물건으로 기대 수익을 끌어올리세요.</div>`;
+    <div class="note"><b>목숨·트레이너 습격</b> 목숨은 3개입니다. 판매·보관·도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 오고, 2번째에 미리 경고가 뜹니다. 습격은 포켓몬식 턴제 실전 배틀, 초전설 보스전은 2D 레이드입니다. 이기면 돈을 받고, 지면 목숨이 1개 줄며, 목숨이 0이 되면 GAME OVER(골드 절반 손실)입니다. 트레이너를 5번 이기면 훨씬 강한 보스몹이 나타납니다. 습격 5번 승리마다 목숨 +1(최대 3). 습격 기록: 승 ${st.raidWin} · 패 ${st.raidLose} · 보스몹 ${st.raidBoss||0} · 게임오버 ${st.gameover}<br><br>진행 상황은 이 기기에 자동 저장되고, 로그인하면 계정에도 저장됩니다. 판매가는 해당 레벨까지 가는 평균 강화 비용을 기준으로 정해져 있고, 높은 레벨일수록 파괴 위험이 큽니다. 상점의 지닌 물건으로 기대 수익을 끌어올리세요.<br><br><small class="hint">「태초에 알이 하나 있었다.」 — 도감의 마지막 장은 아직 쓰이지 않았다.</small></div>`;
 }
 
 /* =========================================================
@@ -1249,6 +1268,7 @@ async function enhance(){
     }
     refreshNext();
     log(msg,res==='great'?'gold':'ok');
+    if(Math.random()<.008)log(ARC_WHISPER[Math.floor(Math.random()*ARC_WHISPER.length)],'gold');
     (S.lv>=20||res==='great')?SFX.big():SFX.ok();
     flash(res==='great'?'#ffd23f':tierOf().c);burst('#ffd23f',res==='great'?80:40,res==='great'?220:170);burst(tierOf().c,20,120);
     renderStage(true);
@@ -1332,7 +1352,7 @@ function renderBag(){
       <ul class="bp">${ps.map(p=>`<li><span class="an">${p.name}</span>${passText(p)}</li>`).join('')}</ul>
       ${b.locked?'<button class="btn sm lockbtn" disabled>🔒 포획 보상 · 판매 불가</button>':`<button class="btn sell sm" data-sellbag="${i}">판매 +₽ ${fmt(bagPrice(b))}</button>`}</div>`;
   });
-  for(let i=S.bag.length;i<n;i++)h+='<div class="bagcard empty">빈 칸</div>';
+  for(let i=S.bag.length;i<n;i++)h+='<div class="bagcard empty" title="신은 가방이 아니라 도감에 산다">빈 칸</div>';
   h+='</div>';
   $('#tab-bag').innerHTML=h;
   $('#tab-bag').querySelectorAll('img').forEach(im=>chain(im,+im.dataset.id));
@@ -1349,8 +1369,10 @@ function sell(){
 }
 let workCd=0,workTimer=null;
 const workPay=()=>Math.round((15+S.best*10+PRICE[Math.max(0,S.best-6)]*.01)*(1+PT().work/100));
+const ARC_WHISPER=['어디선가 낮은 목소리가 들린다… 「모두 모아 오너라.」','도감이 한순간 따뜻해졌다. 마지막 장이 스스로 펼쳐지려 한다.','누군가 당신의 도감을 지켜보고 있다. 시선이 느껴진다.','열여덟 빛깔의 판이 허공에서 한 장씩 천천히 돌고 있다…','발밑의 땅이 아주 잠깐, 세계가 처음 만들어지던 때처럼 떨렸다.'];
 function work(){
   if(workCd>0)return;
+  if(Math.random()<.015)log('일하던 중 낡은 석판을 주웠다. 「모든 이름이 모이면…」 그 뒤는 닳아서 읽을 수 없다.','gold');
   const p=workPay();S.gold+=p;S.stats.work++;SFX.coin();goldFloat('+'+fmt(p),'var(--gold)');
   workCd=1500;save();render();
   clearInterval(workTimer);
@@ -1792,7 +1814,7 @@ function renderBoss(){
   const fd=BY[FINAL_ID],fdone=got.has(FINAL_ID),fopen=finalUnlocked()&&bossUnlocked();
   h+=`<div class="bc final${fdone?' done':''}${fopen?'':' lock'}" data-boss="${FINAL_ID}"><img data-id="${FINAL_ID}" alt=""><div><b>👑 최종보스 ${fd.n}</b><div class="tp">${typeChips(fd.t)}</div><small>종족값 ${starHTML(fd.bst)}</small>
     <small>${fdone?'✔ 포획 완료':fopen?'도전 가능!':`🔒 전설 보스 ${nc} / ${ids.length} 클리어 필요`}</small></div></div>`;
-  h+=`</div><div class="tiny">※ 모든 보스를 한번씩 클리어하면 특별한 일이 생긴다!</div>`;
+  h+=`</div><div class="tiny">※ 모든 보스를 한번씩 클리어하면 특별한 일이 생긴다!</div>${(S.clears[FINAL_ID]||got.has(FINAL_ID))?'<div class="tiny">※ 마지막 문은 보스가 아니라, 도감 속에 있다.</div>':''}`;
   $('#tab-boss').innerHTML=h;
   $('#tab-boss').querySelectorAll('img[data-id]').forEach(im=>chain(im,+im.dataset.id));
 }
@@ -3164,6 +3186,7 @@ function renderCenter(){
     h+=`<button class="mvp${has?' on':''}${lock?' lock':''}" ${lock?'disabled':''} data-cact="add" data-v="${m.id}" style="--tc:${TYPE_COL[m.t]}">${mvChip(m,c.lv)}</button>`;
   });
   h+=`</div><div class="row2"><button class="btn sm" data-cact="auto" style="background:var(--panel2)">추천 배치로 되돌리기</button></div>${CMSG?`<div class="note" style="color:var(--warn)">${CMSG}</div>`:''}</div>`;
+  h+='<div class="tiny">※ 열여덟 속성을 모두 품은 자는, 누구에게도 기술을 배우지 않았다.</div>';
   $('#tab-center').innerHTML=h;
   $('#tab-center').querySelectorAll('img[data-id]').forEach(im=>chain(im,+im.dataset.id));
 }
@@ -3566,7 +3589,7 @@ load();
 
 function normalizeState(){
   if(!(S.hist.length&&S.lv===S.hist.length-1&&S.hist.every(id=>BY[id])&&S.types.length)){newMon();}
-  S.hist.forEach(id=>S.dex[id]=1);
+  S.hist.forEach(id=>{if(id!==ARCEUS||S.mig.arceus)S.dex[id]=1;});
   if(!S.next||!S.next.length||!S.next.every(c=>BY[c.id]))refreshNext();
   if(!S.setup||typeof S.setup!=='object'||Array.isArray(S.setup))S.setup={};
   S.bag.forEach(b=>{if(!(b.iv>=1&&b.iv<=5))b.iv=rollIV();});   // 예전에 보관한 포켓몬도 계체값을 한 번 정해 둔다
@@ -3583,10 +3606,23 @@ function normalizeState(){
     }
     save();
   }
+  if(!S.mig.arceusFix){   /* 아르세우스는 이제 어디서도 구할 수 없다: 예전에 얻은 것은 회수하고 판매가만큼 보상 */
+    S.mig.arceusFix=1;let refund=0;
+    S.bag=S.bag.filter(b=>{if(b.id!==ARCEUS)return true;refund+=bagPrice(b);return false;});
+    if(curId()===ARCEUS){refund+=priceOf();newMon();}
+    if(!S.mig.arceus)delete S.dex[ARCEUS];
+    if(S.next.some(c=>c.id===ARCEUS))refreshNext();
+    if(refund>0){
+      S.gold+=refund;S.log.unshift({t:`아르세우스는 이제 도감을 완성한 사람에게만 찾아옵니다. 보유하던 아르세우스를 회수하고 보상금 <b>+₽ ${fmt(refund)}</b>을 지급했다.`,c:'gold'});
+      setTimeout(()=>{try{warnToast(`아르세우스는 이제 <b>도감을 완성한 사람</b>에게만 찾아옵니다.<br>보유하던 아르세우스를 회수하고 보상금 <b>₽ ${fmt(refund)}</b>을 지급했습니다.`,9000);renderLog();render();}catch(e){}},1200);
+    }
+    save();
+  }
   if(!Array.isArray(S.party))S.party=[];S.party=S.party.filter(id=>BY[id]).slice(0,3);
   S.raid.streak=S.raid.streak|0;S.raid.bossWins=S.raid.bossWins|0;
   $('#autoRange').value=S.auto.target;$('#autoSell').checked=S.auto.sell;
 }
+try{console.info('%c…천 하고도 스물네 개의 이름이 모이면, 처음의 존재가 응답한다.','color:#ffd23f;font-weight:bold');}catch(e){}
 normalizeState();
 renderLog();render();loadSprites();initTitle();
 cloudInit().then(()=>claimGrant());    // 클라우드 기록을 먼저 맞춘 뒤에 선물을 받는다
