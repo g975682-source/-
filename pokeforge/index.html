@@ -871,7 +871,7 @@ const SFX={
 const DEF=()=>({
   gold:200,lv:0,shiny:false,best:0,
   hist:[],types:[],next:[],bag:[],
-  savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false,streak:0,bossWins:0},party:[],setup:{},clears:{},
+  savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false,streak:0,bossWins:0},party:[],setup:{},clears:{},mig:{},
   inv:{protect:1,lucky:0,sure:0,ball:0,master:0},
   up:{luck:0,sell:0,save:0,start:0,shiny:0,box:0},
   autoUnlocked:false,auto:{target:10,sell:true},
@@ -3571,6 +3571,18 @@ function normalizeState(){
   if(!S.setup||typeof S.setup!=='object'||Array.isArray(S.setup))S.setup={};
   S.bag.forEach(b=>{if(!(b.iv>=1&&b.iv<=5))b.iv=rollIV();});   // 예전에 보관한 포켓몬도 계체값을 한 번 정해 둔다
   if(!S.clears||typeof S.clears!=='object'||Array.isArray(S.clears))S.clears={};
+  if(!S.mig||typeof S.mig!=='object'||Array.isArray(S.mig))S.mig={};
+  if(!S.mig.eternatus){   /* 무한다이노가 최종보스로 바뀌었다: 예전에 잡아 둔 무한다이노는 회수하고 보상금 ₽ 2조를 지급 (한 번만) */
+    S.mig.eternatus=1;
+    const n=S.bag.length;S.bag=S.bag.filter(b=>b.id!==890);
+    if(S.bag.length<n){
+      delete S.dex[890];delete S.clears[890];S.party=(S.party||[]).filter(id=>id!==890);
+      S.gold+=2e12;
+      S.log.unshift({t:'🎁 무한다이노가 <b>최종보스</b>로 바뀌어 가방의 무한다이노를 회수했다. 보상금 <b>+₽ 2조</b>가 지급되었다!',c:'gold'});
+      setTimeout(()=>{try{warnToast('🎁 <b>무한다이노</b>가 최종보스로 바뀌어 가방에서 회수되었습니다.<br>보상금 <b>₽ 2조</b>가 지급되었습니다!',9000);renderLog();render();}catch(e){}},900);
+    }
+    save();
+  }
   if(!Array.isArray(S.party))S.party=[];S.party=S.party.filter(id=>BY[id]).slice(0,3);
   S.raid.streak=S.raid.streak|0;S.raid.bossWins=S.raid.bossWins|0;
   $('#autoRange').value=S.auto.target;$('#autoSell').checked=S.auto.sell;
