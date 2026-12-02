@@ -88,7 +88,8 @@ h2,h3{margin:0}
 .fails i em{display:block;font-style:normal;font-size:11px;color:var(--mute);font-weight:700}
 .fails i.z{opacity:.4}
 
-.arm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.arm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;container-type:inline-size}
+@container (max-width:460px){.arm .ico{display:none}.arm button{padding:.35em .2em!important}}
 .arm button{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:7px 4px;font-size:12px;font-weight:700;line-height:1.3}
 .arm button b{display:block;font-size:11px;color:var(--mute);font-weight:600}
 .arm button.on{border-color:var(--gold);background:#ffd23f22}
@@ -828,7 +829,7 @@ function ph(name){
 const PA='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
 let SPR=null;   // {도감번호: data URI} — 같은 폴더의 pokemon-sprites.json을 읽을 수 있으면 사용, 아니면 온라인 이미지
 function sprUrls(id){const l=[];if(SPR&&SPR[id])l.push(SPR[id]);l.push(PA+id+'.png');return l;}
-const ICONS={"master":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAKlBMVEX///8xMTG1Ove1AJTmIcVzMc5rMcX/xf/OQv/ezvdKUlKlpcV7e4T///9QT2M9AAAAAXRSTlMAQObYZgAAAJ9JREFUGNNjYKALEBQUROIxCiopKQkKwPkiLkpKKi6GcOkSlw4l9xJnmAJmFycUvoiLkZKSi4uzAYzvrKkJ1O8MM0DYaNKkSUouxjC+qBKIH2ycCOWLKYFAaCiML5WktQrIDVsI469afXtpaNYqGJ/x1Nq7q1atWgOzn3Hu6dtA7my4ByTvnJk5c+ZGhP92Arm7BZC8v3v3bkHc4UFDAACipC3HuouENAAAAABJRU5ErkJggg==","ball":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTH/lDqcSjr/1jr////eWjpKUlKlpcV7e4TezvdcMgHRAAAAAXRSTlMAQObYZgAAAH5JREFUGNNjYKALEBQUROEqKSkhCTACuUpqAnC+kAtIIBEurRLqBOSnCeDgCymB1aclwvlg83DyhcH8tDRDKF/cSL0cyE0uhPHLKyLK0szLYXzG6aWh5eXllXD7l86IAHJXwB0sFTlz1apVjQj/dAG5HQJI/u3o6BDEEx60AwCJgyJdBXcpkgAAAABJRU5ErkJggg==","box":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTH/lDqcSjr/1jr////eWjpKUlKlpcV7e4TezvdcMgHRAAAAAXRSTlMAQObYZgAAAH5JREFUGNNjYKALEBQUROEqKSkhCTACuUpqAnC+kAtIIBEurRLqBOSnCeDgCymB1aclwvlg83DyhcH8tDRDKF/cSL0cyE0uhPHLKyLK0szLYXzG6aWh5eXllXD7l86IAHJXwB0sFTlz1apVjQj/dAG5HQJI/u3o6BDEEx60AwCJgyJdBXcpkgAAAABJRU5ErkJggg==","protect": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTHec0r/pVJaWlq9MTH/hIT/5lLvUlKioIChAAAAAXRSTlMAQObYZgAAAJpJREFUeNq1z00KwjAQBeAJ5ADz0HiAeoISD9BioW4rzBWyLy6ydqHk2DbGxule3yLhY2B+6AdBt6FpOH8DNkYI/PGRl0cOq60/ETlBulPJuV3Kk6nexc4Jf23iLCCX6tgByB2YVHqZtPAQVgwpQW0cAvZEtd/lmYu2rX5PHm+sbWNc7bLHOBeVVXpfy/kaeK8GQq4NSAUA/SUvylQblEtgBucAAAAASUVORK5CYII=", "lucky": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTGclJylUpTm1ub/////5vdzMWOtY5zOc73vtd7OCWA+AAAAAXRSTlMAQObYZgAAAK9JREFUGNNjYKARMBRE4TIqKaEICDmpJgkgSavMDA1SRJL2aA2dCeczl3dphEbMVIJpsJi1uCx0VfMiKJ+9vHPZwgwEv2LW4qosyeaZJlC+8MxlC1c1Ns90hGoXF5+VJbmiEibNUDxr+arGGVYwaeaZy0DSzTBpxllpWdNnWLYzIPgrJ89sRuKvmmlc2d4Md23nzMnGEu0I3wkbGxsXtyN51tjYXNAAKTAKBQtoFQ0ArjYz15lpWTkAAAAASUVORK5CYII=", "sure": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAGFBMVEX///8xMTGcvf9SY8XW7/9jc9Z7lO8pOpz93GUvAAAAAXRSTlMAQObYZgAAAJdJREFUeNq1zzEPgjAQBeAaBteeRN0vpcyIpLtRd0W6W8K5QpT27zu1tLu+7cvLJffY37LiqTe3tD4+E2eihKiFtzAFD9RE9kDBO8TuJYfg+1lL6ivPtbkYpAnCuSlOSCMLJouy54u1RWq9M5iVpkH5do+6bLq2CnZ4zWu1PNd9aIJo7XZ+jCxK7gRPptcuMYMmNQP2q3wBuUYaI2s3qXwAAAAASUVORK5CYII=", "luck": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAD1BMVEX///9KQkoxMTGEe4RjWmNFjH2LAAAAAXRSTlMAQObYZgAAAJZJREFUGBm1wdF1wyAMQNGHJpAwAwg5ExgvYGD/mZoT3Db97sm9/J8Kf0hSnixYZHcgWnNe9uIgtg/lJc0LqsXZWUpHLMvoLI9Tq7nMziLjsKBO5WYRUM15ky3zK8dlnviW25yBJhZpLSpJlWUbAaSuLOXgads7S+lAaqez1A5s4+D2KE6ep3OTK8c1gx9hZsGbiOAjvgDEbxB3GbSm2AAAAABJRU5ErkJggg==", "sell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX////vMSkxMTG1jCnerSH/ziG9GRlzWgD/96X/70J1F/WZAAAAAXRSTlMAQObYZgAAAJBJREFUGNNjYKANEBRA4TIyMKIICICEkAATRAwOVNUSkPlK6gpsSHwmk5AihgSEAcqhU90VkPgarZEhCmxwPpNFR+gUJAOYWjumhiDzOyJnBiPxlSOmznRiSIC7UDV0ZqgTG8hTMH7kFCM2BriTVULBxsP56qGhzgpA/TA+U0mIEQMoAGAGKikpgMIELYxoAgBx1Rbk2ARNxgAAAABJRU5ErkJggg==", "save": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTF7lCGcjFLmUlL3Y2N7Skr/jGv///+1WlrO5q3v/9Y0TZ2TAAAAAXRSTlMAQObYZgAAAINJREFUGNNjYKANYBRA5Quh8AUFjQWRBBhdHQ1dHBF8kbCJhtNcEArSS9PSUl0SEPz20FAXNyT9mS4u0xKQzLfKnLkYxTW7VqG6R5oA33qVATJXePfqxcju7V61a/dGJH7Vil3dhUj86R27lk9E8Dktw8sjLZFDY4rLJNQASROkTTwAAHHhH/SoEAwmAAAAAElFTkSuQmCC", "start": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///9KY1IxMTFrhHOEnIzO5tZac2OtxbXe9+YjyYtyAAAAAXRSTlMAQObYZgAAAJ1JREFUeNq90MEKwjAMBuBuT6AiPZdtUK8lxRdYtryC11GJZ4e0veqT28Ma0Lvm9pG/Can6WzVd96F+0kbY9h4dGqF9BnecxEPKzOyr2wfmfcCl2iLddYAoBnDBj3G3xSNzieNa247y7JE2N+MVU3EyNe6RGSiLA8N5pNf2XC8aAG9r3TaUXQhCZWdAJKE6lXmXVVhupXQwXz/zq3oDN4Uj4YLLZ7AAAAAASUVORK5CYII=", "shiny": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTFSe+Ypc5Q6zvf//9ac9/ec/2tanPfwm5yOAAAAAXRSTlMAQObYZgAAAHxJREFUeNqtz7EVgzAQA1AdE1iGEErMJn4k3iBkAZ57qtTpPDYluh51/6TmcFfIoLQZSQ8RQFLPQCcDY3QGLDobLGk9BDqP/Lp5yT91v60U8v3Zc5B13WrN0r+q9rC+rEI8jpKF9jzGqyZjCsPlqS1/mPy+NP9pI5yJ23IC/N8OuCAOA54AAAAASUVORK5CYII=", "auto": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJ1BMVEX///8xMTHe3nP//5RCUkKtva2ElITFxd6EhJzm5v9re2u9zr2lpb2QdLFgAAAAAXRSTlMAQObYZgAAAMtJREFUeNq10b0KwjAQB/AEioNT/jZ00KniE/QJEmj9CI7iXpAg8QWkOPoIguAWiN1dXLr6YEqvCn0ADw7y43J3w7E/Bfpvnokf+VS0ybggzyALeMXitPt/LA5bF9ioM79s4GoPCHJkkI3z/fVDcompxPIkOxdeYgcJ33mO6KkgXVAtB4XRiWLcGEHtk02cKha0p3qdNKM0z20IVF/JwyOx1nlTtl7ANFtrNSpasNa42x0YbmTjMdSfVlSa5uc0By/yN/RZ9Mzxhzu8AUoCKSl2P3ciAAAAAElFTkSuQmCC"};
+const ICONS={"radar":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAKlBMVEX///8xMTFz73uMjIytra1SUlL////m5uZCQkL3Y2OUQkL3hIQpjO9arfc28+QUAAAAAXRSTlMAQObYZgAAALpJREFUGNNjYKAKYBRA5QspMggi84UDGdOQlYgYipUnIriCIobp5WVwBYxpImHF5ggFYmUhYSXuxjAFjOmpEW3F5i4wvlhZxOzg9HKYPFC6c9YMs3KYgUDpmWtWNqeXp0L5pZ2zztyaYVYWCuPPXHvmzsrm1ECocaWz7p65tbM5FG585Nozq2c1B8L8kp4669TOhYIw5zKalUWunoXkO6CCmQuRA8esLAolfITTElFDzzQQNfgEBRmoBACp8zdhh/IkIAAAAABJRU5ErkJggg==","master":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAKlBMVEX///8xMTG1Ove1AJTmIcVzMc5rMcX/xf/OQv/ezvdKUlKlpcV7e4T///9QT2M9AAAAAXRSTlMAQObYZgAAAJ9JREFUGNNjYKALEBQUROIxCiopKQkKwPkiLkpKKi6GcOkSlw4l9xJnmAJmFycUvoiLkZKSi4uzAYzvrKkJ1O8MM0DYaNKkSUouxjC+qBKIH2ycCOWLKYFAaCiML5WktQrIDVsI469afXtpaNYqGJ/x1Nq7q1atWgOzn3Hu6dtA7my4ByTvnJk5c+ZGhP92Arm7BZC8v3v3bkHc4UFDAACipC3HuouENAAAAABJRU5ErkJggg==","ball":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTH/lDqcSjr/1jr////eWjpKUlKlpcV7e4TezvdcMgHRAAAAAXRSTlMAQObYZgAAAH5JREFUGNNjYKALEBQUROEqKSkhCTACuUpqAnC+kAtIIBEurRLqBOSnCeDgCymB1aclwvlg83DyhcH8tDRDKF/cSL0cyE0uhPHLKyLK0szLYXzG6aWh5eXllXD7l86IAHJXwB0sFTlz1apVjQj/dAG5HQJI/u3o6BDEEx60AwCJgyJdBXcpkgAAAABJRU5ErkJggg==","box":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTH/lDqcSjr/1jr////eWjpKUlKlpcV7e4TezvdcMgHRAAAAAXRSTlMAQObYZgAAAH5JREFUGNNjYKALEBQUROEqKSkhCTACuUpqAnC+kAtIIBEurRLqBOSnCeDgCymB1aclwvlg83DyhcH8tDRDKF/cSL0cyE0uhPHLKyLK0szLYXzG6aWh5eXllXD7l86IAHJXwB0sFTlz1apVjQj/dAG5HQJI/u3o6BDEEx60AwCJgyJdBXcpkgAAAABJRU5ErkJggg==","protect": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTHec0r/pVJaWlq9MTH/hIT/5lLvUlKioIChAAAAAXRSTlMAQObYZgAAAJpJREFUeNq1z00KwjAQBeAJ5ADz0HiAeoISD9BioW4rzBWyLy6ydqHk2DbGxule3yLhY2B+6AdBt6FpOH8DNkYI/PGRl0cOq60/ETlBulPJuV3Kk6nexc4Jf23iLCCX6tgByB2YVHqZtPAQVgwpQW0cAvZEtd/lmYu2rX5PHm+sbWNc7bLHOBeVVXpfy/kaeK8GQq4NSAUA/SUvylQblEtgBucAAAAASUVORK5CYII=", "lucky": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTGclJylUpTm1ub/////5vdzMWOtY5zOc73vtd7OCWA+AAAAAXRSTlMAQObYZgAAAK9JREFUGNNjYKARMBRE4TIqKaEICDmpJgkgSavMDA1SRJL2aA2dCeczl3dphEbMVIJpsJi1uCx0VfMiKJ+9vHPZwgwEv2LW4qosyeaZJlC+8MxlC1c1Ns90hGoXF5+VJbmiEibNUDxr+arGGVYwaeaZy0DSzTBpxllpWdNnWLYzIPgrJ89sRuKvmmlc2d4Md23nzMnGEu0I3wkbGxsXtyN51tjYXNAAKTAKBQtoFQ0ArjYz15lpWTkAAAAASUVORK5CYII=", "sure": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAGFBMVEX///8xMTGcvf9SY8XW7/9jc9Z7lO8pOpz93GUvAAAAAXRSTlMAQObYZgAAAJdJREFUeNq1zzEPgjAQBeAaBteeRN0vpcyIpLtRd0W6W8K5QpT27zu1tLu+7cvLJffY37LiqTe3tD4+E2eihKiFtzAFD9RE9kDBO8TuJYfg+1lL6ivPtbkYpAnCuSlOSCMLJouy54u1RWq9M5iVpkH5do+6bLq2CnZ4zWu1PNd9aIJo7XZ+jCxK7gRPptcuMYMmNQP2q3wBuUYaI2s3qXwAAAAASUVORK5CYII=", "luck": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAD1BMVEX///9KQkoxMTGEe4RjWmNFjH2LAAAAAXRSTlMAQObYZgAAAJZJREFUGBm1wdF1wyAMQNGHJpAwAwg5ExgvYGD/mZoT3Db97sm9/J8Kf0hSnixYZHcgWnNe9uIgtg/lJc0LqsXZWUpHLMvoLI9Tq7nMziLjsKBO5WYRUM15ky3zK8dlnviW25yBJhZpLSpJlWUbAaSuLOXgads7S+lAaqez1A5s4+D2KE6ep3OTK8c1gx9hZsGbiOAjvgDEbxB3GbSm2AAAAABJRU5ErkJggg==", "sell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX////vMSkxMTG1jCnerSH/ziG9GRlzWgD/96X/70J1F/WZAAAAAXRSTlMAQObYZgAAAJBJREFUGNNjYKANEBRA4TIyMKIICICEkAATRAwOVNUSkPlK6gpsSHwmk5AihgSEAcqhU90VkPgarZEhCmxwPpNFR+gUJAOYWjumhiDzOyJnBiPxlSOmznRiSIC7UDV0ZqgTG8hTMH7kFCM2BriTVULBxsP56qGhzgpA/TA+U0mIEQMoAGAGKikpgMIELYxoAgBx1Rbk2ARNxgAAAABJRU5ErkJggg==", "save": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTF7lCGcjFLmUlL3Y2N7Skr/jGv///+1WlrO5q3v/9Y0TZ2TAAAAAXRSTlMAQObYZgAAAINJREFUGNNjYKANYBRA5Quh8AUFjQWRBBhdHQ1dHBF8kbCJhtNcEArSS9PSUl0SEPz20FAXNyT9mS4u0xKQzLfKnLkYxTW7VqG6R5oA33qVATJXePfqxcju7V61a/dGJH7Vil3dhUj86R27lk9E8Dktw8sjLZFDY4rLJNQASROkTTwAAHHhH/SoEAwmAAAAAElFTkSuQmCC", "start": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///9KY1IxMTFrhHOEnIzO5tZac2OtxbXe9+YjyYtyAAAAAXRSTlMAQObYZgAAAJ1JREFUeNq90MEKwjAMBuBuT6AiPZdtUK8lxRdYtryC11GJZ4e0veqT28Ma0Lvm9pG/Can6WzVd96F+0kbY9h4dGqF9BnecxEPKzOyr2wfmfcCl2iLddYAoBnDBj3G3xSNzieNa247y7JE2N+MVU3EyNe6RGSiLA8N5pNf2XC8aAG9r3TaUXQhCZWdAJKE6lXmXVVhupXQwXz/zq3oDN4Uj4YLLZ7AAAAAASUVORK5CYII=", "shiny": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTFSe+Ypc5Q6zvf//9ac9/ec/2tanPfwm5yOAAAAAXRSTlMAQObYZgAAAHxJREFUeNqtz7EVgzAQA1AdE1iGEErMJn4k3iBkAZ57qtTpPDYluh51/6TmcFfIoLQZSQ8RQFLPQCcDY3QGLDobLGk9BDqP/Lp5yT91v60U8v3Zc5B13WrN0r+q9rC+rEI8jpKF9jzGqyZjCsPlqS1/mPy+NP9pI5yJ23IC/N8OuCAOA54AAAAASUVORK5CYII=", "auto": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJ1BMVEX///8xMTHe3nP//5RCUkKtva2ElITFxd6EhJzm5v9re2u9zr2lpb2QdLFgAAAAAXRSTlMAQObYZgAAAMtJREFUeNq10b0KwjAQB/AEioNT/jZ00KniE/QJEmj9CI7iXpAg8QWkOPoIguAWiN1dXLr6YEqvCn0ADw7y43J3w7E/Bfpvnokf+VS0ybggzyALeMXitPt/LA5bF9ioM79s4GoPCHJkkI3z/fVDcompxPIkOxdeYgcJ33mO6KkgXVAtB4XRiWLcGEHtk02cKha0p3qdNKM0z20IVF/JwyOx1nlTtl7ANFtrNSpasNa42x0YbmTjMdSfVlSa5uc0By/yN/RZ9Mzxhzu8AUoCKSl2P3ciAAAAAElFTkSuQmCC"};
 const ico=(k,sz)=>`<img class="ico" src="${ICONS[k]}" alt="" style="width:${sz||24}px;height:${sz||24}px">`;
 const nameOf=id=>BY[id].n;
 function chain(img,id){
@@ -878,10 +879,10 @@ const DEF=()=>({
   gold:200,lv:0,shiny:false,best:0,
   hist:[],types:[],next:[],bag:[],
   savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false,streak:0,bossWins:0},party:[],setup:{},clears:{},mig:{},
-  inv:{protect:1,lucky:0,sure:0,ball:0,master:0},
+  inv:{protect:1,lucky:0,sure:0,radar:0,ball:0,master:0},
   up:{luck:0,sell:0,save:0,start:0,shiny:0,box:0},
   autoUnlocked:false,auto:{target:10,sell:true},
-  armed:{protect:true,lucky:false,sure:false},
+  armed:{protect:true,lucky:false,sure:false,radar:false},
   stats:{raidWin:0,raidLose:0,raidBoss:0,gameover:0,boss:0,bossWin:0,stored:0,tries:0,ok:0,great:0,fail:0,drop:0,lost:0,sold:0,earned:0,spent:0,shinies:0,work:0,top:0},
   dex:{},log:[]
 });
@@ -954,6 +955,14 @@ function candsFor(cur,L,types,hist){
   if(out.length<2)pool.filter(d=>!used.has(d.id)&&d.id!==cur.id&&!seen.has(d.id)&&ok(d)).slice(-4).forEach(d=>add(d,1,0));
   if(!out.length)pool.filter(d=>!used.has(d.id)&&d.id!==cur.id).slice(-1).forEach(d=>add(d,1,0));   // 극단적인 경우의 안전장치
   return out;
+}
+function radarPick(cur,L){   // 포켓레이더: 이 계열에서 아직 도감에 없는 포켓몬 중 하나 (진화 규칙과 등장 단계는 그대로 지킨다)
+  const pool=getPool(S.types),used=new Set(S.hist),ci=pool.idx[cur.id],reserve=new Set(pool.slice(-8).map(d=>d.id));
+  const cands=pool.filter(d=>!S.dex[d.id]&&!used.has(d.id)&&d.id!==cur.id&&L+1>=lateFrom(d)&&!rarOf(d.id).bossOnly
+    &&(L>=MAX-4||!reserve.has(d.id))&&(L+1<TOP_FROM||TOP_KINDS.includes(rarOf(d.id).n)));
+  if(!cands.length)return null;
+  const up=cands.filter(d=>pool.idx[d.id]>ci),base=up.length?up.slice(0,6):cands.slice(-4);
+  return base[Math.floor(Math.random()*base.length)];
 }
 function weighted(c){
   let t=0;c.forEach(x=>t+=x.w);let r=Math.random()*t;
@@ -1036,6 +1045,7 @@ const SHOP_ITEMS=[
   {k:'protect',ic:'protect',n:'기합의띠',d:'버텨내서 하락·파괴를 1번 막아준다. 막아야 할 때만 사용된다.',price:()=>shopScale()},
   {k:'lucky',ic:'lucky',n:'잘-맞히기',d:'다음 강화의 성공 확률 +10%p.',price:()=>Math.round(shopScale()*.6)},
   {k:'sure',ic:'sure',n:'이상한사탕',d:'먹이면 다음 강화가 100% 성공한다. 가격이 매우 비싸고, 갖고 있는 개수가 늘수록 2.2배씩 더 비싸진다.',price:()=>candyPrice(S.inv.sure)},
+  {k:'radar',ic:'radar',n:'포켓레이더',d:'켜 두고 강화하면, 성공했을 때 아직 도감에 없는 새로운 포켓몬이 반드시 나온다. 새 포켓몬이 나왔을 때만 소모되고, 이 계열에 더 이상 새 포켓몬이 없으면 소모되지 않는다.',price:()=>Math.round(shopScale()*5)},
   {k:'ball',ic:'ball',n:'몬스터볼',d:'보스전에서 이긴 뒤 던진다. 포획 확률 10%.',price:()=>Math.round(shopScale()*2)},
   {k:'master',ic:'master',n:'마스터볼',d:'보스전에서 이긴 뒤 던진다. 포획 확률 100%. 아주 비싸다.',price:()=>shopScale()*80}
 ];
@@ -1110,7 +1120,7 @@ function render(){
   $('#btnStore').disabled=busy||full;
   $('#storeSub').textContent=full?`가득 참 ${S.bag.length}/${slots()}`:`가방 ${S.bag.length}/${slots()}`;
   $('#abRow').innerHTML='<b>특성</b> '+passivesOf(curId(),S.lv,S.shiny).map(p=>`<span class="ab"><em>${p.name}</em>${passText(p)}</span>`).join('');
-  const arm=[['protect','기합의띠'],['lucky','잘-맞히기'],['sure','이상한사탕']];
+  const arm=[['protect','기합의띠'],['lucky','잘-맞히기'],['sure','이상한사탕'],['radar','포켓레이더']];
   $('#arm').innerHTML=arm.map(([k,n])=>`<button data-k="${k}" class="${S.armed[k]&&S.inv[k]>0?'on':''}" ${S.inv[k]<=0?'disabled':''}>${ico(k,28)}<div class="at"><span>${n}</span><b>${S.inv[k]}개${S.armed[k]&&S.inv[k]>0?' · ON':''}</b></div></button>`).join('');
   $('#autoBox').hidden=!S.autoUnlocked;
   $('#autoT').textContent=$('#autoRange').value;
@@ -1238,7 +1248,7 @@ async function enhance(){
   const L=S.lv,c=costOf(L);
   if(S.gold<c){log('골드가 부족합니다.','warn');return;}
   busy=true;
-  const useLucky=S.armed.lucky&&S.inv.lucky>0,useSure=S.armed.sure&&S.inv.sure>0;
+  const useLucky=S.armed.lucky&&S.inv.lucky>0,useSure=S.armed.sure&&S.inv.sure>0,useRadar=S.armed.radar&&S.inv.radar>0;
   const P=outcomeProbs(L);
   S.gold-=c;S.stats.spent+=c;S.stats.tries++;
   if(useSure){S.inv.sure--;}else if(useLucky){S.inv.lucky--;}
@@ -1253,19 +1263,24 @@ async function enhance(){
   const res=x0<P.great?'great':x0<P.great+P.succ?'ok':x0<P.great+P.succ+P.keep?'keep':x0<P.great+P.succ+P.keep+P.drop?'drop':'lost';
   const oldName=nameOf(S.hist[L]);
   if(res==='ok'||res==='great'){
-    const steps=res==='great'?2:1,names=[];
+    const steps=res==='great'?2:1,names=[];let radarHit=false;
     for(let i=0;i<steps;i++){
-      const pick=weighted(S.next);
+      let pick=null;
+      if(useRadar&&!radarHit){pick=radarPick(BY[S.hist[S.lv]],S.lv);if(pick)radarHit=true;}
+      if(!pick)pick=weighted(S.next);
       S.hist.push(pick.id);S.lv++;S.dex[pick.id]=1;names.push(`<b>${nameOf(pick.id)}</b>`);
       if(i<steps-1)refreshNext();
     }
     S.stats.ok++;if(res==='great')S.stats.great++;
+    if(radarHit){S.inv.radar--;}
     let msg=(res==='great'?'★ 대성공! +2단계! ':'성공! ')+`${oldName} → ${names.join(' → ')} (+${S.lv})`;
     if(S.lv>S.best){
       let bonus=0;for(let v=S.best+1;v<=S.lv;v++)bonus+=Math.round(PRICE[v]*.05);
       S.best=S.lv;S.gold+=bonus;
       msg+=` · 첫 달성 보너스 ₽${fmt(bonus)}`;
     }
+    if(radarHit)msg+=' · 🔍 포켓레이더가 새로운 포켓몬을 찾아냈다!';
+    else if(useRadar)msg+=' · 🔍 이 계열에는 새로운 포켓몬이 더 없어 포켓레이더는 반응하지 않았다.';
     refreshNext();
     log(msg,res==='great'?'gold':'ok');
     if(Math.random()<.008)log(ARC_WHISPER[Math.floor(Math.random()*ARC_WHISPER.length)],'gold');
@@ -1302,7 +1317,7 @@ async function enhance(){
     const rf=Math.round(c*PT().refund/100);
     if(rf>0){S.gold+=rf;goldFloat('+'+fmt(rf)+' 환급','var(--gold)');}
   }
-  if(S.inv.lucky<=0)S.armed.lucky=false;if(S.inv.sure<=0)S.armed.sure=false;
+  if(S.inv.lucky<=0)S.armed.lucky=false;if(S.inv.sure<=0)S.armed.sure=false;if(S.inv.radar<=0)S.armed.radar=false;
   save();busy=false;render();
   maybeRaid();
 }
