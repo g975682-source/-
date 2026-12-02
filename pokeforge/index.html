@@ -544,6 +544,10 @@ button.pm{color:var(--text);font:inherit}
 @media (max-height:460px){
   .ob-msg{min-height:44px;padding:6px 10px;font-size:13px}.ob-cb{padding:8px 6px;font-size:13px}.ob-mv{padding:5px 9px}.ob-mv .n{font-size:13px}.ob-info{min-height:22px;padding-top:3px;font-size:11px}.ob-sw img{width:34px;height:34px}.ob-hud .hpn{display:none}
 }
+.bc.final{grid-column:1/-1;flex-direction:row;gap:12px;text-align:left;justify-content:center;align-items:center;border-color:#f43f5e;background:linear-gradient(135deg,#3b0f2e,var(--panel));box-shadow:0 0 18px #f43f5e55}
+.bc.final>div{display:flex;flex-direction:column;gap:3px}.bc.final b{font-size:16px;color:#fda4af}.bc.final img{width:88px;height:88px}
+.bc.final.done{border-color:#ffe66d}
+.tiny{font-size:10px;color:var(--mute);opacity:.75;text-align:center;padding:2px 0 6px}
 /* ---------- 목숨 / 트레이너 습격 ---------- */
 .lives{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:15px;color:#ff5d73;letter-spacing:1px;white-space:nowrap}
 .lives small{font-size:10px;color:var(--mute);letter-spacing:0;font-weight:700}
@@ -865,7 +869,7 @@ const SFX={
 const DEF=()=>({
   gold:200,lv:0,shiny:false,best:0,
   hist:[],types:[],next:[],bag:[],
-  savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false,streak:0,bossWins:0},party:[],setup:{},
+  savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false,streak:0,bossWins:0},party:[],setup:{},clears:{},
   inv:{protect:1,lucky:0,sure:0,ball:0,master:0},
   up:{luck:0,sell:0,save:0,start:0,shiny:0,box:0},
   autoUnlocked:false,auto:{target:10,sell:true},
@@ -1732,7 +1736,13 @@ function strongest3(){        // 내 파티 수준: 가진 포켓몬 중 가장 
   return{lv:cs.reduce((a,x)=>a+x.c.lv,0)/cs.length,bst:cs.reduce((a,x)=>a+BY[x.c.id].bst,0)/cs.length};
 }
 const pickN=(arr,n)=>shuffle(arr).slice(0,n);
-function legendTeam(id){return[mkFoe(id,LEG_LV,{hm:LEG_HP,sm:LEG_SM})];}
+const FINAL_ID=890;   // 무한다이노 — 최종보스 (일반 보스 목록에서는 빠진다)
+function legendTeam(id){
+  const fin=id===FINAL_ID;
+  const f=mkFoe(id,LEG_LV+(fin?7:0),{hm:LEG_HP*(fin?1.35:1),sm:LEG_SM*(fin?1.1:1),label:fin?'최종보스 '+BY[id].n:undefined});
+  if(fin)f.final=true;
+  return[f];
+}
 let LEG_LV=26,LEG_HP=2.2,LEG_SM=1.0;
 function makeRaid(n,isBoss){
   const {lv,bst}=strongest3();
@@ -1756,23 +1766,31 @@ function makeRaid(n,isBoss){
    파티: 가방 + 지금 포켓몬 중 최대 3마리 (포켓몬센터에서 정한 파티·기술·특성 그대로)
 ========================================================= */
 const caughtIds=()=>S.bag.filter(b=>b.locked).map(b=>b.id);
+const bossIds=()=>[...BOX_LEGEND].filter(i=>i!==FINAL_ID).sort((a,b)=>a-b);
+const clearedSet=()=>{const s=new Set(caughtIds());Object.keys(S.clears||{}).forEach(k=>s.add(+k));return s;};
+const clearedCount=()=>{const s=clearedSet();return bossIds().filter(i=>s.has(i)).length;};
+const finalUnlocked=()=>clearedCount()>=bossIds().length;
 const bossUnlocked=()=>S.best>=BOSS_UNLOCK;
 const arrow=m=>m>1?'<span class="adv up">▲</span>':m<1?'<span class="adv dn">▼</span>':'';
 
 function renderBoss(){
   if(activeTab()!=='tab-boss')return;
-  const got=new Set(caughtIds()),ids=[...BOX_LEGEND].sort((a,b)=>a-b);
+  const got=new Set(caughtIds()),cl=clearedSet(),ids=bossIds(),nc=clearedCount();
   const bp=SHOP_ITEMS.find(x=>x.k==='ball').price(),mp=SHOP_ITEMS.find(x=>x.k==='master').price();
-  let h=`<div class="bsum"><b>보스전 — 초전설 ${got.size} / ${ids.length}종 포획</b>
+  const gotN=ids.filter(i=>got.has(i)).length;
+  let h=`<div class="bsum"><b>보스전 — 전설 보스 클리어 ${nc} / ${ids.length} · 포획 ${gotN} / ${ids.length}</b>
     <div class="note">초전설은 강화로 나오지 않습니다. 2D 레이드(실시간 기믹 전투)에서 이긴 뒤 <b>잡을 기회 1번</b>이 주어지고, <b>몬스터볼 10% · 마스터볼 100%</b>입니다. 잡은 초전설은 가방에 영구 보관되며(판매 불가) 강력한 패시브를 줍니다. 파티·기술·특성은 <b>센터</b> 탭에서 정합니다. (트레이너 습격과 보스몹은 턴제 실전 배틀)</div>
     <div class="row"><span>${ico('ball',22)} 몬스터볼 ${S.inv.ball}개 <small class="note">₽ ${fmt(bp)}</small></span><span>${ico('master',22)} 마스터볼 ${S.inv.master}개 <small class="note">₽ ${fmt(mp)}</small></span><span>입장료 ₽ ${fmt(bossFee())}</span></div>
     ${bossUnlocked()?'':`<div class="note" style="color:var(--warn)">🔒 강화 +${BOSS_UNLOCK}을 달성하면 보스전이 열립니다. (최고 기록 +${S.best})</div>`}
   </div><div class="bosslist">`;
   ids.forEach(id=>{
-    const d=BY[id],done=got.has(id),lock=!bossUnlocked();
-    h+=`<div class="bc${done?' done':''}${lock?' lock':''}" data-boss="${id}"><img data-id="${id}" alt=""><b>${d.n}</b><div class="tp">${typeChips(d.t)}</div><small>종족값 ${starHTML(d.bst)}</small><small>${done?'✔ 포획 완료':lock?'잠김':'도전 가능'}</small></div>`;
+    const d=BY[id],done=got.has(id),lock=!bossUnlocked(),cleared=cl.has(id);
+    h+=`<div class="bc${done?' done':''}${lock?' lock':''}" data-boss="${id}"><img data-id="${id}" alt=""><b>${d.n}</b><div class="tp">${typeChips(d.t)}</div><small>종족값 ${starHTML(d.bst)}</small><small>${done?'✔ 포획 완료':lock?'잠김':cleared?'✔ 클리어 · 포획 도전 가능':'도전 가능'}</small></div>`;
   });
-  h+='</div>';
+  const fd=BY[FINAL_ID],fdone=got.has(FINAL_ID),fopen=finalUnlocked()&&bossUnlocked();
+  h+=`<div class="bc final${fdone?' done':''}${fopen?'':' lock'}" data-boss="${FINAL_ID}"><img data-id="${FINAL_ID}" alt=""><div><b>👑 최종보스 ${fd.n}</b><div class="tp">${typeChips(fd.t)}</div><small>종족값 ${starHTML(fd.bst)}</small>
+    <small>${fdone?'✔ 포획 완료':fopen?'도전 가능!':`🔒 전설 보스 ${nc} / ${ids.length} 클리어 필요`}</small></div></div>`;
+  h+=`</div><div class="tiny">※ 모든 보스를 한번씩 클리어하면 특별한 일이 생긴다!</div>`;
   $('#tab-boss').innerHTML=h;
   $('#tab-boss').querySelectorAll('img[data-id]').forEach(im=>chain(im,+im.dataset.id));
 }
@@ -1801,6 +1819,8 @@ function recommended(foes){
 }
 function bossOpen(id){
   if(!bossUnlocked()||caughtIds().includes(id))return;
+  if(id===FINAL_ID&&!finalUnlocked())return;
+  if(id!==FINAL_ID&&!bossIds().includes(id))return;
   const foes=legendTeam(id);
   BS={mode:'boss',id,boss:{id,name:BY[id].n,label:null},foes,charge:true,sel:[],view:'party',turn:1,party:[],log:[],auto:false};
   BS.sel=partyList();if(!BS.sel.length)BS.sel=recommended(foes);
@@ -2173,10 +2193,11 @@ function rtCreate(party,foe,opts){
   const sigA=RT_SIG[T[0]]||['slam','breath'],sigB=T[1]?RT_SIG[T[1]]:null;
   const h=hf(foe.id,21),com=[RT_COMMON[Math.floor(h*8)],RT_COMMON[(Math.floor(h*8)+3)%8]];
   loop.push(sigA[0],com[0],sigB?sigB[1]:sigA[1],com[1],sigA[1],sigB?sigB[0]:'slam');
+  if(foe.final)loop.push('quad','beam','dash','donut');
   const R={t:0,intro:opts.intro===undefined?3:opts.intro,party,act:0,
     p:{x:RA.cx,y:RA.cy+230,fx:0,fy:-1,atkT:0,walk:0,moving:false,inv:0,dodgeCd:0,swapCd:0,guard:0,buff:0,hitcd:0,dash:null,dashHit:false,slow:0},
     boss:{b:foe,x:RA.cx,y:RA.cy-150,hx:RA.cx,hy:RA.cy-150,r:52,face:Math.PI/2,gap:1.5,idx:0,groggy:0,vuln:0,pulse:0,landT:0,hit:0,dashA:null,enrage:false,loop,ty:T[0],
-      stag:{on:false,gauge:0,need:0,time:0,max:0,ring:0},ev:null,evDone:[false,false,false],cast:0},
+      stag:{on:false,gauge:0,need:0,time:0,max:0,ring:0},ev:null,evDone:[false,false,false,false],final:!!foe.final,cast:0},
     tele:[],zones:[],bul:[],mp:[],adds:[],fx:[],sched:[],over:null,banner:null,shake:0,flash:0,dealt:0,hurt:0,q:{},vfx:!!opts.vfx,parts:[],rings:[],ghosts:[],beams:[],flash2:0,gt:0,rnd:opts.rnd||Math.random};
   return R;
 }
@@ -2419,6 +2440,7 @@ function rtUpdate(R,dt,inp){
     if(!B.evDone[0]&&hr<=.75&&!B.ev)rtStartEvent(R,0);
     else if(!B.evDone[1]&&hr<=.5&&!B.ev)rtStartEvent(R,1);
     else if(!B.evDone[2]&&hr<=.27&&!B.ev)rtStartEvent(R,2);
+    else if(B.final&&!B.evDone[3]&&hr<=.12&&!B.ev)rtStartEvent(R,3);
     const S2=B.stag;
     if(S2.on){
       S2.time-=dt;S2.ring-=dt;
@@ -2428,7 +2450,7 @@ function rtUpdate(R,dt,inp){
     }
     if(B.groggy>0){B.groggy-=dt;}
     else if(!S2.on){
-      if(B.casting){B.cast-=dt;if(B.cast<=0){B.casting=false;B.gap=Math.max(.7,1.9-rtPhase(R)*.35)*(B.enrage?.7:1);}}
+      if(B.casting){B.cast-=dt;if(B.cast<=0){B.casting=false;B.gap=Math.max(.6,1.9-rtPhase(R)*.35)*(B.enrage?.7:1)*(B.final?.85:1);}}
       else{
         B.gap-=dt;
         if(B.gap<=0){
@@ -2657,7 +2679,14 @@ function rtFrame(ts){
 function rtFinish(won){
   rtStop();
   if(!BS)return;
-  if(won){S.stats.bossWin++;SFX.big();BS.view='catch';BS.msg='';}
+  if(won){
+    S.stats.bossWin++;SFX.big();BS.view='catch';BS.msg='';
+    const first=!S.clears[BS.id];S.clears[BS.id]=1;
+    if(first){
+      if(BS.id===FINAL_ID){BS.msg='🏆 최종보스를 쓰러뜨렸다!';log('🏆 최종보스 <b>무한다이노</b> 클리어!','gold');}
+      else{const n=clearedCount(),all=bossIds().length;BS.msg=n>=all?'🌟 모든 전설 보스를 클리어했다! 최종보스에 도전할 수 있다!':`클리어 기록 ${n} / ${all}`;if(n>=all)log('🌟 모든 전설 보스 클리어! 최종보스 <b>무한다이노</b>가 나타났다!','gold');}
+    }
+  }
   else{SFX.fail();BS.view='lose';}
   save();renderBossView();
 }
@@ -3433,6 +3462,7 @@ function normalizeState(){
   if(!S.next||!S.next.length||!S.next.every(c=>BY[c.id]))refreshNext();
   if(!S.setup||typeof S.setup!=='object'||Array.isArray(S.setup))S.setup={};
   S.bag.forEach(b=>{if(!(b.iv>=1&&b.iv<=5))b.iv=rollIV();});   // 예전에 보관한 포켓몬도 계체값을 한 번 정해 둔다
+  if(!S.clears||typeof S.clears!=='object'||Array.isArray(S.clears))S.clears={};
   if(!Array.isArray(S.party))S.party=[];S.party=S.party.filter(id=>BY[id]).slice(0,3);
   S.raid.streak=S.raid.streak|0;S.raid.bossWins=S.raid.bossWins|0;
   $('#autoRange').value=S.auto.target;$('#autoSell').checked=S.auto.sell;
