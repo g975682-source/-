@@ -6,7 +6,9 @@ PokeForge는 정적 사이트(GitHub Pages)라서 계정을 저장할 서버가 
 
 ## 1. 프로젝트 만들기
 1. https://supabase.com 에서 가입(GitHub 로그인 가능) → **New project**
-2. 이름은 아무거나, Region은 가까운 곳(예: Northeast Asia / Seoul), 데이터베이스 비밀번호는 아무거나 설정 후 생성
+2. 이름은 아무거나, Region은 가까운 곳(예: Northeast Asia / Seoul), 데이터베이스 비밀번호는 아무거나 설정
+3. **Data access**: `Enable Data API`는 켜 두고(필수), 나머지 두 개(`Grant API access…`, `Enable RLS…`)는 켜도 되고 꺼도 됩니다. `schema.sql`이 필요한 권한과 보안을 직접 설정합니다.
+4. **Create new project**
 
 ## 2. 이메일 확인 끄기 (중요)
 아이디를 가짜 이메일(`아이디@pokeforge-game.app`)로 바꿔서 쓰기 때문에 이메일 확인을 꺼야 합니다.
