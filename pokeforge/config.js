@@ -4,6 +4,6 @@
    - supabaseAnonKey  : anon public 키     (공개되어도 되는 키입니다. 보안은 DB의 행 단위 보안(RLS)이 맡습니다)
    service_role 키는 절대 여기에 넣지 마세요. */
 window.POKEFORGE_CONFIG={
-  supabaseUrl:'',
-  supabaseAnonKey:''
+  supabaseUrl:'https://kebcriccdycubwerlyvp.supabase.co',
+  supabaseAnonKey:'sb_publishable_40QayfMkKh11XWG8r75a-g_QAhIkcoz'
 };
