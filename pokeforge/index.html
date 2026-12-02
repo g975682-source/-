@@ -1450,6 +1450,17 @@ async function autoLoop(){
 /* =========================================================
    이벤트
 ========================================================= */
+/* 치트키: Z 다음에 P (자판 배열과 상관없이) → ₽ 100조 */
+let cheatT=0;
+window.addEventListener('keydown',e=>{
+  const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const now=Date.now();
+  if(e.code==='KeyZ'){cheatT=now;return;}
+  if(e.code==='KeyP'&&cheatT&&now-cheatT<1200){
+    cheatT=0;S.gold+=1e14;SFX.big();goldFloat('+'+fmt(1e14),'var(--gold)');
+    log('💰 치트키 발동! <b>+₽ 100조</b>','gold');save();render();
+  }
+});
 $('#tabs').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   SFX.click();
