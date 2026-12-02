@@ -470,6 +470,10 @@ button.pm{color:var(--text);font:inherit}
 .rt-sk b{font-size:11px;line-height:1.1;text-align:center;pointer-events:none;word-break:keep-all;letter-spacing:-.4px}.rt-sk small{font-size:9px;opacity:.8;pointer-events:none}
 .rt-sk u{position:absolute;left:0;right:0;bottom:0;height:var(--cd,0%);background:#000b;pointer-events:none}
 .rt-sk.rdy{border-color:#fff9}
+.rt-sk .ef{position:absolute;top:2px;right:4px;font-style:normal;font-size:11px;font-weight:900;text-shadow:0 1px 2px #000}
+.rt-sk .ef.up{color:#86efac}.rt-sk .ef.dn{color:#fdba74}.rt-sk .ef.no{color:#fca5a5}
+.rt-pm b em{font-style:normal;margin-left:2px;font-size:10px}
+.rt-pm b em.wk{color:#fca5a5}
 .rt-dodge{position:relative;overflow:hidden;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#3b82f6,#1d4ed8);border:2px solid #fff6;font-weight:900;font-size:12px;white-space:nowrap;padding:0;line-height:1.1;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
 .rt-dodge small{font-size:9px;opacity:.8;font-weight:600}
 .rt-dodge::after{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--cd,0%);background:#000b;pointer-events:none}
@@ -2328,19 +2332,20 @@ function inShape(s,x,y,pr){
   return false;
 }
 /* --- 보스가 주는 피해 --- */
+const rtAmp=m=>m===0?0:Math.pow(m,1.3);   // 보스전 타입 상성: 약점은 더 아프고(×2→×2.5), 저항은 훨씬 덜 아프다(×½→×0.4)
 function rtHurt(R,power,type,rnd,tick){
   const me=rtMe(R),B=R.boss.b;
   if(R.p.inv>0||me.hp<=0)return 0;
   if(!tick&&R.p.hitcd>0)return 0;
   if(me.fx.eva&&rnd()<me.fx.eva){rtFx(R,R.p.x,R.p.y-26,'MISS','#9ca3af');return 0;}
   const ty=type||R.boss.ty,ab=R.boss.ab||{},ratio=clamp(B.atk/me.def,.5,2),mult=tMult(ty,me.types);
-  let d=power/100*B.atk*ratio*KD*mult*RT_DMG*(.93+rnd()*.07)*(R.boss.enrage?1.45:1)*(1-Math.min(.5,me.fx.dr));
+  let d=power/100*B.atk*ratio*KD*rtAmp(mult)*RT_DMG*(.93+rnd()*.07)*(R.boss.enrage?1.45:1)*(1-Math.min(.5,me.fx.dr));
   d*=R.boss.dmgMul*(R.boss.empower>0?1.3:1)*(ab.auraT===ty?ab.auraM:1);
   if(R.p.guard>0)d*=(ab.pierce?.5:.25);
   d=Math.max(1,Math.round(d));
   me.hp=Math.max(0,me.hp-d);R.hurt+=d;
   if(!tick){R.p.hitcd=.22;R.shake=Math.max(R.shake,power>=120?.45:.2);R.flash=.18;}
-  rtFx(R,R.p.x,R.p.y-26,'-'+d,mult>1?'#fb923c':'#f87171',power>=120);
+  rtFx(R,R.p.x,R.p.y-26,'-'+d+(mult>1?' 약점!':mult<1?' 저항':''),mult>1?'#fb923c':mult<1?'#9ca3af':'#f87171',power>=120||mult>1);
   if(!tick){rtBurst(R,R.p.x,R.p.y,'#ff6b6b',11,180,.42,3.6);rtRing(R,R.p.x,R.p.y,'#ff9a9a',6,40,.3,4);}
   if(me.hp<=0)rtFaint(R);
   return d;
@@ -2357,7 +2362,7 @@ function rtOut(R,mv,k,rnd){
   if(mult===0)return{d:0,mult:0,crit:false};
   const stab=me.types.includes(mv.t)?1.5:1,crit=rnd()<.0625+me.fx.crit;
   const A=me.atk*(R.p.buff>0?1.4:1),ratio=clamp(A/B.def,.5,2);
-  const bb=R.boss,ab=bb.ab||{},em=(mult>1&&ab.noWeak)?1:mult;
+  const bb=R.boss,ab=bb.ab||{},em=(mult>1&&ab.noWeak)?1:rtAmp(mult);
   let d=mv.p/100*A*ratio*KD*em*stab*(.92+rnd()*.08)*(crit?1.5:1)*k*RT_ATK;
   if(mult>1&&ab.prism)d*=.8;
   if(ab.multiscale&&B.hp>=B.max*.9)d*=.5;
@@ -2377,7 +2382,7 @@ function rtDamageBoss(R,o,x,y){
   if(R.vfx){rtBurst(R,x,y,o.col||'#fff',o.crit?14:8,o.crit?230:160,.4,3.6);rtRing(R,x,y,o.col||'#fff',4,o.crit?44:28,.28,4);B.hit=.1;}
   if(B.stag.on)B.stag.gauge+=o.d*(o.mult>1?1.25:1);
   if(B.chan)B.chan.got+=o.d;
-  rtFx(R,x,y-20,String(o.d),o.crit?'#fde047':o.mult>1?'#86efac':'#fff',o.crit);
+  rtFx(R,x,y-20,o.d+(o.mult>1?' 굉장!':o.mult<1?' 별로…':''),o.crit?'#fde047':o.mult>1?'#86efac':o.mult<1?'#9ca3af':'#fff',o.crit||o.mult>1);
   if(B.b.hp<=0&&B.ab&&B.ab.revive&&!B.revived){B.revived=true;B.b.hp=Math.round(B.b.max*.35);B.vuln=0;B.stag.on=false;B.ev=null;rtSay(R,'🔥 불사조의 부활!',3,'warn');R.flash2=.55;R.shake=.5;rtRing(R,B.x,B.y,'#ff9a3c',20,320,.8,10);rtBurst(R,B.x,B.y,'#ffb347',40,320,.9,5);R.curT=10;PAT.slam.run(R,2,{r:150});R.curT=null;}
   else if(B.b.hp<=0&&!R.over){R.over='win';rtSay(R,'쓰러뜨렸다!',3);}
 }
@@ -2715,7 +2720,7 @@ function rtBot(R,sk){
   }
   if(inp.skill===null){
     let bi=-1,bp=-1;
-    for(let i=0;i<4;i++){const m=me.mv[i];if(!m||me.cd[i]>0)continue;const mv=MVD[m.id];if(mv.k==='atk'&&mv.p>bp){bp=mv.p;bi=i;}}
+    for(let i=0;i<4;i++){const m=me.mv[i];if(!m||me.cd[i]>0)continue;const mv=MVD[m.id];const sc=mv.p*rtAmp(tMult(mv.t,R.boss.b.types))*(me.types.includes(mv.t)?1.5:1);if(mv.k==='atk'&&sc>bp){bp=sc;bi=i;}}
     if(bi>=0)inp.skill=bi;
   }
   if(me.hp<me.max*.3&&P.swapCd<=0){let bj=-1,bh=0;R.party.forEach((m,j)=>{if(j!==R.act&&m.hp>bh){bh=m.hp;bj=j;}});if(bj>=0&&bh>me.max*.5)inp.swap=bj;}
@@ -2757,7 +2762,7 @@ function buildRT(){
   const me=()=>rtMe(R);
   const renderSkills=()=>{
     const m=me();
-    skills.innerHTML=m.mv.map((s,i)=>{const mv=MVD[s.id];return `<button class="rt-sk" data-sk="${i}" style="--tc:${TYPE_COL[mv.t]}"><b>${mv.n}</b><small>${i+1}</small><u></u></button>`;}).join('');
+    skills.innerHTML=rtSkillHTML(m,R);
     RTL.sk=m.id+'|'+R.act;
   };
   renderSkills();
@@ -2858,6 +2863,14 @@ function rtFinish(won){
   else{SFX.fail();BS.view='lose';}
   save();renderBossView();
 }
+function rtSkillHTML(m,R){
+  return m.mv.map((s,i)=>{
+    const mv=MVD[s.id];let ef='';
+    if(mv.k==='atk'){const x=tMult(mv.t,R.boss.b.types);ef=x===0?'<i class="ef no">✕</i>':x>1?`<i class="ef up">▲${x>=4?'▲':''}</i>`:x<1?`<i class="ef dn">▼${x<=.25?'▼':''}</i>`:'';}
+    return `<button class="rt-sk" data-sk="${i}" style="--tc:${TYPE_COL[mv.t]}"><b>${mv.n}</b><small>${i+1}</small>${ef}<u></u></button>`;
+  }).join('');
+}
+const rtThreats=B=>{const set=new Set(B.b.types);(B.loop||[]).concat(B.late||[]).forEach(e=>{if(Array.isArray(e)&&e[2])set.add(e[2]);});return [...set];};
 function rtHud(L){
   const R=L.R,B=R.boss,me=rtMe(R);
   const e=id=>document.getElementById(id);
@@ -2868,12 +2881,12 @@ function rtHud(L){
   const tm=Math.floor(R.t);e('rtTime').textContent=`${Math.floor(tm/60)}:${String(tm%60).padStart(2,'0')}`;
   const sk=me.id+'|'+R.act;
   if(sk!==L.sk){
-    $('#rtSkills').innerHTML=me.mv.map((s,i)=>{const mv=MVD[s.id];return `<button class="rt-sk" data-sk="${i}" style="--tc:${TYPE_COL[mv.t]}"><b>${mv.n}</b><small>${i+1}</small><u></u></button>`;}).join('');
+    $('#rtSkills').innerHTML=rtSkillHTML(me,R);
     L.sk=sk;
   }
   $('#rtSkills').querySelectorAll('.rt-sk').forEach((b,i)=>{const s=me.mv[i],mv=MVD[s.id],mx=skillCdOf(mv),cd=me.cd[i];b.style.setProperty('--cd',cd>0?(cd/mx*100)+'%':'0%');b.classList.toggle('rdy',cd<=0);});
   const dd=e('rtDodge');dd.style.setProperty('--cd',R.p.dodgeCd>0?(R.p.dodgeCd/2.4*100)+'%':'0%');
-  const pk=R.party.map((m,i)=>(i===R.act?'*':'')+(m.hp<=0?'x':Math.ceil(m.hp/m.max*20))+rtImg(m.id).src.slice(-12)).join(',');if(pk!==L.pk){L.pk=pk;e('rtParty').innerHTML=R.party.map((m,i)=>`<button class="rt-pm${i===R.act?' act':''}${m.hp<=0?' ko':''}" data-rtsw="${i}"><img src="${rtImg(m.id).src}" alt=""><span><b>${m.name}</b><i style="--w:${Math.max(0,m.hp)/m.max*100}%"></i></span></button>`).join('');}
+  const pk=R.party.map((m,i)=>(i===R.act?'*':'')+(m.hp<=0?'x':Math.ceil(m.hp/m.max*20))+rtImg(m.id).src.slice(-12)).join(',');if(pk!==L.pk){L.pk=pk;const th=L.threat||(L.threat=rtThreats(B));e('rtParty').innerHTML=R.party.map((m,i)=>{const ms=th.map(t=>tMult(t,m.types)),worst=Math.max(...ms),mark=worst>=2?'<em class="wk" title="보스의 공격에 약하다">⚠</em>':worst<=.5?'<em class="rs" title="보스의 공격에 강하다">🛡</em>':'';return `<button class="rt-pm${i===R.act?' act':''}${m.hp<=0?' ko':''}" data-rtsw="${i}"><img src="${rtImg(m.id).src}" alt=""><span><b>${m.name}${mark}</b><i style="--w:${Math.max(0,m.hp)/m.max*100}%"></i></span></button>`;}).join('');}
   const ban=e('rtBan');
   if(R.intro>0){ban.className='rt-ban show big';ban.textContent=Math.ceil(R.intro);}
   else if(R.over){ban.className='rt-ban show big';ban.textContent=R.over==='win'?'클리어!':'전멸…';}
