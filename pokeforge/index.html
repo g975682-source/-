@@ -580,6 +580,36 @@ button.pm{color:var(--text);font:inherit}
 @keyframes arFloat{50%{transform:translateY(-5px)}}
 @keyframes arText{to{background-position:200% 0}}
 @keyframes arTw{50%{opacity:.2;transform:scale(.7)}}
+/* ---------- 엔딩 / 컷씬 ---------- */
+.endrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.endrow .btn{background:var(--panel2);font-size:12px}
+#ending{position:fixed;inset:0;z-index:150;background:#000;overflow:hidden;transition:background 1.2s;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-family:inherit}
+#ending[hidden]{display:none}
+#enCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#enStage{position:absolute;inset:0;overflow:hidden}
+#enFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.en-text{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));width:min(92vw,720px);background:#000c;border:2px solid #ffffff55;border-radius:14px;padding:14px 18px 10px;font-size:clamp(14px,3.6vw,19px);line-height:1.6;font-weight:600;opacity:0;transition:opacity .4s;pointer-events:none;min-height:4.2em;z-index:3}
+.en-text.show{opacity:1}.en-text small{display:block;text-align:right;color:#ffffff88;font-size:11px;margin-top:2px}
+#enSkip{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;background:#ffffff22;border:1px solid #ffffff55;border-radius:99px;padding:6px 14px;font-size:12px;color:#fff;z-index:5}
+.en-spr{position:absolute;image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 0 14px #fff5)}
+.en-glow{animation:enPulse 3s ease-in-out infinite}
+@keyframes enPulse{0%,100%{filter:drop-shadow(0 0 20px #fff) drop-shadow(0 0 40px #ffd6f5)}50%{filter:drop-shadow(0 0 36px #fff) drop-shadow(0 0 70px #bfe9ff)}}
+.en-ball{position:absolute;width:56px;height:56px}.en-ball .ico{image-rendering:pixelated}
+.en-click{position:absolute;font-size:clamp(28px,8vmin,56px);font-weight:900;color:#fff;text-shadow:0 0 20px #ffd23f,0 3px 0 #0008;white-space:nowrap;opacity:0}
+.en-star{position:absolute;font-size:clamp(14px,3.6vmin,26px);pointer-events:none}
+.en-egg{position:absolute}
+.en-ring{position:absolute;width:0;height:0;animation:enSpin 28s linear infinite}
+.en-plate{position:absolute;left:-28px;top:-13px;width:56px;height:26px;border-radius:8px;font-size:12px;font-weight:800;display:grid;place-items:center;color:#fff;text-shadow:0 1px 2px #000a;border:1px solid #fff8;opacity:0;animation:enIn .6s ease-out forwards}
+@keyframes enIn{to{opacity:1}}@keyframes enSpin{to{transform:rotate(360deg)}}
+.en-dexw{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center}
+.en-dexw canvas{width:min(62vmin,320px);height:min(62vmin,320px);image-rendering:pixelated;border:2px solid #fff6;border-radius:8px;box-shadow:0 0 30px #c084fc88}
+.en-cnt{margin-top:8px;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.en-sun{position:absolute;width:min(46vmin,260px);height:min(46vmin,260px);border-radius:50%;background:radial-gradient(circle,#fff6c0,#ffb347 70%,transparent 72%);box-shadow:0 0 80px #ffd27a;transform:translate(-50%,0)}
+.en-card{background:rgba(5,6,20,.78);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;overflow:auto;z-index:4}
+.en-end{font-family:'DotGothic16',sans-serif;letter-spacing:8px;color:#ffd23f;font-size:15px}
+.en-card h1{font-size:clamp(26px,7vw,40px);margin:0;text-shadow:0 0 24px #fff6}
+.en-card p{margin:0;color:#dde;max-width:520px;line-height:1.6}.en-note{color:#ffd9a8!important;font-weight:700}
+.en-stats{display:grid;grid-template-columns:1fr auto;gap:4px 24px;background:#ffffff14;border:1px solid #fff4;border-radius:12px;padding:10px 18px;min-width:min(80vw,320px);text-align:left;font-size:14px}.en-stats b{text-align:right;color:#ffd23f}
+.en-card .btn{margin-top:6px;min-width:160px}
 /* ---------- 목숨 / 트레이너 습격 ---------- */
 .lives{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:15px;color:#ff5d73;letter-spacing:1px;white-space:nowrap}
 .lives small{font-size:10px;color:var(--mute);letter-spacing:0;font-weight:700}
@@ -638,6 +668,7 @@ button.pm{color:var(--text);font:inherit}
 </div>
 <div id="acct" hidden><div class="acard"><div class="abar"><b>☁ 계정 · 저장</b><button class="iconbtn" id="aClose" aria-label="닫기">✕</button></div><div id="aBody"></div></div></div>
 <div id="warn" hidden role="alert"></div>
+<div id="ending" hidden><canvas id="enCv"></canvas><div id="enStage"></div><div id="enFlash"></div><div class="en-text" id="enText"><div id="enTxt"></div><small>화면을 눌러 넘기기</small></div><button id="enSkip">건너뛰기 ⏭</button></div>
 <div id="app">
   <div class="top">
     <header class="hud">
@@ -906,7 +937,7 @@ const SFX={
 const DEF=()=>({
   gold:200,lv:0,shiny:false,best:0,
   hist:[],types:[],next:[],bag:[],
-  savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false,streak:0,bossWins:0},party:[],setup:{},clears:{},mig:{},
+  savedAt:0,lives:3,raid:{count:0,n:0,wins:0,pending:false,streak:0,bossWins:0},party:[],setup:{},clears:{},mig:{},end:{},
   inv:{protect:1,lucky:0,sure:0,radar:0,ball:0,master:0},
   up:{luck:0,sell:0,save:0,start:0,shiny:0,box:0},
   autoUnlocked:false,auto:{target:10,sell:true},
@@ -1110,13 +1141,10 @@ function renderStage(force){
   }
 }
 const pct=x=>{const v=Math.round(x*1000)/10;return (v%1===0?v.toFixed(0):v.toFixed(1))+'%';};
-function checkArceus(){   // 도감의 나머지 1024칸을 모두 채우면 아르세우스가 찾아온다
-  if(S.mig.arceus||Object.keys(S.dex).length<1024)return;
+function checkArceus(){   // 도감의 나머지 1024칸을 모두 채우면 히든 엔딩(아르세우스 포획 컷씬)이 시작된다
+  if(S.mig.arceus||endQueue||EN.on||Object.keys(S.dex).length<1024)return;
   if(!DEX.every(d=>d.id===ARCEUS||S.dex[d.id]))return;
-  S.mig.arceus=1;S.dex[ARCEUS]=1;S.bag.push({id:ARCEUS,lv:30,shiny:false,locked:true,iv:5});S.stats.stored++;
-  log('🌌 도감을 완성했다! 모든 것의 시작, <b>아르세우스</b>가 응답했다!','gold');
-  warnToast('🌌 <b>도감 완성!</b><br>모든 것을 빚은 신 <b>아르세우스</b>가 당신의 가방에 찾아왔습니다.',12000);
-  SFX.big();save();
+  endQueue='hidden';tryEnding();
 }
 function render(){
   checkArceus();
@@ -1244,6 +1272,7 @@ function renderStats(){
     ['하락',st.drop.toLocaleString()],['도망(파괴)',st.lost.toLocaleString()],['판매한 포켓몬',st.sold.toLocaleString()],['가방에 보관한 포켓몬',st.stored.toLocaleString()],
     ['최고 판매 레벨',st.top?'+'+st.top:'-'],['누적 판매 수익','₽ '+fmt(st.earned)],['누적 강화 지출','₽ '+fmt(st.spent)],['심부름 횟수',st.work.toLocaleString()]];
   $('#tab-stats').innerHTML=`<div class="stats">${rows.map(r=>`<div>${r[0]}</div><div>${r[1]}</div>`).join('')}</div>
+    <div class="sec">엔딩</div><div class="endrow"><button class="btn sm" data-end="normal" ${S.end.normal?'':'disabled'}>${S.end.normal?'▶ 노말 엔딩 다시 보기':'🔒 노말 엔딩 — 최종보스를 잡아라'}</button><button class="btn sm" data-end="hidden" ${S.end.hidden?'':'disabled'}>${S.end.hidden?'▶ 히든 엔딩 다시 보기':'🔒 히든 엔딩 — ???'}</button></div>
     <button class="btn enh" id="btnAcct" style="width:100%">☁ 계정 · 저장 관리 (로그인 / 백업 코드)</button>
     <button class="btn danger" id="btnReset">${resetArmed?'정말 삭제할까요? 한 번 더 누르세요':'데이터 초기화'}</button>
     <div class="note"><b>목숨·트레이너 습격</b> 목숨은 3개입니다. 판매·보관·도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 오고, 2번째에 미리 경고가 뜹니다. 습격은 포켓몬식 턴제 실전 배틀, 초전설 보스전은 2D 레이드입니다. 이기면 돈을 받고, 지면 목숨이 1개 줄며, 목숨이 0이 되면 GAME OVER(골드 절반 손실)입니다. 트레이너를 5번 이기면 훨씬 강한 보스몹이 나타납니다. 습격 5번 승리마다 목숨 +1(최대 3). 습격 기록: 승 ${st.raidWin} · 패 ${st.raidLose} · 보스몹 ${st.raidBoss||0} · 게임오버 ${st.gameover}<br><br>진행 상황은 이 기기에 자동 저장되고, 로그인하면 계정에도 저장됩니다. 판매가는 해당 레벨까지 가는 평균 강화 비용을 기준으로 정해져 있고, 높은 레벨일수록 파괴 위험이 큽니다. 상점의 지닌 물건으로 기대 수익을 끌어올리세요.<br><br><small class="hint">「태초에 알이 하나 있었다.」 — 도감의 마지막 장은 아직 쓰이지 않았다.</small></div>`;
@@ -1499,6 +1528,7 @@ $('#tab-shop').onclick=e=>{
   SFX.buy();save();render();
 };
 $('#tab-stats').onclick=e=>{
+  const be=e.target.closest('[data-end]');if(be&&!be.disabled){playEnding(be.dataset.end,{already:true});return;}
   if(e.target.closest('#btnAcct')){openAcct();return;}
   if(!e.target.closest('#btnReset'))return;
   if(!resetArmed){resetArmed=true;renderStats();setTimeout(()=>{resetArmed=false;renderStats();},3000);return;}
@@ -1917,7 +1947,9 @@ function bossClose(){
     rtStop();$('#bClose').textContent='✕';
   }
   if(BS&&BS.mode==='raid'&&!raidFinal())return;   // 습격은 도망칠 수 없다
+  const ea=BS&&BS.endAfter;
   $('#boss').hidden=true;document.body.style.overflow='';$('#bClose').style.display='';BS=null;UI.f=UI.m=null;save();render();renderStage(true);
+  if(ea){endQueue=ea;setTimeout(tryEnding,500);}
   setTimeout(maybeRaid,300);
 }
 const effTxt=m=>m===0?'효과가 없는 것 같다…':m>1?'효과가 굉장했다!':m<1?'효과가 별로인 듯하다…':'';
@@ -2217,6 +2249,7 @@ function bossCatch(kind){
     const iv=rollIV();S.bag.push({id:BS.id,lv:CATCH_LV,shiny:false,locked:true,iv});S.dex[BS.id]=1;S.stats.stored++;
     BS.msg=`🎉 신난다! <b>${BS.boss.name}</b>을(를) 잡았다! 가방에 영구 보관됩니다. (+${CATCH_LV} 효과) 계체값 ${'★'.repeat(iv)}${'☆'.repeat(5-iv)}`;
     log(`🎉 보스전 승리! <b>${BS.boss.name}</b> 포획 성공!`,'gold');SFX.big();
+    if(BS.id===FINAL_ID)BS.endAfter='normal';
   }else{
     BS.msg=`${kind==='master'?'마스터볼도':'볼이'} 빠져나왔다… ${BS.boss.name}은(는) 도망쳤다. 기회는 끝났다.`;
     log(`${BS.boss.name}을(를) 놓쳤다…`,'bad');SFX.boom();
@@ -3301,6 +3334,217 @@ function rtDraw(L){
 }
 
 /* =========================================================
+   엔딩 · 컷씬
+   · 노말 엔딩: 최종보스 무한다이노를 잡았을 때
+   · 히든 엔딩: 도감 1024칸을 채워 아르세우스를 얻을 때 (아르세우스 전용 스토리와 포획 컷씬)
+   화면을 누르면 글이 빨리 나오고 넘어가며, '건너뛰기'를 누르면 마지막 장면으로 간다.
+========================================================= */
+const EN={on:false,skip:false,typing:false,fast:false,tapRes:null,waits:[],anims:[],mode:'void',parts:[],raf:0,flash:0,kind:''};
+let endQueue=null;
+function tryEnding(){
+  if(!endQueue||EN.on)return;
+  if(!$('#boss').hidden||!$('#title').classList.contains('hide')||busy)return;
+  const k=endQueue;endQueue=null;
+  playEnding(k,{already:k==='hidden'&&!!S.mig.arceus&&!S.end.hidden});
+}
+setInterval(tryEnding,1500);
+const enWait=ms=>new Promise(res=>{if(EN.skip)return res();const t=setTimeout(res,ms);EN.waits.push(()=>{clearTimeout(t);res();});});
+async function enAnim(el,kf,opt){
+  if(!el)return;
+  const a=el.animate(kf,Object.assign({fill:'forwards',easing:'ease-in-out'},opt));EN.anims.push(a);
+  if(EN.skip){try{a.finish();}catch(e){}return;}
+  await a.finished.catch(()=>{});
+}
+const enClear=()=>{$('#enStage').innerHTML='';EN.anims=[];};
+function enEl(cls,html,css){const d=document.createElement('div');d.className=cls;if(html)d.innerHTML=html;if(css)d.style.cssText=css;$('#enStage').appendChild(d);return d;}
+function enSpr(id,css,cls){const im=document.createElement('img');im.className='en-spr '+(cls||'');im.alt='';if(css)im.style.cssText=css;$('#enStage').appendChild(im);chain(im,id);return im;}
+function enMode(m){EN.mode=m;const bg={void:'#000',dark:'linear-gradient(#1a0008,#4a0a1c 60%,#12000a)',dawn:'linear-gradient(#ffb36b,#ffe3a8 55%,#9ad0ff)',night:'linear-gradient(#04061c,#141a4a 60%,#2a3470)',gold:'radial-gradient(circle at 50% 40%,#5a4410,#1a1204 70%,#000)',rainbow:'radial-gradient(circle at 50% 45%,#2a1a4a,#07040f 70%,#000)'}[m]||'#000';$('#ending').style.background=bg;}
+async function enSay(text,hold){
+  const box=$('#enText'),tx=$('#enTxt');tx.textContent='';box.classList.add('show');
+  EN.typing=true;EN.fast=false;
+  for(let i=1;i<=text.length&&!EN.skip&&!EN.fast;i++){tx.textContent=text.slice(0,i);await sleep(34);}
+  tx.textContent=text;EN.typing=false;EN.fast=false;
+  await new Promise(res=>{if(EN.skip)return res();EN.tapRes=res;const t=setTimeout(res,(hold||1100)+text.length*55);EN.waits.push(()=>{clearTimeout(t);res();});});
+  EN.tapRes=null;
+}
+const enHideText=()=>{$('#enText').classList.remove('show');};
+function enFlash(){const f=$('#enFlash');f.animate([{opacity:.95},{opacity:0}],{duration:EN.skip?10:700,easing:'ease-out'});}
+function enSkip(){
+  EN.skip=true;EN.waits.splice(0).forEach(f=>f());EN.anims.forEach(a=>{try{a.finish();}catch(e){}});if(EN.tapRes)EN.tapRes();EN.fast=true;
+}
+$('#enSkip').onclick=e=>{e.stopPropagation();enSkip();};
+$('#ending').addEventListener('pointerdown',e=>{
+  if(e.target.closest('button'))return;
+  if(EN.typing){EN.fast=true;return;}
+  if(EN.tapRes){const r=EN.tapRes;EN.tapRes=null;r();}
+});
+/* 배경 입자 */
+function enLoop(){
+  const cv=$('#enCv'),c=cv.getContext('2d');
+  const W=cv.width=cv.clientWidth,H=cv.height=cv.clientHeight;
+  c.clearRect(0,0,W,H);
+  const m=EN.mode,want=m==='void'?40:m==='dark'?60:m==='dawn'?40:m==='night'?90:m==='gold'?80:100;
+  while(EN.parts.length<want)EN.parts.push({x:Math.random()*W,y:Math.random()*H,v:10+Math.random()*30,r:.6+Math.random()*2.2,ph:Math.random()*6.28,h:Math.random()*360});
+  for(const p of EN.parts){
+    p.ph+=.03;
+    if(m==='dark'){p.y-=p.v*.04;p.x+=Math.sin(p.ph)*.3;}else if(m==='dawn'||m==='gold'){p.y-=p.v*.03;}else if(m==='rainbow'){p.y-=p.v*.025;p.x+=Math.sin(p.ph)*.4;}else p.y+=p.v*.004;
+    if(p.y<-5)p.y=H+5;if(p.y>H+5)p.y=-5;
+    c.globalAlpha=.3+.6*Math.abs(Math.sin(p.ph));
+    c.fillStyle=m==='dark'?'#ff6a4a':m==='dawn'?'#fff3b0':m==='gold'?'#ffe9a8':m==='rainbow'?`hsl(${(p.h+performance.now()/20)%360},90%,70%)`:'#fff';
+    c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill();
+  }
+  c.globalAlpha=1;
+  if(m==='dark'&&Math.random()<.012){c.strokeStyle='rgba(255,120,150,.8)';c.lineWidth=2;c.beginPath();let x=Math.random()*W,y=0;c.moveTo(x,y);while(y<H*.7){y+=H*.08;x+=(Math.random()-.5)*60;c.lineTo(x,y);}c.stroke();}
+  EN.raf=requestAnimationFrame(enLoop);
+}
+/* 포획 컷씬: 볼을 던지고, 빨려 들어가고, 세 번 흔들리고, 딸깍 */
+async function enCapture(id,gold){
+  const spr=enSpr(id,'left:50%;top:44%;width:min(46vmin,300px);height:min(46vmin,300px);margin:calc(min(46vmin,300px)/-2) 0 0 calc(min(46vmin,300px)/-2);','en-big');
+  if(gold)spr.style.filter='drop-shadow(0 0 22px #ffe9a8)';
+  const ball=enEl('en-ball',ico('master',56),`left:50%;top:44%;margin:-28px 0 0 -28px;${gold?'filter:drop-shadow(0 0 16px #ffd23f) drop-shadow(0 0 30px #fff);':''}opacity:0`);
+  await enWait(500);
+  ball.style.opacity=1;
+  await enAnim(ball,[{transform:'translate(-34vw,44vh) scale(.5) rotate(0deg)'},{transform:'translate(-12vw,-6vh) scale(1.1) rotate(380deg)',offset:.62},{transform:'translate(0,-2vh) scale(1) rotate(720deg)'}],{duration:1100,easing:'ease-out'});
+  enFlash();beep(300,.12,'square',.05,900);
+  await Promise.all([enAnim(spr,[{transform:'scale(1)',filter:'brightness(1)',opacity:1},{transform:'scale(.7)',filter:'brightness(6) saturate(0)',offset:.35},{transform:'scale(.05) translateY(2vh)',filter:'brightness(14)',opacity:0}],{duration:1000,easing:'ease-in'}),
+    enAnim(ball,[{transform:'translate(0,-2vh) scale(1)',filter:'brightness(1)'},{transform:'translate(0,-2vh) scale(1.4)',filter:'brightness(3)',offset:.4},{transform:'translate(0,-2vh) scale(1)',filter:'brightness(1)'}],{duration:1000})]);
+  SFX.charge();
+  await enAnim(ball,[{transform:'translate(0,-2vh)'},{transform:'translate(0,16vh)',offset:.55,easing:'ease-in'},{transform:'translate(0,10vh)',offset:.75,easing:'ease-out'},{transform:'translate(0,16vh)'}],{duration:900});
+  for(let k=0;k<3;k++){
+    await enWait(380);
+    beep(220,.1,'square',.05,140);
+    await enAnim(ball,[{transform:'translate(0,16vh) rotate(0deg)'},{transform:'translate(0,16vh) rotate(-26deg)'},{transform:'translate(0,16vh) rotate(24deg)',offset:.65},{transform:'translate(0,16vh) rotate(0deg)'}],{duration:620});
+  }
+  await enWait(500);
+  enFlash();SFX.big();
+  const t=enEl('en-click','딸깍!','left:50%;top:30%;');
+  for(let i=0;i<22;i++){const s=enEl('en-star','★',`left:50%;top:calc(44% + 16vh);color:${['#ffd23f','#ff8a8a','#7dffb0','#6ec6ff','#c084fc'][i%5]}`);const a=i/22*6.283,d=18+Math.random()*26;s.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*d}vmin,${Math.sin(a)*d*.8}vmin) scale(1.2)`,opacity:0}],{duration:1400+Math.random()*500,easing:'ease-out',fill:'forwards'});}
+  t.animate([{transform:'translate(-50%,0) scale(.5)',opacity:0},{transform:'translate(-50%,-10px) scale(1.1)',opacity:1,offset:.4},{transform:'translate(-50%,-10px) scale(1)',opacity:1}],{duration:700,fill:'forwards'});
+  await enWait(1400);
+}
+function enStatsHTML(){
+  const st=S.stats,rows=[['총 강화 시도',(st.tries||0).toLocaleString()],['최고 강화','+'+S.best],['전설 보스 클리어',clearedCount()+' / '+bossIds().length],['포획한 초전설',caughtIds().length+'마리'],['발견한 포켓몬',Object.keys(S.dex).length+' / '+DEX.length],['습격 승리',(st.raidWin||0)+'번']];
+  return `<div class="en-stats">${rows.map(r=>`<div>${r[0]}</div><b>${r[1]}</b>`).join('')}</div>`;
+}
+function enCard(kind,title,sub,note){
+  enClear();enHideText();
+  const d=enEl('en-card',`<div class="en-end">${kind}</div><h1>${title}</h1><p>${sub}</p>${enStatsHTML()}${note?`<p class="en-note">${note}</p>`:''}<button class="btn enh" id="enClose">계속하기</button>`);
+  d.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:EN.skip?10:900,fill:'forwards'});
+  return new Promise(res=>{$('#enClose').onclick=()=>res();});
+}
+function enEgg(){
+  const e=enEl('en-egg','<svg viewBox="0 0 100 130" width="100%" height="100%"><defs><radialGradient id="eg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff8e0"/><stop offset="1" stop-color="#d8c9a0"/></radialGradient></defs><path d="M50 4C22 4 6 52 6 82c0 26 20 44 44 44s44-18 44-44C94 52 78 4 50 4z" fill="url(#eg)" stroke="#fff" stroke-width="2"/><g id="egCr" stroke="#6a5a30" stroke-width="2.4" fill="none" opacity="0"><polyline points="50,20 44,38 56,50 42,66 54,80 46,96"/><polyline points="44,38 30,44"/><polyline points="56,50 70,54"/></g></svg>','left:50%;top:44%;width:min(30vmin,180px);height:min(39vmin,234px);margin:calc(min(39vmin,234px)/-2) 0 0 calc(min(30vmin,180px)/-2);');
+  return e;
+}
+function enPlates(){
+  const ring=enEl('en-ring','', 'left:50%;top:44%;');
+  for(let t=1;t<=18;t++){const p=document.createElement('div');p.className='en-plate';p.textContent=TYPE_KO[t];p.style.cssText=`background:${TYPE_COL[t]};transform:rotate(${(t-1)*20}deg) translateY(calc(min(34vmin,210px)*-1));animation-delay:${(t-1)*.12}s`;ring.appendChild(p);}
+  return ring;
+}
+async function enDexFill(){
+  const w=enEl('en-dexw','<canvas width="320" height="320"></canvas><div class="en-cnt">0 / 1024</div>');
+  const c=w.querySelector('canvas').getContext('2d'),cnt=w.querySelector('.en-cnt');
+  let n=0;
+  while(n<1024){
+    n=EN.skip?1024:Math.min(1024,n+24);
+    c.clearRect(0,0,320,320);
+    for(let i=0;i<n;i++){c.fillStyle=`hsl(${(i/1024*330+performance.now()/30)%360},85%,${55+((i*7)%3)*6}%)`;c.fillRect((i%32)*10+1,Math.floor(i/32)*10+1,8,8);}
+    cnt.textContent=n+' / 1024';
+    if(n%96===0)beep(300+n*.6,.05,'square',.03);
+    if(n<1024)await sleep(36);
+  }
+  await enWait(700);
+}
+/* ---- 노말 엔딩 ---- */
+async function runNormal(){
+  enMode('void');enClear();
+  await enSay('— 갈라르 지방 · 다크스트 데이 —',500);
+  enMode('dark');enClear();
+  await enSay('붉은 하늘이 갈라지고, 땅 밑에서 잠들던 거대한 에너지가 깨어났다.');
+  const e=enSpr(FINAL_ID,'left:50%;top:44%;width:min(62vmin,360px);height:min(62vmin,360px);margin:calc(min(62vmin,360px)/-2) 0 0 calc(min(62vmin,360px)/-2);opacity:0','en-big');
+  enAnim(e,[{opacity:0,transform:'translateY(30px) scale(.8)'},{opacity:1,transform:'none'}],{duration:1400});
+  beep(90,1.2,'sawtooth',.06,40);
+  await enSay('그 이름은 무한다이노. 모든 것을 집어삼키려던 재앙.');
+  await enSay('당신은 스물네 마리의 전설과 싸운 끝에, 이곳에 섰다.');
+  enMode('night');enClear();
+  await enSay('마지막 한 번의 승부. 손에 쥔 몬스터볼이 가늘게 떨렸다.');
+  await enCapture(FINAL_ID,false);
+  await enSay('딸깍. 재앙은 작은 볼 속에서 조용히 눈을 감았다.');
+  enMode('dawn');enClear();enHideText();
+  const sun=enEl('en-sun','','left:50%;top:60%;');
+  enAnim(sun,[{transform:'translate(-50%,40vh)'},{transform:'translate(-50%,0)'}],{duration:2200,easing:'ease-out'});
+  await enSay('붉은 하늘이 걷히고, 오랜만에 아침 해가 떴다.');
+  await enSay('사람들은 아무 일도 없었다는 듯 하루를 시작했다. 누구도 당신이 무엇을 했는지 몰랐다.');
+  await enSay('다만 가방 속 볼 하나가, 따뜻하게 빛나고 있었다.');
+  S.end.normal=1;save();
+  const note=(S.mig.arceus||S.end.hidden)?'':'…하지만 도감의 마지막 한 칸은, 아직 비어 있다.';
+  await enCard('NORMAL END','다크스트 데이는 끝났다','재앙을 붙잡은 당신의 이야기는 여기서 한 장을 닫는다.',note);
+}
+/* ---- 히든 엔딩: 아르세우스 ---- */
+function grantArceus(){
+  if(S.mig.arceus)return;
+  S.mig.arceus=1;S.dex[ARCEUS]=1;S.bag.push({id:ARCEUS,lv:30,shiny:false,locked:true,iv:5});S.stats.stored++;
+  log('🌌 도감을 완성했다! 모든 것의 시작, <b>아르세우스</b>가 응답했다!','gold');save();
+}
+async function runHidden(already){
+  enMode('void');enClear();
+  await enSay('태초에는 아무것도 없었다.',500);
+  await enSay('시간도, 공간도, 이름도.');
+  enClear();
+  const egg=enEgg();
+  enAnim(egg,[{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(6deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}],{duration:2000});
+  await enSay('오직 하나의 알만이, 어둠 속에 떠 있었다.');
+  const cr=egg.querySelector('#egCr');if(cr)cr.setAttribute('opacity','1');beep(500,.08,'square',.05,300);
+  await enWait(900);
+  enFlash();enMode('gold');SFX.big();enClear();
+  await enSay('그 알에서, 천 개의 팔을 가진 신이 눈을 떴다.');
+  for(const [id,x] of [[483,'18%'],[484,'50%'],[487,'82%']]){const s=enSpr(id,`left:${x};top:42%;width:min(26vmin,170px);height:min(26vmin,170px);margin:calc(min(26vmin,170px)/-2) 0 0 calc(min(26vmin,170px)/-2);opacity:0`,'en-big');enAnim(s,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:900});await enWait(500);}
+  await enSay('신은 시간을 빚어 디아루가를, 공간을 빚어 펄기아를, 반전을 빚어 기라티나를 낳았다.');
+  await enSay('그리고 긴 잠에 들었다. 세계는 이름 없는 수많은 생명으로 가득 찼다.');
+  enMode('night');enClear();
+  enPlates();
+  await enSay('잠들기 전, 신은 모든 생명의 속성을 열여덟 장의 판에 나누어 맡겼다.');
+  await enSay('모든 이름이 모이는 날, 다시 눈을 뜨리라고.');
+  enMode('rainbow');enClear();
+  await enSay('당신은 걸어왔다. 수천 번 강화하고, 이별하고, 전설들과 맞서면서.');
+  await enSay('당신의 도감이 한 칸씩, 빛나기 시작했다.',300);
+  await enDexFill();
+  enHideText();
+  await enSay('마지막 한 칸이, 응답했다.');
+  enClear();enFlash();SFX.big();
+  const halo=enEl('en-halo','','left:50%;top:44%;');
+  const a=enSpr(ARCEUS,'left:50%;top:44%;width:min(54vmin,320px);height:min(54vmin,320px);margin:calc(min(54vmin,320px)/-2) 0 0 calc(min(54vmin,320px)/-2);opacity:0','en-big en-glow');
+  enAnim(a,[{opacity:0,transform:'translateY(-40vh) scale(.6)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:2200,easing:'ease-out'});
+  void halo;
+  await enSay('「이름을 가진 모든 것을 모은 자여.」');
+  await enSay('「나는 처음부터, 네 도감 속에서 기다리고 있었다.」');
+  enClear();enMode('gold');
+  await enSay('당신은 가방에서 가장 오래된 볼을 꺼냈다. 신은 저항하지 않았다.');
+  await enCapture(ARCEUS,true);
+  if(!already)grantArceus();
+  await enSay('아르세우스를 손에 넣었다!',900);
+  enClear();enMode('rainbow');
+  await enSay('신은 정복당하지 않았다. 다만 당신이 끝까지 걸어왔음을, 인정했을 뿐이다.');
+  await enSay('이제 세계의 이야기는, 당신의 도감 속에서 계속된다.');
+  S.end.hidden=1;save();
+  await enCard('HIDDEN END','태초의 존재','모든 이름을 모은 자에게, 처음의 신이 응답했다.','Thank you for playing  ·  PokeForge');
+}
+async function playEnding(kind,o){
+  o=o||{};if(EN.on)return;
+  EN.on=true;EN.skip=false;EN.kind=kind;EN.waits=[];EN.parts=[];
+  document.body.style.overflow='hidden';
+  const ov=$('#ending');ov.hidden=false;ov.classList.add('on');enClear();enHideText();
+  enMode('void');cancelAnimationFrame(EN.raf);EN.raf=requestAnimationFrame(enLoop);
+  try{
+    if(kind==='hidden')await runHidden(!!o.already);else await runNormal();
+  }catch(e){console.error(e);if(kind==='hidden'&&!o.already)grantArceus();}
+  cancelAnimationFrame(EN.raf);
+  ov.hidden=true;ov.classList.remove('on');enClear();enHideText();
+  EN.on=false;EN.skip=false;
+  document.body.style.overflow='';save();render();
+}
+
+/* =========================================================
    목숨 3개 + 트레이너 습격
    · 판매 / 보관 / 도망(파괴)이 합쳐서 3번 일어날 때마다 트레이너가 도전해 온다 (실전 배틀 3 대 3).
    · 2번째에 미리 경고가 뜬다 (다음 행동에서 습격).
@@ -3837,6 +4081,7 @@ function normalizeState(){
   S.bag.forEach(b=>{if(!(b.iv>=1&&b.iv<=5))b.iv=rollIV();});   // 예전에 보관한 포켓몬도 계체값을 한 번 정해 둔다
   if(!S.clears||typeof S.clears!=='object'||Array.isArray(S.clears))S.clears={};
   if(!S.mig||typeof S.mig!=='object'||Array.isArray(S.mig))S.mig={};
+  if(!S.end||typeof S.end!=='object'||Array.isArray(S.end))S.end={};
   if(!S.mig.eternatus){   /* 무한다이노가 최종보스로 바뀌었다: 예전에 잡아 둔 무한다이노는 회수하고 보상금 ₽ 2조를 지급 (한 번만) */
     S.mig.eternatus=1;
     const n=S.bag.length;S.bag=S.bag.filter(b=>b.id!==890);
@@ -3848,6 +4093,7 @@ function normalizeState(){
     }
     save();
   }
+  if(S.mig.arceus&&!S.end.hidden&&!endQueue)endQueue='hidden';
   if(!S.mig.arceusFix){   /* 아르세우스는 이제 어디서도 구할 수 없다: 예전에 얻은 것은 회수하고 판매가만큼 보상 */
     S.mig.arceusFix=1;let refund=0;
     S.bag=S.bag.filter(b=>{if(b.id!==ARCEUS)return true;refund+=bagPrice(b);return false;});
