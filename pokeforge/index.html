@@ -597,8 +597,20 @@ button.pm{color:var(--text);font:inherit}
 .en-click{position:absolute;font-size:clamp(28px,8vmin,56px);font-weight:900;color:#fff;text-shadow:0 0 20px #ffd23f,0 3px 0 #0008;white-space:nowrap;opacity:0}
 .en-star{position:absolute;font-size:clamp(14px,3.6vmin,26px);pointer-events:none}
 .en-egg{position:absolute}
+.tico{display:inline-grid;place-items:center;border-radius:22%;box-shadow:inset 0 -3px 0 #0003,0 0 10px #ffffff33;flex:none}
 .en-ring{position:absolute;width:0;height:0;animation:enSpin 28s linear infinite}
-.en-plate{position:absolute;left:-28px;top:-13px;width:56px;height:26px;border-radius:8px;font-size:12px;font-weight:800;display:grid;place-items:center;color:#fff;text-shadow:0 1px 2px #000a;border:1px solid #fff8;opacity:0;animation:enIn .6s ease-out forwards}
+.en-pi{animation:enSpinR 28s linear infinite}
+@keyframes enSpinR{to{transform:rotate(-360deg)}}
+.en-sky{position:absolute;inset:0;opacity:0}
+.en-sky i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 8px 1px #fff;animation:enTw 2.4s ease-in-out infinite alternate}
+@keyframes enTw{from{opacity:.15;transform:scale(.55)}to{opacity:1;transform:scale(1.35)}}
+.en-bigstar{position:absolute;left:50%;top:40%;width:0;height:0}
+.en-bigstar i{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.en-bigstar .g{width:min(80vmin,460px);height:min(80vmin,460px);border-radius:50%;background:radial-gradient(circle,#ffffffcc 0,#bfe9ff66 18%,#7aa8ff22 45%,transparent 70%)}
+.en-bigstar .s1,.en-bigstar .s2{width:min(46vmin,260px);height:min(46vmin,260px);background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 14px #fff)}
+.en-bigstar .s2{transform:translate(-50%,-50%) rotate(45deg) scale(.7)}
+.en-shoot{position:absolute;width:min(30vmin,200px);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff 70%,#fff);box-shadow:0 0 10px #fff;transform-origin:100% 50%;opacity:0}
+.en-plate{position:absolute;left:-23px;top:-23px;width:46px;height:46px;opacity:0;animation:enIn .6s ease-out forwards}
 @keyframes enIn{to{opacity:1}}@keyframes enSpin{to{transform:rotate(360deg)}}
 .en-dexw{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center}
 .en-dexw canvas{width:min(62vmin,320px);height:min(62vmin,320px);image-rendering:pixelated;border:2px solid #fff6;border-radius:8px;box-shadow:0 0 30px #c084fc88}
@@ -3439,14 +3451,53 @@ function enCard(kind,title,sub,note){
   d.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:EN.skip?10:900,fill:'forwards'});
   return new Promise(res=>{$('#enClose').onclick=()=>res();});
 }
-function enEgg(){
-  const e=enEl('en-egg','<svg viewBox="0 0 100 130" width="100%" height="100%"><defs><radialGradient id="eg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff8e0"/><stop offset="1" stop-color="#d8c9a0"/></radialGradient></defs><path d="M50 4C22 4 6 52 6 82c0 26 20 44 44 44s44-18 44-44C94 52 78 4 50 4z" fill="url(#eg)" stroke="#fff" stroke-width="2"/><g id="egCr" stroke="#6a5a30" stroke-width="2.4" fill="none" opacity="0"><polyline points="50,20 44,38 56,50 42,66 54,80 46,96"/><polyline points="44,38 30,44"/><polyline points="56,50 70,54"/></g></svg>','left:50%;top:44%;width:min(30vmin,180px);height:min(39vmin,234px);margin:calc(min(39vmin,234px)/-2) 0 0 calc(min(30vmin,180px)/-2);');
-  return e;
+const TYPE_SVG={
+ 1:c=>`<circle cx="32" cy="32" r="15" fill="none" stroke="#fff" stroke-width="7"/>`,
+ 2:c=>`<path fill="#fff" d="M16 28c0-3 2-5 5-5h22c4 0 7 3 7 7v11c0 8-6 13-13 13h-9c-7 0-12-5-12-12z"/><path d="M24 24v13M32 24v13M40 24v13" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><path fill="#fff" d="M49 31c4-1 8 1 8 5l-6 3z"/>`,
+ 3:c=>`<path fill="#fff" d="M6 42c7-2 11-7 13-14 3 4 8 6 13 6 2-9 9-15 21-17-1 9-5 15-12 19 5 0 9-1 13-4-3 9-10 15-21 15H22c-6 0-12-2-16-5z"/>`,
+ 4:c=>`<path fill="#fff" d="M28 8C28 8 12 28 12 40a16 16 0 0 0 32 0C44 28 28 8 28 8z"/><circle cx="23" cy="42" r="4" fill="${c}"/><circle cx="50" cy="18" r="6" fill="#fff"/><circle cx="53" cy="34" r="3.5" fill="#fff"/>`,
+ 5:c=>`<path fill="#fff" d="M4 50L22 20l10 14 10-20 18 36z"/><path d="M4 53h56" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+ 6:c=>`<path fill="#fff" d="M32 5l21 12 4 23-17 19-23-2-10-20 6-20z"/><path d="M32 5L30 30 7 37M30 30l10 29M30 30l23-13" stroke="${c}" stroke-width="2.6" fill="none"/>`,
+ 7:c=>`<ellipse cx="32" cy="39" rx="13" ry="17" fill="#fff"/><circle cx="32" cy="19" r="8" fill="#fff"/><path d="M26 13L19 4M38 13l7-9M19 33H7M45 33h12M21 46L10 54M43 46l11 8" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 27v28" stroke="${c}" stroke-width="2.4"/>`,
+ 8:c=>`<path fill="#fff" d="M32 5C20 5 11 15 11 27v32l7-6 7 6 7-6 7 6 7-6 7 6V27C53 15 44 5 32 5z"/><circle cx="25" cy="28" r="4.4" fill="${c}"/><circle cx="39" cy="28" r="4.4" fill="${c}"/>`,
+ 9:c=>`<g fill="#fff"><circle cx="32" cy="32" r="17"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="27.5" y="3" width="9" height="13" rx="2.5" transform="rotate(${i*45} 32 32)"/>`).join('')}</g><circle cx="32" cy="32" r="7.5" fill="${c}"/>`,
+ 10:c=>`<path fill="#fff" d="M34 3c3 10 16 16 16 34 0 12-8 22-18 22S13 50 13 38c0-8 4-13 8-18 1 6 3 8 6 9-2-9 0-18 7-26z"/>`,
+ 11:c=>`<path fill="#fff" d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4z"/><path d="M21 42a11 11 0 0 0 9 11" stroke="${c}" stroke-width="4.2" stroke-linecap="round" fill="none"/>`,
+ 12:c=>`<path fill="#fff" d="M9 55C6 26 25 7 57 7c0 31-17 50-48 48z"/><path d="M12 52L43 21" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`,
+ 13:c=>`<path fill="#fff" d="M39 2L13 37h15l-5 25 28-38H36z"/>`,
+ 14:c=>`<path fill="#fff" d="M3 32C14 15 24 11 32 11s18 4 29 21C50 49 40 53 32 53S14 49 3 32z"/><circle cx="32" cy="32" r="11" fill="${c}"/><circle cx="32" cy="32" r="5" fill="#fff"/>`,
+ 15:c=>`<g stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M32 5v54M9 18.5l46 27M9 45.5l46-27"/><path d="M25 10l7 7 7-7M25 54l7-7 7 7M11 27l9 3-3 9M53 37l-9-3 3-9M11 37l9-3-3-9M53 27l-9 3 3 9"/></g>`,
+ 16:c=>`<path fill="#fff" d="M6 12l17 5 9-6 9 6 17-5-4 15-6 7v14L38 59H26L16 48V34l-6-7z"/><circle cx="25" cy="30" r="3.2" fill="${c}"/><circle cx="39" cy="30" r="3.2" fill="${c}"/><path d="M28 47h8" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+ 17:c=>`<path fill="#fff" d="M42 6A26 26 0 1 0 58 46 21 21 0 0 1 42 6z"/>`,
+ 18:c=>`<path fill="#fff" d="M30 4l6 20 20 7-20 8-6 21-6-21-20-8 20-7z"/><circle cx="51" cy="13" r="5" fill="#fff"/><circle cx="13" cy="51" r="3.6" fill="#fff"/>`
+};
+function typeIcon(t,px){   // 속성 아이콘: 속성 색 둥근 사각형 + 흰색 그림
+  const c=TYPE_COL[t];
+  return `<span class="tico" title="${TYPE_KO[t]}" style="width:${px}px;height:${px}px;background:${c}"><svg viewBox="0 0 64 64" width="74%" height="74%">${TYPE_SVG[t](c)}</svg></span>`;
 }
 function enPlates(){
   const ring=enEl('en-ring','', 'left:50%;top:44%;');
-  for(let t=1;t<=18;t++){const p=document.createElement('div');p.className='en-plate';p.textContent=TYPE_KO[t];p.style.cssText=`background:${TYPE_COL[t]};transform:rotate(${(t-1)*20}deg) translateY(calc(min(34vmin,210px)*-1));animation-delay:${(t-1)*.12}s`;ring.appendChild(p);}
+  for(let t=1;t<=18;t++){
+    const n=(t-1)*20,p=document.createElement('div');p.className='en-plate';
+    p.style.cssText=`transform:rotate(${n}deg) translateY(calc(min(34vmin,210px)*-1));animation-delay:${(t-1)*.12}s`;
+    p.innerHTML=`<div style="transform:rotate(${-n}deg)"><div class="en-pi">${typeIcon(t,46)}</div></div>`;
+    ring.appendChild(p);
+  }
   return ring;
+}
+/* 별이 빛나는 하늘: 별이 하나둘 켜지고, 커다란 별 하나가 떠오르고, 별똥별이 흐른다 */
+function enStarField(){
+  const f=enEl('en-sky','');
+  for(let i=0;i<120;i++){const s=document.createElement('i'),sz=1.6+Math.random()*4.4;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-duration:${1.6+Math.random()*2.6}s;animation-delay:${Math.random()*3}s`;f.appendChild(s);}
+  f.animate([{opacity:0},{opacity:1}],{duration:EN.skip?10:3200,fill:'forwards'});
+  return f;
+}
+function enBigStar(){
+  const b=enEl('en-bigstar','<i class="g"></i><i class="s1"></i><i class="s2"></i>');
+  return b;
+}
+function enShooting(){
+  for(let i=0;i<7;i++){const s=enEl('en-shoot','',`left:${20+Math.random()*75}%;top:${Math.random()*40}%;`);s.animate([{transform:'translate(0,0) rotate(-32deg)',opacity:0},{opacity:1,offset:.15},{transform:'translate(-48vmin,32vmin) rotate(-32deg)',opacity:0}],{duration:1400+Math.random()*600,delay:i*420,fill:'both',easing:'ease-in'});}
 }
 async function enDexFill(){
   const w=enEl('en-dexw','<canvas width="320" height="320"></canvas><div class="en-cnt">0 / 1024</div>');
@@ -3497,14 +3548,17 @@ async function runHidden(already){
   enMode('void');enClear();
   await enSay('태초에는 아무것도 없었다.',500);
   await enSay('시간도, 공간도, 이름도.');
-  enClear();
-  const egg=enEgg();
-  enAnim(egg,[{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(6deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}],{duration:2000});
-  await enSay('오직 하나의 알만이, 어둠 속에 떠 있었다.');
-  const cr=egg.querySelector('#egCr');if(cr)cr.setAttribute('opacity','1');beep(500,.08,'square',.05,300);
-  await enWait(900);
+  enClear();enMode('night');
+  enStarField();
+  await enSay('그 어둠 속에서, 가장 먼저 하나의 별이 깜빡였다.');
+  const big=enBigStar();
+  enAnim(big,[{transform:'scale(.05)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:2600,easing:'ease-out'});
+  beep(440,.5,'sine',.04,880);
+  await enSay('별은 하나둘 늘어나 은하가 되고, 은하는 하나의 커다란 빛으로 모여들었다.');
+  enShooting();
+  await enSay('별똥별이 흘러 어둠을 가르던 순간 —');
   enFlash();enMode('gold');SFX.big();enClear();
-  await enSay('그 알에서, 천 개의 팔을 가진 신이 눈을 떴다.');
+  await enSay('그 빛 속에서, 천 개의 팔을 가진 신이 눈을 떴다.');
   for(const [id,x] of [[483,'18%'],[484,'50%'],[487,'82%']]){const s=enSpr(id,`left:${x};top:42%;width:min(26vmin,170px);height:min(26vmin,170px);margin:calc(min(26vmin,170px)/-2) 0 0 calc(min(26vmin,170px)/-2);opacity:0`,'en-big');enAnim(s,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:900});await enWait(500);}
   await enSay('신은 시간을 빚어 디아루가를, 공간을 빚어 펄기아를, 반전을 빚어 기라티나를 낳았다.');
   await enSay('그리고 긴 잠에 들었다. 세계는 이름 없는 수많은 생명으로 가득 찼다.');
